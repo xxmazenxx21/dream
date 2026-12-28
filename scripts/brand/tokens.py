@@ -85,7 +85,7 @@ def expected_tokens(scales):
     """Every colour tokens.css must define, as { token: hex }."""
     p, a, h = scales["primary"], scales["accent"], scales["highlight"]
     tokens = {
-        "canvas": BG, "surface": SURFACE, "surface-alt": p[50],
+        "canvas": BG, "surface": SURFACE, "surface-alt": TINT,
         "ink": p[800], "ink-muted": MUTED, "ink-invert": "#FFFFFF",
         "line": BORDER, "line-strong": p[200],
         "primary": p[800], "primary-hover": p[900], "primary-soft": p[100],
@@ -120,6 +120,7 @@ def mirror_errors(expected):
 # Neutrals, tinted towards the navy.
 BG = "#F7FAFD"       # page background
 SURFACE = "#FFFFFF"  # cards
+TINT = "#F1F6FC"     # the page hero and the home spotlight
 MUTED = "#4F5B7A"
 BORDER = "#DDE6F1"
 # Status colours stay red and green: a grey error message is not an error.
@@ -130,6 +131,8 @@ ERROR = "#B91C1C"
 EXPORT_BLUE = "#2A58AD"
 # The darkest pixel behind the text of the home hero, from home-hero-desktop-*.
 HERO_PHOTO = "#D1D8DC"
+# The same for the products banner, from products-banner-desktop-{en,ar}.webp.
+PRODUCTS_BLUE = "#2750A2"
 
 
 def main():
@@ -156,8 +159,9 @@ def main():
         ("white on accent button",     "#FFFFFF", scales["accent"][600], 4.5),
         ("white on accent hover",      "#FFFFFF", scales["accent"][700], 4.5),
         ("accent heading on surface (large)", scales["accent"][600], SURFACE, 3.0),
-        ("accent text on tint",        scales["accent"][700], scales["primary"][50], 4.5),
-        ("muted text on tint",         MUTED, scales["primary"][50], 4.5),
+        ("body text on tint",          TEXT, TINT, 4.5),
+        ("accent text on tint",        scales["accent"][700], TINT, 4.5),
+        ("muted text on tint",         MUTED, TINT, 4.5),
         ("accent text on bg",           scales["accent"][700], BG, 4.5),
         ("accent text on surface",      scales["accent"][700], SURFACE, 4.5),
         ("link on bg",            scales["primary"][700], BG, 4.5),
@@ -191,6 +195,8 @@ def main():
         ("white on export photo",      "#FFFFFF", EXPORT_BLUE, 4.5),
         ("lead on export photo",       scales["primary"][100], EXPORT_BLUE, 4.5),
         ("focus ring on export photo", "#FFFFFF", EXPORT_BLUE, 3.0),
+        ("white on products photo",    "#FFFFFF", PRODUCTS_BLUE, 4.5),
+        ("lead on products photo",     scales["primary"][100], PRODUCTS_BLUE, 4.5),
     ]
 
     print("\nWCAG audit")

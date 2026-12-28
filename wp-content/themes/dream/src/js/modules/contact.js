@@ -100,7 +100,10 @@ function bind( form ) {
 				}
 
 				if ( ok ) {
-					form.reset();
+					// Not form.reset(): that would bring a quote message back.
+					FIELDS.forEach( ( field ) => {
+						form.querySelector( `[name="dream_${ field }"]` ).value = '';
+					} );
 					setStatus( status, data.message || strings().success || '', 'success' );
 
 					if ( submit ) {

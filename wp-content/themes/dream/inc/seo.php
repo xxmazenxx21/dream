@@ -17,7 +17,8 @@ defined( 'ABSPATH' ) || exit;
  *
  * Rather than depend on a paid add-on, the Arabic pair is stored as post meta
  * beside Rank Math's own fields (dream_seo_title_ar, dream_seo_description_ar)
- * and swapped in on Arabic requests. Works for any post or page that has it.
+ * and swapped in on Arabic requests. Works for any post, page or product
+ * category that has it; a category keeps it as term meta.
  */
 
 /**
@@ -31,9 +32,16 @@ function dream_arabic_seo( $which ) {
 		return '';
 	}
 
+	if ( function_exists( 'is_product_category' ) && is_product_category() ) {
+		return (string) get_term_meta( get_queried_object_id(), 'dream_seo_' . $which . '_ar', true );
+	}
+
 	$object_id = 0;
 
-	if ( is_front_page() ) {
+	// A product search is the shop's archive too, but not its page.
+	if ( function_exists( 'is_shop' ) && is_shop() && ! is_search() ) {
+		$object_id = (int) wc_get_page_id( 'shop' );
+	} elseif ( is_front_page() ) {
 		$object_id = (int) get_option( 'page_on_front' );
 	} elseif ( is_singular() ) {
 		$object_id = get_queried_object_id();
@@ -70,7 +78,12 @@ add_filter( 'rank_math/opengraph/twitter/twitter_title', 'dream_filter_seo_title
 function dream_filter_seo_description( $description ) {
 	$arabic = dream_arabic_seo( 'description' );
 
-	return '' !== $arabic ? $arabic : $description;
+	if ( '' !== $arabic ) {
+		return $arabic;
+	}
+
+	// A product without one of its own shows its short description.
+	return is_string( $description ) && is_singular( 'product' ) ? dream_translate( $description ) : $description;
 }
 add_filter( 'rank_math/frontend/description', 'dream_filter_seo_description' );
 add_filter( 'rank_math/opengraph/facebook/og_description', 'dream_filter_seo_description' );

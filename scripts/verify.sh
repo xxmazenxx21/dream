@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Smoke-test the local Dream stack. Exits non-zero if any check fails.
 #
-# Depends on structure only: no check needs a product, a category or any page
-# copy to exist, so it keeps passing on an empty site.
+# Depends on structure only: no check needs a particular product, price or page
+# copy, so it keeps passing after the client's edits. The quote checks use the
+# first product in the shop that has no price, and are skipped when all have one.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib-env.sh
@@ -49,6 +50,18 @@ for page in "${PAGES[@]}"; do
 done
 wait
 
+# --- quotes: a product without a price, as the shop links to it ------------------
+QUOTE=$(grep -oE 'contact/\?quote=[a-z0-9-]+' "$TMP/en-products" | head -1 | cut -d= -f2)
+if [ -n "$QUOTE" ]; then
+	for lang in en ar; do
+		[ "$lang" = ar ] && prefix=/ar || prefix=
+		fetch "$lang-quoted" "$WP_URL$prefix/product/$QUOTE/" &
+		fetch "$lang-quote" "$WP_URL$prefix/contact/?quote=$QUOTE" &
+	done
+	fetch en-badquote "$WP_URL/contact/?quote=dream-no-such-product" &
+	wait
+fi
+
 # --- reachability ----------------------------------------------------------------
 for name in pma:phpMyAdmin mail:Mailpit login:wp-login.php; do
 	code=$(cat "$TMP/${name%%:*}.code")
@@ -80,6 +93,10 @@ check "$(has 'dream-banner__title' en-home)" "home hero renders"
 check "$(has 'dream-banner__accent"[^>]*>بحلم<' ar-home)" "the red word of the Arabic heading is translated"
 check "$(lacks '(alt|title)="بحلم"|>بحلم</a>' ar-home)" "the site name stays Dream in Arabic"
 check "$(has 'dream-shop-search' en-products)" "shop toolbar renders"
+for lang in en ar; do
+	check "$(has "<source[^>]*products-banner-desktop-$lang" "$lang-products")" "$lang shop banner renders its own image"
+	check "$(has 'dream-banner__img[^>]*fetchpriority="high"|fetchpriority="high"[^>]*dream-banner__img' "$lang-products")" "$lang shop banner loads first"
+done
 check "$(has 'woocommerce-cart-form|cart-empty|wc-empty-cart-message' en-cart)" "cart renders the classic template"
 check "$(lacks 'wp-block-woocommerce-(cart|checkout)' en-checkout)" "cart and checkout are not block templates"
 
@@ -113,6 +130,28 @@ check "$(has 'name="dream_tsh"' en-contact)" "contact form carries a signed time
 check "$(has 'action="[^"]*admin-post.php' en-contact)" "contact form works without JavaScript"
 check "$(has 'aria-live="polite"' en-contact)" "contact status is a live region"
 check "$(lacks 'href="#"' en-contact)" "no link goes nowhere"
+
+# --- quotes ------------------------------------------------------------------------------------
+if [ -n "$QUOTE" ]; then
+	message() { # message <file>: what the message field starts with
+		tr '\n' ' ' < "$TMP/$1" | grep -oE '<textarea[^>]*name="dream_message"[^>]*>[^<]*' | sed 's/.*>//'
+	}
+	for lang in en ar; do
+		check "$(has "<a class=\"dream-btn[^>]*contact/\?quote=$QUOTE\"" "$lang-quoted")" "$lang product without a price has a quote button ($QUOTE)"
+		check "$(lacks 'single_add_to_cart_button|class="stock|<p class="price' "$lang-quoted")" "$lang product without a price shows no price, cart or stock text"
+	done
+	MESSAGE=$(message en-quote)
+	check "$([[ "$MESSAGE" == 'I would like a quote for: '?* ]] && echo yes || echo no)" "the contact message names the product ($MESSAGE)"
+	MESSAGE=$(message ar-quote)
+	check "$([[ "$MESSAGE" == 'أريد عرض سعر لمنتج: '?* ]] && echo yes || echo no)" "the Arabic contact message names the product ($MESSAGE)"
+	check "$(is "$(message en-badquote)" "")" "an unknown product in the quote link is ignored"
+	# The page's own address, escaped, stays in the language links and in the
+	# form's hidden return address. Nothing else may contain the parameter.
+	sed -E 's/href="[^"]*"//g; s/<input[^>]*name="_wp_http_referer"[^>]*>//g' "$TMP/en-badquote" > "$TMP/en-badquote-rest"
+	check "$(lacks 'dream-no-such-product' en-badquote-rest)" "the quote parameter is never printed"
+else
+	echo "  SKIP  quote checks: every product in the shop has a price"
+fi
 
 # --- WordPress side --------------------------------------------------------------------------
 docker compose run --rm -T wpcli eval-file /scripts/setup/verify.php > "$TMP/wp" 2> "$TMP/wp.err"

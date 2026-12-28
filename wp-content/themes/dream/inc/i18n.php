@@ -210,6 +210,18 @@ function dream_translate( $text ) {
 }
 
 /**
+ * Translate a stored name or alt text, and return it as plain text.
+ *
+ * WordPress may store "&" as "&amp;", and escaping that again would show it.
+ *
+ * @param string $text Source text in the default language.
+ * @return string Unescaped.
+ */
+function dream_translate_plain( $text ) {
+	return wp_specialchars_decode( dream_translate( $text ), ENT_QUOTES );
+}
+
+/**
  * Stylesheet handle and preload file for the current language's webfont.
  *
  * Both faces are self-hosted (no Google CDN) and built as separate Vite

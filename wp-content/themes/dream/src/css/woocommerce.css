@@ -119,16 +119,18 @@ p.no-comments {
 	color: var(--color-ink-invert);
 }
 
-/* The primary store action - add to cart, place order - carries the accent. */
-.woocommerce button.single_add_to_cart_button,
+/* After the .alt rules above, which are as specific. The primary store action - add to cart, request a quote, place order - carries the accent. */
+.woocommerce button.button.single_add_to_cart_button,
+.woocommerce a.button.dream-quote,
 .woocommerce #place_order,
-.woocommerce .checkout-button {
+.woocommerce a.button.checkout-button {
 	background-color: var(--color-accent);
 }
 
-.woocommerce button.single_add_to_cart_button:hover,
+.woocommerce button.button.single_add_to_cart_button:hover,
+.woocommerce a.button.dream-quote:hover,
 .woocommerce #place_order:hover,
-.woocommerce .checkout-button:hover {
+.woocommerce a.button.checkout-button:hover {
 	background-color: var(--color-accent-strong);
 }
 
@@ -157,6 +159,11 @@ p.no-comments {
 @media (width >= 64rem) {
 	.woocommerce ul.products {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+
+	/* The shop, its categories and related products; Home shows four. */
+	.woocommerce ul.products.columns-3 {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
 
@@ -368,19 +375,76 @@ p.no-comments {
 	text-align: center;
 }
 
-.woocommerce div.product .product_meta {
-	padding-block-start: 1.25rem;
+/* Attributes, under the price and the button. */
+.woocommerce div.product table.shop_attributes {
+	margin-block: 1.75rem 0;
+	border: 0;
 	border-block-start: 1px solid var(--color-line);
-	color: var(--color-ink-muted);
-	font-size: 0.875rem;
+	border-collapse: collapse;
 }
 
-.woocommerce div.product .product_meta > span {
-	display: block;
-	margin-block-end: 0.25rem;
+/* WooCommerce stacks the label and the value on phones; both fit on one line. */
+.woocommerce div.product table.shop_attributes tr {
+	display: table-row;
+}
+
+.woocommerce div.product table.shop_attributes th,
+.woocommerce div.product table.shop_attributes td {
+	display: table-cell;
+	padding: 0.75rem 0;
+	border: 0;
+	border-block-end: 1px solid var(--color-line);
+	background: none;
+	font-size: 0.9375rem;
+	font-style: normal;
+	line-height: inherit;
+	text-align: start;
+}
+
+.woocommerce div.product table.shop_attributes th {
+	width: 8rem;
+	color: var(--color-ink-muted);
+	font-weight: 500;
+}
+
+.woocommerce div.product table.shop_attributes td {
+	color: var(--color-ink);
+	font-weight: 600;
+}
+
+.woocommerce div.product table.shop_attributes td p {
+	margin: 0;
+	padding: 0;
 }
 
 /* --- tabs ------------------------------------------------------------------- */
+
+/* One tab is no choice; the panel already has its own heading. */
+.woocommerce div.product .woocommerce-tabs ul.tabs:not(:has(> li + li)) {
+	display: none;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel {
+	margin: 0;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel h2,
+.woocommerce div.product .related > h2 {
+	font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+}
+
+.woocommerce div.product .woocommerce-tabs .panel ul {
+	display: grid;
+	gap: 0.5rem;
+	max-width: var(--container-prose);
+	margin: 0;
+	padding-inline-start: 1.25rem;
+	list-style: disc;
+}
+
+.woocommerce div.product .woocommerce-tabs .panel li::marker {
+	color: var(--color-accent);
+}
 
 .woocommerce div.product .woocommerce-tabs ul.tabs {
 	display: flex;
@@ -455,7 +519,8 @@ body.lang-ar .woocommerce table.shop_table thead th {
 	font-size: 0.9375rem;
 }
 
-.woocommerce table.shop_table tr:last-child td {
+.woocommerce table.shop_table tr:last-child td,
+.woocommerce table.shop_table tr:last-child th {
 	border-block-end: 0;
 }
 
@@ -511,17 +576,101 @@ body.lang-ar .woocommerce table.shop_table thead th {
 
 .woocommerce .coupon {
 	display: flex;
-	flex-wrap: wrap;
 	gap: 0.5rem;
 	align-items: center;
 }
 
-.woocommerce .coupon input.input-text {
+/* WooCommerce's clearfix would count as two more items. */
+.woocommerce .coupon::before,
+.woocommerce .coupon::after {
+	content: none !important;
+}
+
+.woocommerce-page #content table.cart td.actions .coupon .input-text,
+.woocommerce table.cart td.actions .coupon .input-text {
+	/* No width of its own: the table would grow with it, past a phone's screen. */
+	flex: 1 1 0;
+	width: 0;
+	min-width: 0;
+	margin: 0;
+	padding: 0.6875rem 0.875rem;
+}
+
+@media (width > 48rem) {
+	.woocommerce-page #content table.cart td.actions .coupon .input-text {
+		min-width: 12rem;
+	}
+}
+
+.woocommerce-page #content table.cart td.actions .coupon .button.button,
+.woocommerce table.cart td.actions .coupon .button.button {
+	flex: none;
+	float: none;
 	width: auto;
-	min-width: 12rem;
+	white-space: nowrap;
+}
+
+/* The chosen options under a product's name. */
+.woocommerce td.product-name dl.variation {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	gap: 0 0.375rem;
+	margin: 0.125rem 0 0;
+	color: var(--color-ink-muted);
+	font-size: 0.875rem;
+}
+
+.woocommerce td.product-name dl.variation dt,
+.woocommerce td.product-name dl.variation dd {
+	float: none;
+	margin: 0;
+	padding: 0;
+	font-weight: 500;
+}
+
+.woocommerce td.product-name dl.variation p {
+	margin: 0;
+}
+
+/* On phones each cell has its label on one side and its value on the other. */
+@media (width <= 48rem) {
+	.woocommerce table.cart td.product-name dl.variation {
+		clear: both;
+		grid-template-columns: auto auto;
+		justify-content: end;
+	}
+}
+
+/* Otherwise "x 2" joins a Latin product name in an Arabic line. */
+.woocommerce strong.product-quantity {
+	display: inline-block;
 }
 
 /* --- checkout --------------------------------------------------------------------- */
+
+/* WooCommerce styles its own fields from these. */
+.woocommerce-page,
+.woocommerce {
+	--wc-form-border-color: var(--color-line-strong);
+	--wc-form-border-radius: var(--radius-sm);
+	--wc-form-color-text: var(--color-ink);
+}
+
+.woocommerce form .form-row .input-text,
+.woocommerce form .form-row select {
+	padding: 0.6875rem 0.875rem;
+}
+
+.woocommerce form .form-row .select2-container .select2-selection--single {
+	height: auto;
+	padding: 0.4375rem 0.375rem;
+	border-color: var(--color-line-strong);
+	border-radius: var(--radius-sm);
+}
+
+.woocommerce form .form-row .select2-container .select2-selection--single .select2-selection__arrow {
+	height: 100%;
+}
 
 /* WooCommerce's clearfix. In a grid the ::before becomes an item and takes the
    first cell, pushing the billing fields into the second column. */
@@ -764,6 +913,8 @@ body.lang-ar .woocommerce table.shop_table thead th {
 .woocommerce ul.products li.product > a:first-of-type {
 	display: block;
 	overflow: hidden;
+	/* The gap above the button, with or without a price. */
+	padding-block-end: 0.875rem;
 }
 
 .woocommerce ul.products li.product a img {
@@ -816,7 +967,7 @@ body.lang-ar .dream-loop__cat {
 
 .woocommerce ul.products li.product .price {
 	padding-inline: 1rem;
-	margin-block: 0.375rem 0.875rem;
+	margin-block: 0.375rem 0;
 }
 
 .woocommerce ul.products li.product .button {
@@ -827,6 +978,28 @@ body.lang-ar .dream-loop__cat {
 	margin-block-end: 1rem;
 	padding-inline: 1rem;
 	justify-content: center;
+	text-align: center;
+}
+
+/* Two cards side by side on a phone leave about 150px each. */
+@media (width < 36rem) {
+	.dream-loop__cat,
+	.woocommerce ul.products li.product .woocommerce-loop-product__title,
+	.woocommerce ul.products li.product .price {
+		padding-inline: 0.75rem;
+	}
+
+	.woocommerce ul.products li.product .woocommerce-loop-product__title,
+	.woocommerce ul.products li.product .price {
+		font-size: 0.9375rem;
+	}
+
+	.woocommerce ul.products li.product .button {
+		margin-inline: 0.625rem;
+		margin-block-end: 0.625rem;
+		padding-inline: 0.375rem;
+		font-size: 0.8125rem;
+	}
 }
 
 .woocommerce ul.products li.product .added_to_cart {
@@ -934,6 +1107,50 @@ body.lang-ar .dream-single__cat {
 	color: var(--color-primary);
 }
 
+.dream-single__quote {
+	margin-block: 1.5rem;
+}
+
+.dream-single__bulk {
+	margin-block: 0 1.5rem;
+	color: var(--color-ink-muted);
+	font-size: 0.9375rem;
+}
+
+.dream-single__bulk a {
+	color: var(--color-accent-strong);
+	font-weight: 600;
+}
+
+/* A variable product's price sits in its form, after the options. When the
+   variations differ, the chosen one's price replaces the range. */
+.woocommerce div.product form.cart p.price {
+	width: 100%;
+	margin-block: 0;
+}
+
+.woocommerce div.product form.cart:has(.woocommerce-variation-price .price):not(:has(.wc-variation-selection-needed)) > p.price {
+	display: none;
+}
+
+.woocommerce div.product .woocommerce-variation-price .price {
+	color: var(--color-ink);
+	font-size: 1.5rem;
+	font-weight: 700;
+}
+
+.woocommerce div.product .single_variation_wrap {
+	width: 100%;
+}
+
+.woocommerce div.product .woocommerce-variation-add-to-cart {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.75rem;
+	margin-block-start: 0.75rem;
+}
+
 .woocommerce div.product .woocommerce-variation-price,
 .woocommerce div.product p.price {
 	transition: opacity 220ms ease;
@@ -947,7 +1164,7 @@ body.lang-ar .dream-single__cat {
 
 .woocommerce div.product form.cart .variations {
 	width: 100%;
-	margin-block-end: 1rem;
+	margin-block-end: 0;
 	border: 0;
 }
 

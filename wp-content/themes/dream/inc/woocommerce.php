@@ -70,7 +70,25 @@ function dream_wc_wrapper_start() {
 			)
 		);
 	} elseif ( is_shop() ) {
-		get_template_part( 'template-parts/page-hero', null, array( 'title' => woocommerce_page_title( false ) ) );
+		$dream_heading = dream_content( 'shop', 'heading' );
+
+		if ( '' === $dream_heading ) {
+			// The banner hides itself without a heading; the page still needs its h1.
+			get_template_part( 'template-parts/page-hero', null, array( 'title' => woocommerce_page_title( false ) ) );
+		} else {
+			get_template_part(
+				'template-parts/banner',
+				null,
+				array(
+					'title'    => $dream_heading,
+					'tag'      => 'h1',
+					'lead'     => dream_content( 'shop', 'text' ),
+					'images'   => dream_content_banner_images( 'shop' ),
+					'variant'  => 'dark',
+					'priority' => true,
+				)
+			);
+		}
 	} elseif ( is_product_taxonomy() ) {
 		$dream_term = get_queried_object();
 
@@ -105,12 +123,17 @@ function dream_is_product_search() {
 }
 
 /**
- * Close the theme's content wrapper.
+ * Close the theme's content wrapper, and end the shop and category pages with
+ * the home page's export banner.
  *
  * @return void
  */
 function dream_wc_wrapper_end() {
 	echo '</main></div>';
+
+	if ( ( is_shop() || is_product_taxonomy() ) && ! dream_is_product_search() ) {
+		get_template_part( 'template-parts/home/export' );
+	}
 }
 
 /**
@@ -119,6 +142,8 @@ function dream_wc_wrapper_end() {
  * @return void
  */
 function dream_wc_layout_hooks() {
+	// The page hero already shows a category's description.
+	remove_action( 'woocommerce_archive_description', 'woocommerce_taxonomy_archive_description', 10 );
 	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
 	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
 
@@ -153,9 +178,20 @@ function dream_wc_layout_hooks() {
 	// Category label above the product name.
 	add_action( 'woocommerce_shop_loop_item_title', 'dream_loop_category_label', 5 );
 
+	// The category pills already say where the visitor is; only a product page
+	// needs the way back.
+	if ( ! is_product() ) {
+		remove_action( 'woocommerce_before_main_content', 'woocommerce_breadcrumb', 20 );
+	}
+
 	// --- single product -----------------------------------------------------
 	// Category label above the product title, matching the cards.
 	add_action( 'woocommerce_single_product_summary', 'dream_single_category_label', 4 );
+
+	// The category is already above the title, and there are no SKUs or tags. The
+	// attributes take the place of that list, instead of a tab of their own.
+	remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
+	add_action( 'woocommerce_single_product_summary', 'dream_single_attributes', 40 );
 
 	// Quantity stepper controls around WooCommerce's own number input.
 	add_action( 'woocommerce_before_quantity_input_field', 'dream_quantity_minus' );
@@ -262,7 +298,11 @@ function dream_loop_price() {
 		}
 	}
 
-	printf( '<span class="price">%s</span>', wp_kses_post( $product->get_price_html() ) );
+	$price = $product->get_price_html();
+
+	if ( '' !== $price ) {
+		printf( '<span class="price">%s</span>', wp_kses_post( $price ) );
+	}
 }
 
 /**
@@ -323,6 +363,12 @@ function dream_translate_variation( $data ) {
 		$data['variation_description'] = dream_translate( $data['variation_description'] );
 	}
 
+	foreach ( array( 'alt', 'title' ) as $field ) {
+		if ( ! empty( $data['image'][ $field ] ) ) {
+			$data['image'][ $field ] = dream_translate_plain( $data['image'][ $field ] );
+		}
+	}
+
 	return $data;
 }
 add_filter( 'woocommerce_available_variation', 'dream_translate_variation' );
@@ -353,6 +399,47 @@ function dream_single_category_label() {
 		esc_html( $term->name )
 	);
 }
+
+/**
+ * The product's attributes, in the summary.
+ *
+ * @return void
+ */
+function dream_single_attributes() {
+	global $product;
+
+	wc_display_product_attributes( $product );
+}
+
+/**
+ * Drop the attributes' own tab; the summary shows them.
+ *
+ * @param array $tabs Product tabs.
+ * @return array
+ */
+function dream_product_tabs( $tabs ) {
+	unset( $tabs['additional_information'] );
+
+	return $tabs;
+}
+add_filter( 'woocommerce_product_tabs', 'dream_product_tabs', 98 );
+
+/**
+ * Show up to three related products, in one row.
+ *
+ * @param array $args Query arguments.
+ * @return array
+ */
+function dream_related_products_args( $args ) {
+	$args['posts_per_page'] = 3;
+	$args['columns']        = 3;
+
+	return $args;
+}
+add_filter( 'woocommerce_output_related_products_args', 'dream_related_products_args' );
+
+// Related means the same category, not a shared tag.
+add_filter( 'woocommerce_product_related_posts_relate_by_tag', '__return_false' );
 
 /**
  * Minus control for the quantity stepper.
@@ -451,6 +538,177 @@ function dream_translate_attribute_label( $label ) {
 add_filter( 'woocommerce_attribute_label', 'dream_translate_attribute_label' );
 
 /**
+ * Translate attribute values on Arabic pages.
+ *
+ * WooCommerce joins them into one text - "Soft, Medium, Hard" - which matches no
+ * dictionary entry, so each value is translated before they are joined.
+ *
+ * @param string   $html      Joined values.
+ * @param object   $attribute Product attribute.
+ * @param string[] $values    The values, escaped.
+ * @return string
+ */
+function dream_translate_attribute_values( $html, $attribute, $values ) {
+	if ( ! dream_is_arabic() ) {
+		return $html;
+	}
+
+	return wpautop( implode( '، ', array_map( 'dream_translate', $values ) ) );
+}
+add_filter( 'woocommerce_attribute', 'dream_translate_attribute_values', 10, 3 );
+
+/**
+ * Translate the alt text and title of images WooCommerce prints on Arabic pages.
+ *
+ * TranslatePress does not reach attributes. Text that is no longer the image's
+ * own was already translated by dream_content_image().
+ *
+ * @param array   $attr       Image attributes.
+ * @param WP_Post $attachment Image attachment.
+ * @return array
+ */
+function dream_translate_image_attributes( $attr, $attachment ) {
+	if ( is_admin() || ! dream_is_arabic() ) {
+		return $attr;
+	}
+
+	if ( ! empty( $attr['alt'] ) && get_post_meta( $attachment->ID, '_wp_attachment_image_alt', true ) === $attr['alt'] ) {
+		$attr['alt'] = dream_translate_plain( $attr['alt'] );
+	}
+
+	if ( ! empty( $attr['title'] ) ) {
+		$attr['title'] = dream_translate_plain( $attr['title'] );
+	}
+
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'dream_translate_image_attributes', 10, 2 );
+
+/**
+ * Write prices the Arabic way on Arabic pages: 25.00 ج.م.
+ *
+ * WooCommerce has one symbol per currency, "EGP" for this one.
+ *
+ * @param string $symbol   Currency symbol.
+ * @param string $currency Currency code.
+ * @return string
+ */
+function dream_currency_symbol( $symbol, $currency ) {
+	return 'EGP' === $currency && ! is_admin() && dream_is_arabic() ? 'ج.م' : $symbol;
+}
+add_filter( 'woocommerce_currency_symbol', 'dream_currency_symbol', 10, 2 );
+
+/**
+ * Put the Arabic currency symbol after the number.
+ *
+ * @param string $format Price format: %1$s is the symbol, %2$s the number.
+ * @return string
+ */
+function dream_price_format( $format ) {
+	return ! is_admin() && dream_is_arabic() ? '%2$s&nbsp;%1$s' : $format;
+}
+add_filter( 'woocommerce_price_format', 'dream_price_format' );
+
+/**
+ * Translate the product's name inside a text WooCommerce builds around it.
+ *
+ * Such a text matches no dictionary entry, and most of them end up in an
+ * attribute or a script, which TranslatePress does not reach.
+ *
+ * @param string     $text    Text or HTML.
+ * @param WC_Product $product Product.
+ * @return string
+ */
+function dream_translate_name_in( $text, $product ) {
+	if ( ! is_string( $text ) || ! $product instanceof WC_Product || ! dream_is_arabic() ) {
+		return $text;
+	}
+
+	return str_replace( $product->get_name(), dream_translate( $product->get_name() ), $text );
+}
+add_filter( 'woocommerce_product_add_to_cart_description', 'dream_translate_name_in', 10, 2 );
+add_filter( 'woocommerce_product_add_to_cart_success_message', 'dream_translate_name_in', 10, 2 );
+
+/**
+ * Translate the name in the cart, where the "remove" link repeats it in a label.
+ *
+ * @param string $name Product name or link.
+ * @param array  $item Cart item.
+ * @return string
+ */
+function dream_cart_item_name( $name, $item ) {
+	return isset( $item['data'] ) ? dream_translate_name_in( $name, $item['data'] ) : $name;
+}
+add_filter( 'woocommerce_cart_item_name', 'dream_cart_item_name', 10, 2 );
+
+/**
+ * Translate the name in the quantity field's label.
+ *
+ * @param array      $args    Field arguments.
+ * @param WC_Product $product Product.
+ * @return array
+ */
+function dream_quantity_label( $args, $product ) {
+	if ( ! empty( $args['product_name'] ) ) {
+		$args['product_name'] = dream_translate_name_in( $args['product_name'], $product );
+	}
+
+	return $args;
+}
+add_filter( 'woocommerce_quantity_input_args', 'dream_quantity_label', 10, 2 );
+
+/**
+ * Fill two gaps in WooCommerce's Arabic language pack.
+ *
+ * @param string $translation Translated text.
+ * @param string $text        English text.
+ * @return string
+ */
+function dream_woocommerce_gettext( $translation, $text ) {
+	if ( is_admin() || ! dream_is_arabic() ) {
+		return $translation;
+	}
+
+	switch ( $text ) {
+		case 'Product Details':
+			return __( 'Product details', 'dream' );
+		case 'Postcode / ZIP':
+			return __( 'Postcode', 'dream' );
+		default:
+			return $translation;
+	}
+}
+add_filter( 'gettext_woocommerce', 'dream_woocommerce_gettext', 10, 2 );
+
+/**
+ * Keep the header's cart badge right while the cart page changes.
+ *
+ * WooCommerce loads this script only with its mini-cart widget, so removing an
+ * item or changing a quantity would leave the old count standing.
+ *
+ * @return void
+ */
+function dream_cart_page_fragments() {
+	if ( is_cart() ) {
+		wp_enqueue_script( 'wc-cart-fragments' );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'dream_cart_page_fragments', 20 );
+
+/**
+ * Give the breadcrumb a label that can be translated; WooCommerce's is fixed.
+ *
+ * @param array $defaults Breadcrumb arguments.
+ * @return array
+ */
+function dream_breadcrumb_defaults( $defaults ) {
+	$defaults['wrap_before'] = sprintf( '<nav class="woocommerce-breadcrumb" aria-label="%s">', esc_attr__( 'Breadcrumb', 'dream' ) );
+
+	return $defaults;
+}
+add_filter( 'woocommerce_breadcrumb_defaults', 'dream_breadcrumb_defaults' );
+
+/**
  * Empty state for the shop, a category archive and a product search.
  *
  * @return void
@@ -483,7 +741,8 @@ function dream_no_products_found() {
 }
 
 /**
- * The products shown on the home page: featured ones, else the newest.
+ * The products shown on the home page: featured ones in shop order, else the
+ * newest.
  *
  * @param int $limit Most products to return.
  * @return int[] Product IDs, empty when the shop has none to show.
@@ -502,7 +761,16 @@ function dream_home_product_ids( $limit ) {
 		$query['stock_status'] = 'instock';
 	}
 
-	$featured = wc_get_products( array_merge( $query, array( 'featured' => true ) ) );
+	$featured = wc_get_products(
+		array_merge(
+			$query,
+			array(
+				'featured' => true,
+				'orderby'  => 'menu_order',
+				'order'    => 'ASC',
+			)
+		)
+	);
 
 	return $featured ? $featured : wc_get_products( $query );
 }

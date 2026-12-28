@@ -163,7 +163,7 @@ foreach ( $strings as $entry ) {
 
 WP_CLI::log( "gettext: {$updated} cached row(s) repaired, {$missing} already correct or not yet rendered" );
 
-// --- 2. page titles, menu labels, category names and image alt text --------
+// --- 2. page titles, menu labels, the catalogue and image alt text ---------
 
 $dynamic = array(
 	'Home'         => 'الرئيسية',
@@ -179,12 +179,51 @@ $dynamic = array(
 
 	// Alt text set by media.php. Never add "Dream" alone here: it is the site
 	// name and the logo's alt text, which stay in English.
-	'Pack of Dream Colors toothbrushes' => 'عبوة فرش أسنان Dream Colors',
+	'Box of 12 Dream Crystal toothbrushes' => 'علبة 12 فرشاة أسنان Dream Crystal',
 );
+
+// Products, attributes and category descriptions. The product name itself stays
+// in Latin letters.
+$catalogue = require __DIR__ . '/products-data.php';
+$pairs     = array_values( $catalogue['categories'] );
+
+foreach ( $catalogue['attributes'] as $attribute ) {
+	$pairs[] = $attribute['label'];
+	$pairs   = array_merge( $pairs, array_values( $attribute['terms'] ) );
+}
+foreach ( $catalogue['products'] as $product ) {
+	$pairs[] = array( $product['name'] . ' Toothbrush', 'فرشاة أسنان ' . $product['name'] );
+	$pairs[] = $product['short'];
+	$pairs   = array_merge( $pairs, isset( $product['points'] ) ? $product['points'] : array() );
+}
+$dynamic += array_column( $pairs, 1, 0 );
 
 require_once __DIR__ . '/lib-trp.php';
 
 $written = dream_seed_dictionary( $dynamic, $language );
-WP_CLI::log( "dictionary: {$written} titles, names and alt texts translated" );
+WP_CLI::log( "dictionary: {$written} titles, products and alt texts translated" );
+
+// Let the Arabic search find the products. Only texts still in use are linked.
+foreach ( $catalogue['products'] as $slug => $product ) {
+	$found = get_page_by_path( $slug, OBJECT, 'product' );
+
+	if ( ! $found ) {
+		continue;
+	}
+
+	$texts = array( $product['name'] . ' Toothbrush', $product['short'][0] );
+	$texts = array_merge( $texts, array_column( isset( $product['points'] ) ? $product['points'] : array(), 0 ) );
+	$copy  = $found->post_title . "\n" . $found->post_excerpt . "\n" . $found->post_content;
+	$texts = array_filter(
+		$texts,
+		static function ( $text ) use ( $copy ) {
+			return false !== strpos( $copy, $text ) || false !== strpos( $copy, esc_html( $text ) );
+		}
+	);
+
+	if ( $texts ) {
+		dream_link_strings( $texts, $found->ID );
+	}
+}
 
 WP_CLI::success( 'Arabic translations seeded.' );

@@ -3,7 +3,7 @@
 Bilingual (English + Arabic) WooCommerce store on a custom classic PHP theme.
 It is both a shop for retail customers (cart, checkout, EGP prices) and a
 catalogue for export buyers ("Request a Quote" links to the Contact page).
-The brand and the Home page are built. See "Not built yet" at the end.
+The brand, the Home page, the products and the Our Products page are built. See "Not built yet" at the end.
 
 ## 1. Stack and ports
 
@@ -48,14 +48,16 @@ make wp ARGS="plugin list --status=active"  # flags must go through ARGS
 make lint                                   # PHPCS; must pass before a commit
 make check                                  # colour tokens + cascade layers
 make verify                                 # smoke test of the running site
-make media                                  # import logos and home images
+make media                                  # import logos, banners and photos
 make categories                             # create Adults and Kids
+make products                               # create missing products, no prices
 make page-seo                               # fill in empty SEO titles
 make db-export                              # dump into backups/
 ```
 
-What a second `make bootstrap` does: pages, menus, images, categories and SEO
-texts that exist are left alone.
+What a second `make bootstrap` does: pages, menus, images, categories, products
+and SEO texts that exist are left alone. A product in the trash counts as
+existing; one deleted for good comes back.
 The store options in `scripts/setup/store.php` and the language settings in
 `translatepress.php` are set again, so change those **in the script**, not only
 in wp-admin.
@@ -87,7 +89,7 @@ server.
   notice when it is missing.
 - `inc/customizer-content.php` is an engine for editable page copy. Describe
   sections in `dream_content_config()` and the Customizer panels appear. The
-  Home sections are there; their markup is in `template-parts/home/`, and each
+  Home sections and the shop banner are there; the Home markup is in `template-parts/home/`, and each
   hides itself when empty.
 - `template-parts/banner.php` is the photo banner for every page: live text, one
   image per language and viewport. Describe its images with
@@ -104,6 +106,29 @@ server.
   form's recipient falls back to the WordPress admin email.
 - Contact messages are also stored as a private `dream_message` post.
 
+### Products and quotes
+
+The shop sells online and takes quote requests. The price decides, in
+`inc/quotes.php`:
+
+- **No price**: no price and no cart, but a red "Request a Quote" button on the
+  card and the product page. A variable product counts as unpriced until one of
+  its variations has a price. WooCommerce's form is never printed for it, because
+  that would say "out of stock and unavailable".
+- **A price**: WooCommerce's own price and cart, plus an "Ordering in bulk?" line
+  on the product page. Entering the price in wp-admin is the whole switch.
+- Quote links go to `/contact/?quote=<slug>`, which starts the message with the
+  product's name. The slug only looks up a published product and is never
+  printed. What the visitor typed always wins over it.
+- `scripts/setup/products-data.php` holds the products, attributes and category
+  descriptions in both languages. It only creates: once a product exists, change
+  it in wp-admin. Its claims come from the packaging; do not add or move any.
+- Bristles, Contents and Made in are global attributes, shown in the product
+  summary instead of a tab. Reviews are off, in `store.php`.
+- Product photos have the slug `product-<file name>`. Without the prefix they
+  would clash with other images and the products.
+- Prices read "EGP 25.00", and "25.00 ج.م" in Arabic.
+
 ### Colours
 
 Navy `#1B2F78` (primary-800), red `#E01B24` (accent-600), light blue `#29ABE2`
@@ -116,8 +141,8 @@ failure and when the copies differ. In components use semantic tokens
   Small red text uses `--color-accent-strong`, because the brand red fails AA on
   the tinted backgrounds.
 - Buttons have a 12px radius, `--radius-button`, in the theme and WooCommerce.
-- `tokens.py` also audits text on the home banner photos, against pixels sampled
-  from them. Sample again when a photo changes.
+- `tokens.py` also audits text on the banner photos, against pixels sampled from
+  them. Sample again when a photo changes.
 
 ### Motion
 
@@ -175,11 +200,11 @@ make translations
 4. **Page titles carry a hidden marker tag inside the loop.** Strip tags before
    escaping, as `page-hero.php` does, or the title is never translated.
 5. **Free does not translate `<title>` or the meta description.** Store the
-   Arabic as `dream_seo_title_ar` and `dream_seo_description_ar` post meta;
-   `inc/seo.php` prints it.
+   Arabic as `dream_seo_title_ar` and `dream_seo_description_ar`, in post meta or
+   a category's term meta; `inc/seo.php` prints it.
 6. **It only sees text nodes.** For JSON, attributes and scripts, translate at
-   the source with `dream_translate()`. `dream_content_image()` does so for alt
-   text.
+   the source with `dream_translate()`. Alt texts, prices, attribute values and
+   product names inside WooCommerce's labels are done in `inc/woocommerce.php`.
 7. **Changing English copy drops its Arabic**, because English is the key.
    Translate it again afterwards.
 8. **`admin-post.php` has no language.** A form must send its page's locale, as
@@ -230,12 +255,13 @@ Hostinger shared hosting: no Docker, no root, PHP 8.2, WP-CLI not guaranteed.
 
 ## 8. Not built yet
 
-- **Products**: none yet, so the Home page's "From our range" stays hidden. The
-  categories Adults and Kids exist. Images are in `assets/products/`.
-- **Our Products, About, Contact**: banners, and their copy from
-  `assets/website-texts.txt`. About also needs its story and values.
+- **Prices**: none yet, so every product asks for a quote.
+- **Two draft products**, Qween Kids and Ninja with Beads: the client still has to
+  confirm them.
+- **About, Contact**: banners, and their copy from `assets/website-texts.txt`.
+  About also needs its story and values.
 - **Policies**: the page has no content.
-- **SEO titles and descriptions** for every page but Home: add them to
+- **SEO titles and descriptions** for About, Contact and Policies: add them to
   `scripts/setup/page-seo.php`.
 - **Contact details**: phone, WhatsApp, email, address, social links.
 - **Selling**: payment methods, shipping zones, terms and privacy pages.

@@ -14,7 +14,8 @@ single template override.
   wrapper for the theme's container (`woocommerce_before_main_content` /
   `woocommerce_after_main_content`), renders the shared page hero on archives,
   turns off the duplicated archive title, and registers the header cart badge as
-  a cart fragment.
+  a cart fragment. `inc/quotes.php` swaps the price and the cart button for
+  "Request a Quote" while a product has no price.
 
 ## The rule
 

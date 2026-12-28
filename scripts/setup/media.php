@@ -3,8 +3,8 @@
  * Import the site's own images into the Media Library, and set the logos and
  * the site icon.
  *
- * Idempotent: an image is recognised by its attachment slug, which is its file
- * name. One that exists is never replaced, so to import a new version delete
+ * Idempotent: an image is recognised by its attachment slug: its file name, or
+ * the one given below. One that exists is never replaced, so to import a new version delete
  * the old attachment first. The logos and the icon are set only while unset.
  *
  * The preview/ folders hold mock-ups with text on them and are never imported.
@@ -18,29 +18,45 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/media.php';
 require_once ABSPATH . 'wp-admin/includes/class-wp-site-icon.php';
 
-// Not recursive, which is what leaves preview/ out.
-$dream_files = array_merge(
-	(array) glob( '/assets/brand/*.png' ),
-	(array) glob( '/assets/home/*.webp' ),
-	(array) glob( '/assets/home/icons/*.png' ),
-	array( '/assets/products/transparent/colors.webp' )
-);
+$dream_products = ( require __DIR__ . '/products-data.php' )['products'];
 
-// Alt text by the start of the slug. The Arabic images only appear on Arabic
-// pages, so theirs is Arabic; the Arabic for "colors" is in translations.php.
+// Attachment slug => file. The globs are not recursive, which is what leaves
+// preview/ out.
+$dream_files = array();
+foreach ( array( '/assets/brand/*.png', '/assets/home/*.webp', '/assets/home/icons/*.png', '/assets/products/*.webp' ) as $dream_pattern ) {
+	foreach ( (array) glob( $dream_pattern ) as $dream_path ) {
+		$dream_files[ pathinfo( $dream_path, PATHINFO_FILENAME ) ] = $dream_path;
+	}
+}
+
+// These need a slug of their own: the plain name belongs to the product.
+$dream_files['cutout-crystal'] = '/assets/products/transparent/crystal.webp';
+foreach ( array_keys( $dream_products ) as $dream_name ) {
+	$dream_files[ 'product-' . $dream_name ] = "/assets/products/photos/{$dream_name}.webp";
+}
+
+// Alt text by slug. The Arabic banners only appear on Arabic pages, so theirs is
+// Arabic; the Arabic for the images both languages share is in translations.php.
 $dream_alts = array(
-	'home-hero-desktop-en'   => 'Dream toothbrush packs for adults and kids',
-	'home-hero-mobile-en'    => 'Dream toothbrush packs for adults and kids',
-	'home-hero-desktop-ar'   => 'عبوات فرش أسنان Dream للكبار والأطفال',
-	'home-hero-mobile-ar'    => 'عبوات فرش أسنان Dream للكبار والأطفال',
-	'home-export-desktop-en' => 'Boxes of Dream toothbrushes',
-	'home-export-mobile-en'  => 'Boxes of Dream toothbrushes',
-	'home-export-desktop-ar' => 'علب فرش أسنان Dream',
-	'home-export-mobile-ar'  => 'علب فرش أسنان Dream',
-	'category-adults'        => 'Dream toothbrushes for adults',
-	'category-kids'          => 'Dream toothbrushes for kids',
-	'colors'                 => 'Pack of Dream Colors toothbrushes',
+	'home-hero-desktop-en'       => 'Dream toothbrush packs for adults and kids',
+	'home-hero-mobile-en'        => 'Dream toothbrush packs for adults and kids',
+	'home-hero-desktop-ar'       => 'عبوات فرش أسنان Dream للكبار والأطفال',
+	'home-hero-mobile-ar'        => 'عبوات فرش أسنان Dream للكبار والأطفال',
+	'home-export-desktop-en'     => 'Boxes of Dream toothbrushes',
+	'home-export-mobile-en'      => 'Boxes of Dream toothbrushes',
+	'home-export-desktop-ar'     => 'علب فرش أسنان Dream',
+	'home-export-mobile-ar'      => 'علب فرش أسنان Dream',
+	'products-banner-desktop-en' => 'Dream toothbrush packs for adults and kids',
+	'products-banner-mobile-en'  => 'Dream toothbrush packs for adults and kids',
+	'products-banner-desktop-ar' => 'عبوات فرش أسنان Dream للكبار والأطفال',
+	'products-banner-mobile-ar'  => 'عبوات فرش أسنان Dream للكبار والأطفال',
+	'category-adults'            => 'Dream toothbrushes for adults',
+	'category-kids'              => 'Dream toothbrushes for kids',
+	'cutout-crystal'             => 'Box of 12 Dream Crystal toothbrushes',
 );
+foreach ( $dream_products as $dream_name => $dream_product ) {
+	$dream_alts[ 'product-' . $dream_name ] = $dream_product['name'] . ' Toothbrush';
+}
 
 /**
  * Attachment ID for a slug, read fresh each time.
@@ -67,7 +83,8 @@ function dream_setup_find_attachment( $slug ) {
  *
  * @param string $path Source file.
  * @param string $slug Attachment slug.
- * @param string $alt  Alt text, or ''.
+ * @param string $alt  Alt text, or ''. Also the attachment's title, which
+ *                     WooCommerce prints on product photos.
  * @return int Attachment ID.
  */
 function dream_setup_import( $path, $slug, $alt ) {
@@ -85,7 +102,7 @@ function dream_setup_import( $path, $slug, $alt ) {
 		0,
 		null,
 		array(
-			'post_title' => ucwords( str_replace( '-', ' ', $slug ) ),
+			'post_title' => '' !== $alt ? $alt : ucwords( str_replace( '-', ' ', $slug ) ),
 			'post_name'  => $slug,
 		)
 	);
@@ -111,9 +128,7 @@ function dream_setup_import( $path, $slug, $alt ) {
 }
 
 $dream_created = 0;
-foreach ( $dream_files as $dream_path ) {
-	$dream_slug = pathinfo( $dream_path, PATHINFO_FILENAME );
-
+foreach ( $dream_files as $dream_slug => $dream_path ) {
 	if ( ! is_readable( $dream_path ) ) {
 		WP_CLI::error( "missing file: {$dream_path}" );
 	}

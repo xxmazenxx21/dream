@@ -55,7 +55,7 @@
 	/* --- semantic - use these in components, not a raw scale step --------- */
 	--color-canvas: #f7fafd;  /* page background */
 	--color-surface: #ffffff;  /* cards, panels, header */
-	--color-surface-alt: #f6f6f9;  /* alternating sections */
+	--color-surface-alt: #f1f6fc;  /* alternating sections */
 	--color-ink: #1b2f78;  /* body text */
 	--color-ink-muted: #4f5b7a;  /* secondary text */
 	--color-ink-invert: #ffffff;

@@ -74,6 +74,9 @@ wp eval-file /scripts/setup/media.php
 step "Product categories"
 wp eval-file /scripts/setup/categories.php
 
+step "Products"
+wp eval-file /scripts/setup/products.php
+
 step "Pages and menus"
 wp eval-file /scripts/setup/pages.php
 

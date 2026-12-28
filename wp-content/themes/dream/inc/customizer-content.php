@@ -5,7 +5,7 @@
  * Every editable string, button, link and image is defined once in
  * dream_content_config(). That single array drives the Customizer panels,
  * controls, sanitisers, defaults and the front-end output, so they cannot
- * drift apart. Only the Home page is described so far.
+ * drift apart. The Home and Products pages are described so far.
  *
  * The English text is the default, and its Arabic comes from languages/ar.po.
  * Text the client edits is no longer a theme string: TranslatePress keys its
@@ -114,7 +114,7 @@ function dream_content_config() {
 				'point_1' => dream_content_field( 'text', __( 'First point', 'dream' ), __( 'End-rounded bristles that brush without scratching enamel', 'dream' ) ),
 				'point_2' => dream_content_field( 'text', __( 'Second point', 'dream' ), __( 'Curved bristles that follow the line of your teeth', 'dream' ) ),
 				'point_3' => dream_content_field( 'text', __( 'Third point', 'dream' ), __( 'A flexible handle for better control and balanced pressure', 'dream' ) ),
-				'image'   => dream_content_link( 'image', __( 'Image', 'dream' ), 'colors' ),
+				'image'   => dream_content_link( 'image', __( 'Image', 'dream' ), 'cutout-crystal' ),
 			),
 		),
 		'export'     => array(
@@ -128,6 +128,17 @@ function dream_content_config() {
 					'primary_page'  => dream_content_link( 'page', __( 'Red button links to', 'dream' ), 'contact' ),
 				),
 				dream_content_banner_fields( 'home-export' )
+			),
+		),
+		'shop'       => array(
+			'title'  => __( 'Banner', 'dream' ),
+			'panel'  => 'products',
+			'fields' => array_merge(
+				array(
+					'heading' => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Our Products', 'dream' ) ),
+					'text'    => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Toothbrushes for adults and kids, in packs ready for the shelf.', 'dream' ) ),
+				),
+				dream_content_banner_fields( 'products-banner' )
 			),
 		),
 	);

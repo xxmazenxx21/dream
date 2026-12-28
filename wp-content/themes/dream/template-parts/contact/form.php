@@ -30,8 +30,14 @@ if ( 'sent' === $dream_status ) {
 	$dream_tone   = 'error';
 }
 
+// Opened from a product's quote button. Anything the visitor has already
+// submitted wins, even an emptied message.
+if ( ! isset( $dream_values['message'] ) && 'sent' !== $dream_status && function_exists( 'dream_quote_message' ) ) {
+	$dream_values['message'] = dream_quote_message();
+}
+
 /**
- * Previously submitted value for a field, if the form is being re-shown.
+ * The value a field starts with: what was submitted before, or the quote.
  *
  * @param string $key Field key.
  * @return string

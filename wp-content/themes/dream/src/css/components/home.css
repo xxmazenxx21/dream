@@ -173,7 +173,7 @@
 	/* --- spotlight --------------------------------------------------------------------- */
 
 	.dream-spotlight {
-		background-color: var(--color-primary-soft);
+		background-color: var(--color-surface-alt);
 	}
 
 	.dream-spotlight__grid {
@@ -186,7 +186,7 @@
 	   ignores their real size, and a free width would stretch them. */
 	.dream-spotlight__media img {
 		display: block;
-		width: min(100%, 19rem);
+		width: min(100%, 11rem);
 		margin-inline: auto;
 	}
 
@@ -197,7 +197,7 @@
 		}
 
 		.dream-spotlight__media img {
-			width: min(100%, 27rem);
+			width: min(100%, 15rem);
 		}
 	}
 
@@ -227,8 +227,9 @@
 		color: var(--color-ink-invert);
 	}
 
-	/* The page ends on the full-width export banner, which meets the footer. */
-	body.home .dream-footer {
+	/* These pages end on the full-width export banner, which meets the footer. */
+	body.home .dream-footer,
+	.site-content:has(> .dream-banner:last-child) + .dream-footer {
 		margin-block-start: 0;
 	}
 }

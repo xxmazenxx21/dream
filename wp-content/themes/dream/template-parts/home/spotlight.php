@@ -31,7 +31,7 @@ if ( '' === $dream_heading && ! $dream_points ) {
 				'image',
 				array(
 					'size'  => 'full',
-					'sizes' => '(min-width: 48rem) 432px, 304px',
+					'sizes' => '(min-width: 48rem) 240px, 176px',
 				)
 			);
 			?>

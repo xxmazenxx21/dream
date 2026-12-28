@@ -13,7 +13,7 @@ STAMP      := $(shell date +%Y%m%d-%H%M%S)
 .DEFAULT_GOAL := help
 .PHONY: help env up down restart ps logs shell perms bootstrap wp db-export db-import \
         theme-install theme-dev theme-build pot mo lint lint-fix check store-setup \
-        translatepress media categories pages page-seo translations images crawl mail-test verify
+        translatepress media categories products pages page-seo translations images crawl mail-test verify
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | sort | \
@@ -115,11 +115,14 @@ store-setup: ## Set the store options and the classic cart/checkout pages
 translatepress: ## Set the languages and create the TranslatePress tables
 	$(WPCLI) eval-file /scripts/setup/translatepress.php
 
-media: ## Import the logos and home images, and set the logo and site icon
+media: ## Import the logos, banners and product photos, and set the logo and site icon
 	$(WPCLI) eval-file /scripts/setup/media.php
 
 categories: ## Create the Adults and Kids product categories
 	$(WPCLI) eval-file /scripts/setup/categories.php
+
+products: ## Create missing products, without prices; never changes an existing one
+	$(WPCLI) eval-file /scripts/setup/products.php
 
 pages: ## Create missing pages and menus; never overwrites existing content
 	$(WPCLI) eval-file /scripts/setup/pages.php

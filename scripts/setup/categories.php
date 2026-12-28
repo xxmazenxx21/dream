@@ -1,9 +1,9 @@
 <?php
 /**
- * Create the two product categories, each with its thumbnail.
+ * Create the two product categories, each with its thumbnail and description.
  *
- * Idempotent: a category that exists keeps its name and its thumbnail. Their
- * Arabic names are in translations.php. Creates no products.
+ * Idempotent: a category that exists keeps its name, and its thumbnail and
+ * description unless they are empty. Creates no products.
  * Run with: make categories (after make media, which imports the thumbnails)
  *
  * @package dream
@@ -13,6 +13,8 @@ $dream_categories = array(
 	'adults' => 'Adults',
 	'kids'   => 'Kids',
 );
+
+$dream_descriptions = ( require __DIR__ . '/products-data.php' )['categories'];
 
 foreach ( $dream_categories as $dream_slug => $dream_name ) {
 	$dream_term = get_term_by( 'slug', $dream_slug, 'product_cat' );
@@ -27,6 +29,10 @@ foreach ( $dream_categories as $dream_slug => $dream_name ) {
 		}
 		$dream_term_id = (int) $dream_result['term_id'];
 		WP_CLI::log( sprintf( '  %-8s %-10s #%d', 'created', $dream_slug, $dream_term_id ) );
+	}
+
+	if ( '' === (string) get_term_field( 'description', $dream_term_id, 'product_cat', 'raw' ) ) {
+		wp_update_term( $dream_term_id, 'product_cat', array( 'description' => $dream_descriptions[ $dream_slug ][0] ) );
 	}
 
 	if ( ! get_term_meta( $dream_term_id, 'thumbnail_id', true ) ) {

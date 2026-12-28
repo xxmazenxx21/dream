@@ -67,7 +67,7 @@
 	.dream-hero {
 		position: relative;
 		overflow: hidden;
-		background-color: var(--color-primary-soft);
+		background-color: var(--color-surface-alt);
 		padding-block: calc(var(--dream-section-y) * 0.85);
 	}
 

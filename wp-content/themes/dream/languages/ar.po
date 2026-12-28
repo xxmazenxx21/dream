@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dream 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28T20:53:37+00:00\n"
+"POT-Creation-Date: 2026-12-28T21:31:11+00:00\n"
 "PO-Revision-Date: 2026-10-23 19:24+0000\n"
 "Last-Translator: Dream\n"
 "Language-Team: Arabic\n"
@@ -73,12 +73,15 @@ msgstr "فتح القائمة"
 msgid "The Dream theme assets are not built yet. Run \"make theme-build\" (or \"npm run build\" in the theme folder)."
 msgstr "لم يتم بناء ملفات قالب Dream بعد. شغّل \"make theme-build\" (أو \"npm run build\" داخل مجلد القالب)."
 
-#: inc/contact.php:39 inc/contact.php:41
+#: inc/contact.php:39
+#: inc/contact.php:41
 msgid "Messages"
 msgstr "الرسائل"
 
-#: inc/contact.php:40 inc/contact.php:80 inc/contact.php:278
-#: template-parts/contact/form.php:145
+#: inc/contact.php:40
+#: inc/contact.php:80
+#: inc/contact.php:289
+#: template-parts/contact/form.php:151
 msgid "Message"
 msgstr "رسالتك"
 
@@ -94,15 +97,19 @@ msgstr "بحث في الرسائل"
 msgid "No messages yet."
 msgstr "لا توجد رسائل بعد."
 
-#: inc/contact.php:77 inc/contact.php:274 template-parts/contact/form.php:82
+#: inc/contact.php:77
+#: inc/contact.php:285
+#: template-parts/contact/form.php:88
 msgid "Name"
 msgstr "الاسم"
 
-#: inc/contact.php:78 template-parts/contact/info.php:55
+#: inc/contact.php:78
+#: template-parts/contact/info.php:55
 msgid "Phone"
 msgstr "الهاتف"
 
-#: inc/contact.php:79 template-parts/contact/info.php:43
+#: inc/contact.php:79
+#: template-parts/contact/info.php:43
 msgid "Email"
 msgstr "البريد الإلكتروني"
 
@@ -138,16 +145,18 @@ msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
 msgid "Sending..."
 msgstr "جارٍ الإرسال..."
 
-#: inc/contact.php:275 template-parts/contact/form.php:102
+#: inc/contact.php:286
+#: template-parts/contact/form.php:108
 msgid "Phone Number"
 msgstr "رقم الهاتف"
 
-#: inc/contact.php:276 template-parts/contact/form.php:125
+#: inc/contact.php:287
+#: template-parts/contact/form.php:131
 msgid "Email Address"
 msgstr "البريد الإلكتروني"
 
 #. translators: %s: site name.
-#: inc/contact.php:292
+#: inc/contact.php:303
 #, php-format
 msgid "New contact message - %s"
 msgstr "رسالة تواصل جديدة - %s"
@@ -156,9 +165,12 @@ msgstr "رسالة تواصل جديدة - %s"
 msgid "Hero"
 msgstr "الواجهة"
 
-#: inc/customizer-content.php:55 inc/customizer-content.php:88
-#: inc/customizer-content.php:103 inc/customizer-content.php:113
+#: inc/customizer-content.php:55
+#: inc/customizer-content.php:88
+#: inc/customizer-content.php:103
+#: inc/customizer-content.php:113
 #: inc/customizer-content.php:125
+#: inc/customizer-content.php:138
 msgid "Heading"
 msgstr "العنوان"
 
@@ -175,7 +187,9 @@ msgctxt "last word of the home heading"
 msgid "Dream"
 msgstr "بحلم"
 
-#: inc/customizer-content.php:63 inc/customizer-content.php:126
+#: inc/customizer-content.php:63
+#: inc/customizer-content.php:126
+#: inc/customizer-content.php:139
 msgid "Text"
 msgstr "النص"
 
@@ -183,15 +197,19 @@ msgstr "النص"
 msgid "Soft, medium and hard toothbrushes for adults, soft ones for kids. Made in Egypt, ready for export."
 msgstr "فرش أسنان للكبار بشعيرات ناعمة ومتوسطة وصلبة، وفرش ناعمة للأطفال. صناعة مصرية جاهزة للتصدير."
 
-#: inc/customizer-content.php:64 inc/customizer-content.php:127
+#: inc/customizer-content.php:64
+#: inc/customizer-content.php:127
 msgid "Red button"
 msgstr "الزر الأحمر"
 
-#: inc/customizer-content.php:64 inc/customizer-content.php:127
+#: inc/customizer-content.php:64
+#: inc/customizer-content.php:127
+#: inc/quotes.php:85
 msgid "Request a Quote"
 msgstr "اطلب عرض سعر"
 
-#: inc/customizer-content.php:65 inc/customizer-content.php:128
+#: inc/customizer-content.php:65
+#: inc/customizer-content.php:128
 msgid "Red button links to"
 msgstr "رابط الزر الأحمر"
 
@@ -303,7 +321,8 @@ msgstr "صورة البطاقة الثانية"
 msgid "Second card links to"
 msgstr "رابط البطاقة الثانية"
 
-#: inc/customizer-content.php:100 template-parts/home/featured.php:23
+#: inc/customizer-content.php:100
+#: template-parts/home/featured.php:23
 msgid "Featured products"
 msgstr "منتجات مميزة"
 
@@ -315,7 +334,8 @@ msgstr "من منتجاتنا"
 msgid "Link"
 msgstr "الرابط"
 
-#: inc/customizer-content.php:104 inc/woocommerce.php:478
+#: inc/customizer-content.php:104
+#: inc/woocommerce.php:734
 msgid "View all products"
 msgstr "عرض كل المنتجات"
 
@@ -379,43 +399,55 @@ msgstr "وفّر Dream في سوقك"
 msgid "Message us for wholesale prices and export orders."
 msgstr "راسلنا لمعرفة أسعار الجملة وطلبات التصدير."
 
-#: inc/customizer-content.php:179
+#: inc/customizer-content.php:134
+msgid "Banner"
+msgstr "البانر"
+
+#: inc/customizer-content.php:138
+msgid "Our Products"
+msgstr "منتجاتنا"
+
+#: inc/customizer-content.php:139
+msgid "Toothbrushes for adults and kids, in packs ready for the shelf."
+msgstr "فرش أسنان للكبار والأطفال، في عبوات جاهزة للعرض على الرفوف."
+
+#: inc/customizer-content.php:190
 msgid "Desktop image, English"
 msgstr "صورة سطح المكتب، الإنجليزية"
 
-#: inc/customizer-content.php:180
+#: inc/customizer-content.php:191
 msgid "Mobile image, English"
 msgstr "صورة الجوال، الإنجليزية"
 
-#: inc/customizer-content.php:181
+#: inc/customizer-content.php:192
 msgid "Desktop image, Arabic (mirrored)"
 msgstr "صورة سطح المكتب، العربية (معكوسة)"
 
-#: inc/customizer-content.php:182
+#: inc/customizer-content.php:193
 msgid "Mobile image, Arabic"
 msgstr "صورة الجوال، العربية"
 
-#: inc/customizer-content.php:354
+#: inc/customizer-content.php:365
 msgid "Dream - Home Page"
 msgstr "Dream - الصفحة الرئيسية"
 
-#: inc/customizer-content.php:355
+#: inc/customizer-content.php:366
 msgid "Dream - Products Page"
 msgstr "Dream - صفحة المنتجات"
 
-#: inc/customizer-content.php:356
+#: inc/customizer-content.php:367
 msgid "Dream - About Page"
 msgstr "Dream - صفحة من نحن"
 
-#: inc/customizer-content.php:357
+#: inc/customizer-content.php:368
 msgid "Dream - Contact Page"
 msgstr "Dream - صفحة التواصل"
 
-#: inc/customizer-content.php:366
+#: inc/customizer-content.php:377
 msgid "Clear a section's text to hide that section entirely."
 msgstr "امسح نص القسم لإخفائه بالكامل."
 
-#: inc/customizer-content.php:372
+#: inc/customizer-content.php:383
 msgid "- none -"
 msgstr "- بدون -"
 
@@ -431,7 +463,8 @@ msgstr "يظهر في تذييل الموقع وصفحة التواصل، ويُ
 msgid "Email address"
 msgstr "البريد الإلكتروني"
 
-#: inc/customizer.php:36 template-parts/contact/info.php:33
+#: inc/customizer.php:36
+#: template-parts/contact/info.php:33
 msgid "Address"
 msgstr "العنوان"
 
@@ -487,6 +520,26 @@ msgstr "تُستخدم في تذييل الموقع وصفحة التواصل. �
 msgid "Change language"
 msgstr "تغيير اللغة"
 
+#. translators: %s: product name.
+#: inc/quotes.php:66
+#, php-format
+msgid "I would like a quote for: %s"
+msgstr "أريد عرض سعر لمنتج: %s"
+
+#. translators: %s: product name.
+#: inc/quotes.php:84
+#, php-format
+msgid "Request a Quote: %s"
+msgstr "اطلب عرض سعر: %s"
+
+#: inc/quotes.php:155
+msgid "Ordering in bulk?"
+msgstr "تطلب كميات كبيرة؟"
+
+#: inc/quotes.php:157
+msgid "Request a quote"
+msgstr "اطلب عرض سعر"
+
 #: inc/setup.php:53
 msgid "Primary Menu"
 msgstr "القائمة الرئيسية"
@@ -496,7 +549,8 @@ msgid "Footer - Quick Links"
 msgstr "التذييل - روابط سريعة"
 
 #. translators: %s: number of items in the cart.
-#: inc/template-tags.php:264 inc/woocommerce.php:187
+#: inc/template-tags.php:264
+#: inc/woocommerce.php:221
 #, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
@@ -530,52 +584,64 @@ msgid "Results for “%s”"
 msgstr "نتائج البحث عن ”%s“"
 
 #. translators: %s: the lowest price among a product's variations.
-#: inc/woocommerce.php:256
+#: inc/woocommerce.php:290
 #, php-format
 msgid "From %s"
 msgstr "يبدأ من %s"
 
-#: inc/woocommerce.php:303
+#: inc/woocommerce.php:341
 msgid "Choose options"
 msgstr "حدد الخيارات"
 
-#: inc/woocommerce.php:368
+#: inc/woocommerce.php:453
 msgid "Decrease quantity"
 msgstr "تقليل الكمية"
 
-#: inc/woocommerce.php:380
+#: inc/woocommerce.php:465
 msgid "Increase quantity"
 msgstr "زيادة الكمية"
 
-#: inc/woocommerce.php:404
+#: inc/woocommerce.php:489
 msgid "Added to your cart"
 msgstr "تمت الإضافة إلى سلتك"
 
-#: inc/woocommerce.php:405
+#: inc/woocommerce.php:490
 msgid "View cart"
 msgstr "عرض السلة"
 
-#: inc/woocommerce.php:406
+#: inc/woocommerce.php:491
 msgid "Sorry, that could not be added to your cart."
 msgstr "عذرًا، تعذّرت إضافة المنتج إلى السلة."
 
-#: inc/woocommerce.php:407
+#: inc/woocommerce.php:492
 msgid "Dismiss"
 msgstr "إغلاق"
 
-#: inc/woocommerce.php:460
+#: inc/woocommerce.php:672
+msgid "Product details"
+msgstr "تفاصيل المنتج"
+
+#: inc/woocommerce.php:674
+msgid "Postcode"
+msgstr "الرمز البريدي"
+
+#: inc/woocommerce.php:703
+msgid "Breadcrumb"
+msgstr "مسار التنقل"
+
+#: inc/woocommerce.php:716
 msgid "No products matched your search"
 msgstr "لا توجد منتجات مطابقة لبحثك"
 
-#: inc/woocommerce.php:461
+#: inc/woocommerce.php:717
 msgid "Try a shorter word, or browse the full range below."
 msgstr "جرّب كلمة أقصر، أو تصفّح المجموعة كاملة بالأسفل."
 
-#: inc/woocommerce.php:463
+#: inc/woocommerce.php:719
 msgid "Nothing here yet"
 msgstr "لا يوجد شيء هنا بعد"
 
-#: inc/woocommerce.php:464
+#: inc/woocommerce.php:720
 msgid "There are no products here at the moment."
 msgstr "لا توجد منتجات هنا حاليًا."
 
@@ -617,15 +683,15 @@ msgstr "تواصل معنا"
 msgid "Policies"
 msgstr "السياسات"
 
-#: template-parts/contact/form.php:46
+#: template-parts/contact/form.php:52
 msgid "Send us a message"
 msgstr "أرسل لنا رسالة"
 
-#: template-parts/contact/form.php:76
+#: template-parts/contact/form.php:82
 msgid "Website"
 msgstr "الموقع الإلكتروني"
 
-#: template-parts/contact/form.php:163
+#: template-parts/contact/form.php:169
 msgid "Send message"
 msgstr "إرسال الرسالة"
 
@@ -661,7 +727,6 @@ msgstr "تصفية حسب الفئة"
 msgid "All"
 msgstr "الكل"
 
-# --- shop toolbar: product search and the empty states ---------------------
 #: template-parts/products/search.php:24
 msgid "Search products"
 msgstr "ابحث عن منتج"

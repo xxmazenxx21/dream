@@ -164,7 +164,19 @@
 			font-size: min(3.3vw, 4.75rem);
 		}
 
+		.dream-banner--hero .dream-banner__text {
+			max-width: 45%;
+		}
+
+		/* The English line is the longer one. The cap and the wider column keep it
+		   on two lines, clear of the products; the width in em keeps it from
+		   becoming one line on very wide screens. */
 		.dream-banner--hero .dream-banner__title {
+			max-width: 12em;
+			font-size: min(3.65vw, 3.5rem);
+		}
+
+		body.lang-ar .dream-banner--hero .dream-banner__title {
 			font-size: min(3.65vw, 5.5rem);
 		}
 

@@ -59,8 +59,6 @@ function initPills() {
 }
 
 const CARD_STEP_MS = 70;
-// The stagger restarts with each desktop row, or a lower row would start late.
-const CARDS_PER_ROW = 4;
 const CARD_ENTRANCE_MS = 500;
 
 /**
@@ -99,6 +97,9 @@ function initGrid() {
 		{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
 	);
 
+	// The stagger restarts with each desktop row, or a lower row would start late.
+	const perRow = ( card ) => ( card.parentElement.classList.contains( 'columns-3' ) ? 3 : 4 );
+
 	// Measure every card before changing any, so the page is laid out once.
 	const waiting = cards.map( ( card ) => card.getBoundingClientRect().top >= window.innerHeight );
 
@@ -106,7 +107,7 @@ function initGrid() {
 		if ( ! waiting[ index ] ) {
 			return;
 		}
-		card.dataset.revealIndex = String( index % CARDS_PER_ROW );
+		card.dataset.revealIndex = String( index % perRow( card ) );
 		card.classList.add( 'is-waiting' );
 		observer.observe( card );
 	} );

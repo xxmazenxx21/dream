@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T20:53:37+00:00\n"
+"POT-Creation-Date: 2026-12-28T21:31:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: dream\n"
@@ -78,8 +78,8 @@ msgstr ""
 
 #: inc/contact.php:40
 #: inc/contact.php:80
-#: inc/contact.php:278
-#: template-parts/contact/form.php:145
+#: inc/contact.php:289
+#: template-parts/contact/form.php:151
 msgid "Message"
 msgstr ""
 
@@ -96,8 +96,8 @@ msgid "No messages yet."
 msgstr ""
 
 #: inc/contact.php:77
-#: inc/contact.php:274
-#: template-parts/contact/form.php:82
+#: inc/contact.php:285
+#: template-parts/contact/form.php:88
 msgid "Name"
 msgstr ""
 
@@ -143,18 +143,18 @@ msgstr ""
 msgid "Sending..."
 msgstr ""
 
-#: inc/contact.php:275
-#: template-parts/contact/form.php:102
+#: inc/contact.php:286
+#: template-parts/contact/form.php:108
 msgid "Phone Number"
 msgstr ""
 
-#: inc/contact.php:276
-#: template-parts/contact/form.php:125
+#: inc/contact.php:287
+#: template-parts/contact/form.php:131
 msgid "Email Address"
 msgstr ""
 
 #. translators: %s: site name.
-#: inc/contact.php:292
+#: inc/contact.php:303
 #, php-format
 msgid "New contact message - %s"
 msgstr ""
@@ -168,6 +168,7 @@ msgstr ""
 #: inc/customizer-content.php:103
 #: inc/customizer-content.php:113
 #: inc/customizer-content.php:125
+#: inc/customizer-content.php:138
 msgid "Heading"
 msgstr ""
 
@@ -186,6 +187,7 @@ msgstr ""
 
 #: inc/customizer-content.php:63
 #: inc/customizer-content.php:126
+#: inc/customizer-content.php:139
 msgid "Text"
 msgstr ""
 
@@ -200,6 +202,7 @@ msgstr ""
 
 #: inc/customizer-content.php:64
 #: inc/customizer-content.php:127
+#: inc/quotes.php:85
 msgid "Request a Quote"
 msgstr ""
 
@@ -330,7 +333,7 @@ msgid "Link"
 msgstr ""
 
 #: inc/customizer-content.php:104
-#: inc/woocommerce.php:478
+#: inc/woocommerce.php:734
 msgid "View all products"
 msgstr ""
 
@@ -394,43 +397,55 @@ msgstr ""
 msgid "Message us for wholesale prices and export orders."
 msgstr ""
 
-#: inc/customizer-content.php:179
+#: inc/customizer-content.php:134
+msgid "Banner"
+msgstr ""
+
+#: inc/customizer-content.php:138
+msgid "Our Products"
+msgstr ""
+
+#: inc/customizer-content.php:139
+msgid "Toothbrushes for adults and kids, in packs ready for the shelf."
+msgstr ""
+
+#: inc/customizer-content.php:190
 msgid "Desktop image, English"
 msgstr ""
 
-#: inc/customizer-content.php:180
+#: inc/customizer-content.php:191
 msgid "Mobile image, English"
 msgstr ""
 
-#: inc/customizer-content.php:181
+#: inc/customizer-content.php:192
 msgid "Desktop image, Arabic (mirrored)"
 msgstr ""
 
-#: inc/customizer-content.php:182
+#: inc/customizer-content.php:193
 msgid "Mobile image, Arabic"
 msgstr ""
 
-#: inc/customizer-content.php:354
+#: inc/customizer-content.php:365
 msgid "Dream - Home Page"
 msgstr ""
 
-#: inc/customizer-content.php:355
+#: inc/customizer-content.php:366
 msgid "Dream - Products Page"
 msgstr ""
 
-#: inc/customizer-content.php:356
+#: inc/customizer-content.php:367
 msgid "Dream - About Page"
 msgstr ""
 
-#: inc/customizer-content.php:357
+#: inc/customizer-content.php:368
 msgid "Dream - Contact Page"
 msgstr ""
 
-#: inc/customizer-content.php:366
+#: inc/customizer-content.php:377
 msgid "Clear a section's text to hide that section entirely."
 msgstr ""
 
-#: inc/customizer-content.php:372
+#: inc/customizer-content.php:383
 msgid "- none -"
 msgstr ""
 
@@ -503,6 +518,26 @@ msgstr ""
 msgid "Change language"
 msgstr ""
 
+#. translators: %s: product name.
+#: inc/quotes.php:66
+#, php-format
+msgid "I would like a quote for: %s"
+msgstr ""
+
+#. translators: %s: product name.
+#: inc/quotes.php:84
+#, php-format
+msgid "Request a Quote: %s"
+msgstr ""
+
+#: inc/quotes.php:155
+msgid "Ordering in bulk?"
+msgstr ""
+
+#: inc/quotes.php:157
+msgid "Request a quote"
+msgstr ""
+
 #: inc/setup.php:53
 msgid "Primary Menu"
 msgstr ""
@@ -513,7 +548,7 @@ msgstr ""
 
 #. translators: %s: number of items in the cart.
 #: inc/template-tags.php:264
-#: inc/woocommerce.php:187
+#: inc/woocommerce.php:221
 #, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
@@ -543,52 +578,64 @@ msgid "Results for “%s”"
 msgstr ""
 
 #. translators: %s: the lowest price among a product's variations.
-#: inc/woocommerce.php:256
+#: inc/woocommerce.php:290
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: inc/woocommerce.php:303
+#: inc/woocommerce.php:341
 msgid "Choose options"
 msgstr ""
 
-#: inc/woocommerce.php:368
+#: inc/woocommerce.php:453
 msgid "Decrease quantity"
 msgstr ""
 
-#: inc/woocommerce.php:380
+#: inc/woocommerce.php:465
 msgid "Increase quantity"
 msgstr ""
 
-#: inc/woocommerce.php:404
+#: inc/woocommerce.php:489
 msgid "Added to your cart"
 msgstr ""
 
-#: inc/woocommerce.php:405
+#: inc/woocommerce.php:490
 msgid "View cart"
 msgstr ""
 
-#: inc/woocommerce.php:406
+#: inc/woocommerce.php:491
 msgid "Sorry, that could not be added to your cart."
 msgstr ""
 
-#: inc/woocommerce.php:407
+#: inc/woocommerce.php:492
 msgid "Dismiss"
 msgstr ""
 
-#: inc/woocommerce.php:460
+#: inc/woocommerce.php:672
+msgid "Product details"
+msgstr ""
+
+#: inc/woocommerce.php:674
+msgid "Postcode"
+msgstr ""
+
+#: inc/woocommerce.php:703
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/woocommerce.php:716
 msgid "No products matched your search"
 msgstr ""
 
-#: inc/woocommerce.php:461
+#: inc/woocommerce.php:717
 msgid "Try a shorter word, or browse the full range below."
 msgstr ""
 
-#: inc/woocommerce.php:463
+#: inc/woocommerce.php:719
 msgid "Nothing here yet"
 msgstr ""
 
-#: inc/woocommerce.php:464
+#: inc/woocommerce.php:720
 msgid "There are no products here at the moment."
 msgstr ""
 
@@ -630,15 +677,15 @@ msgstr ""
 msgid "Policies"
 msgstr ""
 
-#: template-parts/contact/form.php:46
+#: template-parts/contact/form.php:52
 msgid "Send us a message"
 msgstr ""
 
-#: template-parts/contact/form.php:76
+#: template-parts/contact/form.php:82
 msgid "Website"
 msgstr ""
 
-#: template-parts/contact/form.php:163
+#: template-parts/contact/form.php:169
 msgid "Send message"
 msgstr ""
 

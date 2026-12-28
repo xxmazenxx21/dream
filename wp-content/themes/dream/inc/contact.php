@@ -253,6 +253,17 @@ function dream_contact_store( $clean ) {
 }
 
 /**
+ * URL of the page that holds the contact form.
+ *
+ * @return string
+ */
+function dream_contact_url() {
+	$contact = get_page_by_path( 'contact' );
+
+	return $contact ? (string) get_permalink( $contact ) : home_url( '/' );
+}
+
+/**
  * Where contact form messages are sent.
  *
  * @return string The Customizer's recipient, or the WordPress admin email.
@@ -312,8 +323,7 @@ function dream_contact_submit() {
 	$strings = dream_contact_strings();
 
 	if ( ! $redirect ) {
-		$contact  = get_page_by_path( 'contact' );
-		$redirect = $contact ? get_permalink( $contact ) : home_url( '/' );
+		$redirect = dream_contact_url();
 	}
 
 	/**
@@ -338,7 +348,10 @@ function dream_contact_submit() {
 			wp_send_json_error( $payload );
 		}
 
-		if ( ! $ok ) {
+		if ( $ok ) {
+			// The quote has been asked for, so the form comes back empty.
+			$redirect = remove_query_arg( 'quote', $redirect );
+		} else {
 			// Values ride in a transient, never in the URL.
 			set_transient(
 				'dream_contact_err_' . dream_contact_visitor_key(),
@@ -363,6 +376,23 @@ function dream_contact_submit() {
 		$respond( false, $strings['error'] );
 	}
 
+	/*
+	 * Handed over raw on purpose: dream_contact_validate() is the single
+	 * place every field is sanitised, so the two request paths cannot end up
+	 * cleaning input differently. It runs before the spam checks so that a person
+	 * they stop by mistake gets their text back.
+	 */
+	// phpcs:disable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- every field is sanitised inside dream_contact_validate().
+	$result = dream_contact_validate(
+		array(
+			'name'    => isset( $_POST['dream_name'] ) ? wp_unslash( $_POST['dream_name'] ) : '',
+			'phone'   => isset( $_POST['dream_phone'] ) ? wp_unslash( $_POST['dream_phone'] ) : '',
+			'email'   => isset( $_POST['dream_email'] ) ? wp_unslash( $_POST['dream_email'] ) : '',
+			'message' => isset( $_POST['dream_message'] ) ? wp_unslash( $_POST['dream_message'] ) : '',
+		)
+	);
+	// phpcs:enable WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
 	// Honeypot: a real visitor never sees this field, so anything in it is a bot.
 	$honeypot = isset( $_POST['dream_website'] ) ? trim( sanitize_text_field( wp_unslash( $_POST['dream_website'] ) ) ) : '';
 
@@ -373,28 +403,12 @@ function dream_contact_submit() {
 
 	if ( '' !== $honeypot || ! $fresh || ( time() - $stamp ) < DREAM_CONTACT_MIN_TIME ) {
 		// Say as little as possible to a bot; a person retrying will succeed.
-		$respond( false, $strings['error'] );
+		$respond( false, $strings['error'], array(), $result['clean'] );
 	}
 
 	if ( dream_contact_rate_limited() ) {
-		$respond( false, $strings['error'] );
+		$respond( false, $strings['error'], array(), $result['clean'] );
 	}
-
-	/*
-	 * Handed over raw on purpose: dream_contact_validate() is the single
-	 * place every field is sanitised, so the two request paths cannot end up
-	 * cleaning input differently.
-	 */
-	// phpcs:disable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce verified above; every field is sanitised inside dream_contact_validate().
-	$result = dream_contact_validate(
-		array(
-			'name'    => isset( $_POST['dream_name'] ) ? wp_unslash( $_POST['dream_name'] ) : '',
-			'phone'   => isset( $_POST['dream_phone'] ) ? wp_unslash( $_POST['dream_phone'] ) : '',
-			'email'   => isset( $_POST['dream_email'] ) ? wp_unslash( $_POST['dream_email'] ) : '',
-			'message' => isset( $_POST['dream_message'] ) ? wp_unslash( $_POST['dream_message'] ) : '',
-		)
-	);
-	// phpcs:enable WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
 
 	if ( ! empty( $result['errors'] ) ) {
 		$respond( false, $strings['error'], $result['errors'], $result['clean'] );

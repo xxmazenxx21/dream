@@ -15,12 +15,16 @@ $dream_options = array(
 	// Egypt, EGP, no tax.
 	'woocommerce_default_country'                     => 'EG:EGC',
 	'woocommerce_currency'                            => 'EGP',
+	'woocommerce_currency_pos'                        => 'left_space',
 	'woocommerce_calc_taxes'                          => 'no',
 	'woocommerce_prices_include_tax'                  => 'no',
 
 	// Guests can buy; they may also create an account while doing so.
 	'woocommerce_enable_guest_checkout'               => 'yes',
 	'woocommerce_enable_signup_and_login_from_checkout' => 'yes',
+
+	// A new shop would only show empty review sections.
+	'woocommerce_enable_reviews'                      => 'no',
 
 	// WooCommerce hides a new store behind a "coming soon" page by default.
 	'woocommerce_coming_soon'                         => 'no',

@@ -8,6 +8,58 @@
  */
 
 /**
+ * List every spelling a string can have in the rendered HTML, itself first.
+ *
+ * TranslatePress keys on the string exactly as it appears there, and WordPress
+ * escapes the same character differently depending on the path it took:
+ *
+ *   esc_html()                  '  ->  &#039;      &  ->  &amp;
+ *   the_title() (convert_chars) &  ->  &#038;
+ *
+ * Seeding only the raw string leaves "Children's" and "Terms & Conditions"
+ * permanently untranslated.
+ *
+ * @param string $original Original string.
+ * @return string[]
+ */
+function dream_string_spellings( $original ) {
+	$escaped = esc_html( $original );
+
+	return array_values(
+		array_unique(
+			array(
+				$original,
+				$escaped,
+				str_replace( '&amp;', '&#038;', $escaped ),
+				wptexturize( $original ),
+				str_replace( '&amp;', '&#038;', esc_html( wptexturize( $original ) ) ),
+			)
+		)
+	);
+}
+
+/**
+ * Tell TranslatePress which strings belong to a post.
+ *
+ * Its Arabic search finds posts only through these links. It records them while
+ * it translates a page, but not for strings that were seeded, so a seeded
+ * product would be missing from the results.
+ *
+ * @param string[] $originals Original strings.
+ * @param int      $post_id   Post ID.
+ * @return void
+ */
+function dream_link_strings( array $originals, $post_id ) {
+	$query     = TRP_Translate_Press::get_trp_instance()->get_component( 'query' );
+	$originals = array_merge( ...array_map( 'dream_string_spellings', array_values( $originals ) ) );
+	$ids       = array_values( array_filter( $query->get_original_string_ids( $originals ) ) );
+
+	if ( $ids ) {
+		$query->set_original_string_meta_post_id( $ids, array_fill( 0, count( $ids ), $post_id ) );
+	}
+}
+
+/**
  * Write English => Arabic pairs into the TranslatePress dictionary.
  *
  * Uses TranslatePress's own TRP_Query API rather than touching its tables, and
@@ -30,29 +82,10 @@ function dream_seed_dictionary( array $pairs, $language = 'ar' ) {
 		return 0;
 	}
 
-	/*
-	 * TranslatePress keys on the string exactly as it appears in the rendered
-	 * HTML, and WordPress escapes the same character differently depending on
-	 * the path it took:
-	 *
-	 *   esc_html()                 '  ->  &#039;      &  ->  &amp;
-	 *   the_title() (convert_chars) &  ->  &#038;
-	 *
-	 * Seeding only the raw string leaves "Children's" and "Terms & Conditions"
-	 * permanently untranslated. Every spelling a string can legitimately
-	 * render as is written, so whichever one the page produces finds a match.
-	 */
+	// Whichever spelling the page produces must find a match.
 	foreach ( $pairs as $original => $translation ) {
-		$escaped  = esc_html( $original );
-		$variants = array(
-			$escaped,
-			str_replace( '&amp;', '&#038;', $escaped ),
-			wptexturize( $original ),
-			str_replace( '&amp;', '&#038;', esc_html( wptexturize( $original ) ) ),
-		);
-
-		foreach ( array_unique( $variants ) as $variant ) {
-			if ( $variant !== $original && ! isset( $pairs[ $variant ] ) ) {
+		foreach ( dream_string_spellings( $original ) as $variant ) {
+			if ( ! isset( $pairs[ $variant ] ) ) {
 				$pairs[ $variant ] = $translation;
 			}
 		}

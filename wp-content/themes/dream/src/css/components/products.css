@@ -19,14 +19,14 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		margin-block: var(--dream-section-y) 2rem;
+		margin-block-end: 2rem;
 		scroll-margin-block-start: calc(var(--dream-header-height) + 1rem);
 	}
 
 	/* The pills own their spacing on their own; inside the row the row sets it. */
 	.dream-shop-toolbar .dream-pills {
 		margin-block: 0;
-		flex: 1 1 18rem;
+		flex: 1 1 auto;
 	}
 
 	.dream-shop-toolbar__tools {
@@ -42,6 +42,13 @@
 		}
 	}
 
+	@media (width >= 56rem) {
+		.dream-shop-toolbar__tools {
+			flex: 0 1 34rem;
+			flex-wrap: nowrap;
+		}
+	}
+
 	/* --- product search --------------------------------------------------------- */
 
 	.dream-shop-search {
@@ -52,7 +59,8 @@
 		min-width: 0;
 	}
 
-	.dream-shop-search__field {
+	/* Two classes, to outrank input[type="search"] in forms.css. */
+	.dream-shop-search .dream-shop-search__field {
 		width: 100%;
 		min-width: 0;
 		padding-block: 0.625rem;
@@ -70,7 +78,7 @@
 		color: var(--color-ink-muted);
 	}
 
-	.dream-shop-search__field:focus {
+	.dream-shop-search .dream-shop-search__field:focus {
 		outline: none;
 		border-color: var(--color-primary);
 		box-shadow: 0 0 0 3px var(--color-primary-soft);
