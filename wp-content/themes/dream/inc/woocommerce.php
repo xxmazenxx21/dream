@@ -70,25 +70,7 @@ function dream_wc_wrapper_start() {
 			)
 		);
 	} elseif ( is_shop() ) {
-		$dream_heading = dream_content( 'shop', 'heading' );
-
-		if ( '' === $dream_heading ) {
-			// The banner hides itself without a heading; the page still needs its h1.
-			get_template_part( 'template-parts/page-hero', null, array( 'title' => woocommerce_page_title( false ) ) );
-		} else {
-			get_template_part(
-				'template-parts/banner',
-				null,
-				array(
-					'title'    => $dream_heading,
-					'tag'      => 'h1',
-					'lead'     => dream_content( 'shop', 'text' ),
-					'images'   => dream_content_banner_images( 'shop' ),
-					'variant'  => 'dark',
-					'priority' => true,
-				)
-			);
-		}
+		dream_page_banner( 'shop', 'products', 'dark' );
 	} elseif ( is_product_taxonomy() ) {
 		$dream_term = get_queried_object();
 
@@ -594,7 +576,7 @@ add_filter( 'wp_get_attachment_image_attributes', 'dream_translate_image_attribu
  * @return string
  */
 function dream_currency_symbol( $symbol, $currency ) {
-	return 'EGP' === $currency && ! is_admin() && dream_is_arabic() ? 'ج.م' : $symbol;
+	return 'EGP' === $currency && dream_is_arabic_output() ? 'ج.م' : $symbol;
 }
 add_filter( 'woocommerce_currency_symbol', 'dream_currency_symbol', 10, 2 );
 
@@ -605,9 +587,23 @@ add_filter( 'woocommerce_currency_symbol', 'dream_currency_symbol', 10, 2 );
  * @return string
  */
 function dream_price_format( $format ) {
-	return ! is_admin() && dream_is_arabic() ? '%2$s&nbsp;%1$s' : $format;
+	return dream_is_arabic_output() ? '%2$s&nbsp;%1$s' : $format;
 }
 add_filter( 'woocommerce_price_format', 'dream_price_format' );
+
+/**
+ * Keep the currency after the number in Arabic.
+ *
+ * The <bdi> around a price guesses its direction from the text and skips the
+ * symbol, which leaves only digits: it falls back to left to right.
+ *
+ * @param string $html Price markup.
+ * @return string
+ */
+function dream_price_direction( $html ) {
+	return dream_is_arabic_output() ? str_replace( '<bdi>', '<bdi dir="rtl">', $html ) : $html;
+}
+add_filter( 'wc_price', 'dream_price_direction' );
 
 /**
  * Translate the product's name inside a text WooCommerce builds around it.
@@ -658,7 +654,7 @@ function dream_quantity_label( $args, $product ) {
 add_filter( 'woocommerce_quantity_input_args', 'dream_quantity_label', 10, 2 );
 
 /**
- * Fill two gaps in WooCommerce's Arabic language pack.
+ * Fill a gap in WooCommerce's Arabic language pack.
  *
  * @param string $translation Translated text.
  * @param string $text        English text.
@@ -669,14 +665,7 @@ function dream_woocommerce_gettext( $translation, $text ) {
 		return $translation;
 	}
 
-	switch ( $text ) {
-		case 'Product Details':
-			return __( 'Product details', 'dream' );
-		case 'Postcode / ZIP':
-			return __( 'Postcode', 'dream' );
-		default:
-			return $translation;
-	}
+	return 'Product Details' === $text ? __( 'Product details', 'dream' ) : $translation;
 }
 add_filter( 'gettext_woocommerce', 'dream_woocommerce_gettext', 10, 2 );
 
@@ -774,3 +763,17 @@ function dream_home_product_ids( $limit ) {
 
 	return $featured ? $featured : wc_get_products( $query );
 }
+
+/**
+ * Change the photos of a product with a fade instead of a slide.
+ *
+ * @param array $options FlexSlider options.
+ * @return array
+ */
+function dream_gallery_options( $options ) {
+	$options['animation']      = 'fade';
+	$options['animationSpeed'] = 300;
+
+	return $options;
+}
+add_filter( 'woocommerce_single_product_carousel_options', 'dream_gallery_options' );

@@ -95,7 +95,7 @@ p.no-comments {
 
 /* The same press as .dream-btn in motion.css. */
 @media (prefers-reduced-motion: no-preference) {
-	.woocommerce .button:active:not(:disabled, .disabled),
+	body:not(.dream-still) .button:active:not(:disabled, .disabled),
 	.woocommerce #respond input#submit:active {
 		transform: scale(0.97);
 	}
@@ -182,12 +182,7 @@ p.no-comments {
 	border-radius: var(--radius-lg);
 	background-color: var(--color-surface);
 	text-align: start;
-	transition: box-shadow 200ms ease, transform 200ms ease;
-}
-
-.woocommerce ul.products li.product:hover {
-	box-shadow: var(--shadow-card);
-	transform: translateY(-2px);
+	transition: box-shadow 300ms ease, transform 300ms var(--dream-ease-out);
 }
 
 .woocommerce ul.products li.product a img {
@@ -781,14 +776,80 @@ body.lang-ar .woocommerce table.shop_table thead th {
 	float: none !important;
 }
 
+/* Two columns only when signed in: the login page has no navigation. */
+.woocommerce-account div.woocommerce:has(> .woocommerce-MyAccount-navigation) {
+	display: grid;
+	gap: 1.5rem;
+	align-items: start;
+}
+
+/* WooCommerce's clearfix would each take a cell of the grid. */
+.woocommerce-account div.woocommerce::before,
+.woocommerce-account div.woocommerce::after {
+	content: none;
+}
+
 @media (width >= 64rem) {
-	.woocommerce-account .woocommerce-MyAccount-wrapper,
-	.woocommerce-account div.woocommerce {
-		display: grid;
+	.woocommerce-account div.woocommerce:has(> .woocommerce-MyAccount-navigation) {
 		gap: 2rem;
-		grid-template-columns: 16rem 1fr;
-		align-items: start;
+		grid-template-columns: 16rem minmax(0, 1fr);
 	}
+
+	.woocommerce-account div.woocommerce > .woocommerce-notices-wrapper {
+		grid-column: 1 / -1;
+	}
+}
+
+/* Sign in and lost password: one card in the middle. */
+.woocommerce-account:not(.logged-in) div.woocommerce {
+	max-width: 30rem;
+	margin-inline: auto;
+}
+
+.woocommerce-account:not(.logged-in) div.woocommerce > h2 {
+	margin-block-end: 1.25rem;
+	font-size: 1.5rem;
+	text-align: center;
+}
+
+.woocommerce-account:not(.logged-in) div.woocommerce > form {
+	margin: 0;
+	padding: 1.5rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-xl);
+	background-color: var(--color-surface);
+}
+
+.woocommerce form.login .form-row:has(.woocommerce-form-login__rememberme) {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 1rem;
+}
+
+.woocommerce form.login .woocommerce-form-login__rememberme {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-weight: 500;
+}
+
+.woocommerce form.login .woocommerce-form-login__submit {
+	float: none;
+	margin: 0;
+}
+
+.woocommerce form.login .lost_password {
+	margin-block: 1rem 0;
+	text-align: center;
+}
+
+.woocommerce-account .woocommerce-MyAccount-navigation {
+	padding: 0.5rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-lg);
+	background-color: var(--color-surface);
 }
 
 .woocommerce-account .woocommerce-MyAccount-navigation ul {
@@ -814,6 +875,74 @@ body.lang-ar .woocommerce table.shop_table thead th {
 
 .woocommerce-account .woocommerce-MyAccount-content {
 	padding: 1.5rem;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content > :last-child {
+	margin-block-end: 0;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content h2,
+.woocommerce-account .woocommerce-MyAccount-content h3,
+.woocommerce-order-received .woocommerce-order h2 {
+	margin-block: 1.75rem 0.75rem;
+	font-size: 1.25rem;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content address,
+.woocommerce-order-received .woocommerce-order address {
+	padding: 1rem 1.25rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-md);
+	font-style: normal;
+}
+
+.woocommerce-account .woocommerce-MyAccount-content mark {
+	background: none;
+	color: inherit;
+	font-weight: 700;
+}
+
+.woocommerce-account .woocommerce-orders-table__cell-order-actions .button {
+	margin: 0;
+}
+
+/* --- order received ------------------------------------------------------------------ */
+
+.woocommerce ul.order_details {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+	gap: 1rem 1.5rem;
+	margin: 0 0 1.5rem;
+	padding: 1.25rem;
+	border: 1px solid var(--color-line);
+	border-radius: var(--radius-lg);
+	background-color: var(--color-surface);
+}
+
+.woocommerce ul.order_details::before,
+.woocommerce ul.order_details::after {
+	content: none;
+}
+
+.woocommerce ul.order_details li {
+	float: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	color: var(--color-ink-muted);
+	font-size: 0.8125rem;
+}
+
+.woocommerce ul.order_details li strong {
+	margin-block-start: 0.25rem;
+	color: var(--color-ink);
+	font-size: 1rem;
+	overflow-wrap: anywhere;
+}
+
+/* WooCommerce stripes its tables on phones, in a grey that is not ours. */
+.woocommerce table.shop_table_responsive tr:nth-child(2n) td {
+	background-color: transparent;
 }
 
 /* --- breadcrumb ---------------------------------------------------------------------- */
@@ -920,25 +1049,30 @@ body.lang-ar .woocommerce table.shop_table thead th {
 .woocommerce ul.products li.product a img {
 	margin: 0;
 	border-radius: 0;
-	transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+	transition: transform 300ms var(--dream-ease-out);
 }
 
-/* Hover lift and image push, pointer devices only. */
+/* With a mouse the card rises and its photo grows; a touch only presses it. The
+   category cards do the same in motion.css. */
 @media (hover: hover) and (pointer: fine) {
-	.woocommerce ul.products li.product:hover a img {
-		transform: scale(1.06);
+	.woocommerce ul.products li.product:hover {
+		box-shadow: var(--shadow-card);
 	}
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
 	.woocommerce ul.products li.product:hover {
-		transform: none;
+		transform: translateY(-4px);
 	}
 
-	.woocommerce ul.products li.product a img,
 	.woocommerce ul.products li.product:hover a img {
-		transition: none;
-		transform: none;
+		transform: scale(1.05);
+	}
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+	.woocommerce ul.products li.product:active:not(:has(.button:active)) {
+		transform: scale(0.98);
 	}
 }
 
@@ -1004,21 +1138,6 @@ body.lang-ar .dream-loop__cat {
 
 .woocommerce ul.products li.product .added_to_cart {
 	display: none;
-}
-
-/* Staggered reveal. js/modules/shop.js marks only the cards below the screen,
-   sets each one's delay, and removes both classes when the entrance is over, so
-   that hover goes back to its own transition. */
-.woocommerce ul.products li.product.is-waiting {
-	opacity: 0;
-	transform: translateY(1.25rem);
-	transition: none;
-}
-
-.woocommerce ul.products li.product.is-waiting.is-revealed {
-	opacity: 1;
-	transform: none;
-	transition: opacity 500ms var(--dream-ease-out), transform 500ms var(--dream-ease-out), box-shadow 200ms ease;
 }
 
 /* ---------------------------------------------------------------------------
@@ -1234,12 +1353,12 @@ body.lang-ar .dream-single__cat {
 	background-color: var(--color-primary-soft);
 }
 
-.dream-qty__btn:active {
+body:not(.dream-still) .dream-qty__btn:active {
 	transform: scale(0.9);
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.dream-qty__btn:active {
+	body:not(.dream-still) .dream-qty__btn:active {
 		transform: none;
 	}
 }

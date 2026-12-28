@@ -1,6 +1,6 @@
 /**
- * Product archive behaviour: the category pill indicator, the staggered grid
- * reveal, and the button states for WooCommerce's own AJAX add-to-cart.
+ * Product archive behaviour: the category pill indicator, and the button states
+ * for WooCommerce's own AJAX add-to-cart.
  */
 
 import { showCartNotice } from './cart-notice.js';
@@ -58,61 +58,6 @@ function initPills() {
 	window.addEventListener( 'resize', () => place( active, false ) );
 }
 
-const CARD_STEP_MS = 70;
-const CARD_ENTRANCE_MS = 500;
-
-/**
- * Reveal product cards in a short stagger as the grid scrolls into view.
- *
- * Cards already on screen are left alone: the visitor has seen them, and hiding
- * them to animate them again would flash.
- */
-function initGrid() {
-	const cards = [ ...document.querySelectorAll( '.woocommerce ul.products li.product' ) ];
-
-	if ( ! cards.length || ! ( 'IntersectionObserver' in window ) || reduced() ) {
-		return;
-	}
-
-	const observer = new IntersectionObserver(
-		( entries ) => {
-			entries.forEach( ( { target, isIntersecting } ) => {
-				if ( ! isIntersecting ) {
-					return;
-				}
-
-				const delay = Number( target.dataset.revealIndex || 0 ) * CARD_STEP_MS;
-				target.style.transitionDelay = `${ delay }ms`;
-				target.classList.add( 'is-revealed' );
-				observer.unobserve( target );
-
-				// Left in place, the delay and the entrance's transition would
-				// also apply to the card's hover.
-				window.setTimeout( () => {
-					target.classList.remove( 'is-waiting', 'is-revealed' );
-					target.style.transitionDelay = '';
-				}, delay + CARD_ENTRANCE_MS + 50 );
-			} );
-		},
-		{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
-	);
-
-	// The stagger restarts with each desktop row, or a lower row would start late.
-	const perRow = ( card ) => ( card.parentElement.classList.contains( 'columns-3' ) ? 3 : 4 );
-
-	// Measure every card before changing any, so the page is laid out once.
-	const waiting = cards.map( ( card ) => card.getBoundingClientRect().top >= window.innerHeight );
-
-	cards.forEach( ( card, index ) => {
-		if ( ! waiting[ index ] ) {
-			return;
-		}
-		card.dataset.revealIndex = String( index % perRow( card ) );
-		card.classList.add( 'is-waiting' );
-		observer.observe( card );
-	} );
-}
-
 /**
  * Loading and success states for WooCommerce's archive add-to-cart buttons.
  *
@@ -147,8 +92,51 @@ function initArchiveButtons() {
 	} );
 }
 
+/**
+ * Fade the product photo in when the chosen option brings another one.
+ *
+ * WooCommerce swaps the address of the image, so that is what is watched.
+ */
+function initPhotoFade() {
+	const photo = document.querySelector( '.woocommerce-product-gallery__image img' );
+
+	if ( ! photo || window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches ) {
+		return;
+	}
+
+	let shown = photo.getAttribute( 'src' );
+
+	new MutationObserver( () => {
+		const next = photo.getAttribute( 'src' );
+		if ( next === shown ) {
+			return;
+		}
+		shown = next;
+
+		const fade = () => photo.animate( [ { opacity: 0 }, { opacity: 1 } ], { duration: 300, easing: 'ease-out' } );
+		// decode() waits for the new file, so the old photo is not what fades in.
+		photo.decode().then( fade, () => {} );
+	} ).observe( photo, { attributes: true, attributeFilter: [ 'src' ] } );
+}
+
+/**
+ * Turn Arabic digits in a phone field into the ones WooCommerce accepts, as they
+ * are typed. The server does it too.
+ */
+function initPhoneDigits() {
+	document.querySelectorAll( '.woocommerce input[type="tel"]' ).forEach( ( field ) => {
+		field.addEventListener( 'input', () => {
+			const latin = field.value.replace( /[٠-٩]/g, ( digit ) => digit.charCodeAt( 0 ) - 0x660 );
+			if ( latin !== field.value ) {
+				field.value = latin;
+			}
+		} );
+	} );
+}
+
 export default function initShop() {
+	initPhoneDigits();
+	initPhotoFade();
 	initPills();
-	initGrid();
 	initArchiveButtons();
 }

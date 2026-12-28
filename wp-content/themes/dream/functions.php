@@ -29,4 +29,6 @@ require_once DREAM_DIR . '/inc/contact.php';
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once DREAM_DIR . '/inc/woocommerce.php';
 	require_once DREAM_DIR . '/inc/quotes.php';
+	require_once DREAM_DIR . '/inc/checkout.php';
+	require_once DREAM_DIR . '/inc/emails.php';
 }
