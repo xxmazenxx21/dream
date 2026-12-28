@@ -37,7 +37,8 @@ fi
 step "Plugins"
 # TranslatePress redirects to its onboarding screen and exits as soon as it is
 # activated, which would end the WP-CLI process halfway. Unhook that first.
-no_redirect="add_action( 'activated_plugin', function () { remove_action( 'activated_plugin', 'trp_plugin_activation_redirect' ); }, 1 );"
+# WP_CLI::add_wp_hook, because --exec runs before WordPress defines add_action.
+no_redirect="WP_CLI::add_wp_hook( 'activated_plugin', function () { remove_action( 'activated_plugin', 'trp_plugin_activation_redirect' ); }, 1 );"
 for plugin in woocommerce translatepress-multilingual seo-by-rank-math query-monitor; do
 	wp plugin is-installed "$plugin" || download wp plugin install "$plugin"
 	wp plugin is-active "$plugin" || wp plugin activate "$plugin" --exec="$no_redirect"
