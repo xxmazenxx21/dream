@@ -11,9 +11,10 @@
 		align-items: center;
 		justify-content: center;
 		gap: 0.5rem;
-		padding: 0.75rem 1.5rem;
+		padding-block: calc(0.75rem + var(--dream-btn-shift)) calc(0.75rem - var(--dream-btn-shift));
+		padding-inline: 1.5rem;
 		border: 1px solid transparent;
-		border-radius: var(--radius-full, 9999px);
+		border-radius: var(--radius-button);
 		background-color: var(--color-primary);
 		color: var(--color-ink-invert);
 		font-family: inherit;
@@ -41,12 +42,13 @@
 		cursor: not-allowed;
 	}
 
+	/* The brand red, exactly: accent is #e01b24, accent-strong its hover. */
 	.dream-btn--accent {
-		background-color: var(--color-accent-strong);
+		background-color: var(--color-accent);
 	}
 
 	.dream-btn--accent:hover {
-		background-color: var(--color-accent-800);
+		background-color: var(--color-accent-strong);
 	}
 
 	.dream-btn--outline {
@@ -55,7 +57,10 @@
 		color: var(--color-primary);
 	}
 
-	.dream-btn--outline:hover {
+	/* on-dark.css turns the label white in the same three states. */
+	.dream-btn--outline:hover,
+	.dream-btn--outline:focus-visible,
+	.dream-btn--outline:active {
 		background-color: var(--color-primary);
 		color: var(--color-ink-invert);
 	}
@@ -71,12 +76,14 @@
 	}
 
 	.dream-btn--sm {
-		padding: 0.5rem 1rem;
+		padding-block: calc(0.5rem + var(--dream-btn-shift)) calc(0.5rem - var(--dream-btn-shift));
+		padding-inline: 1rem;
 		font-size: 0.875rem;
 	}
 
 	.dream-btn--lg {
-		padding: 0.9375rem 2rem;
+		padding-block: calc(0.9375rem + var(--dream-btn-shift)) calc(0.9375rem - var(--dream-btn-shift));
+		padding-inline: 2rem;
 		font-size: 1rem;
 	}
 

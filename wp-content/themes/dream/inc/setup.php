@@ -45,6 +45,9 @@ function dream_setup() {
 		)
 	);
 
+	// Between WordPress's 300 and 768: a logo or a small card at 2x or 3x.
+	add_image_size( 'dream-small', 400 );
+
 	register_nav_menus(
 		array(
 			'primary'      => __( 'Primary Menu', 'dream' ),

@@ -15,10 +15,12 @@ cd "$(dirname "$0")/.."
 BASE=$(require_env WP_URL) || exit 1
 WHICH="${1:-both}"
 
-# Structural pages only. Add category and product URLs once they exist.
+# Add product URLs once they exist.
 PATHS=(
 	""
 	"products/"
+	"product-category/adults/"
+	"product-category/kids/"
 	"about/"
 	"contact/"
 	"policies/"

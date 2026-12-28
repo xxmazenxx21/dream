@@ -73,9 +73,12 @@ for part in dream-header dream-footer dream-offcanvas dream-langs__item dream-ca
 	check "$(has "$part" en-home)" "renders: $part"
 done
 check "$(has 'dream-brand__text|custom-logo' en-home)" "site name or logo renders"
-for page in products about contact policies; do
+for page in home products about contact policies; do
 	check "$(is "$(grep -c '<h1' "$TMP/en-$page")" 1)" "$page has exactly one h1"
 done
+check "$(has 'dream-banner__title' en-home)" "home hero renders"
+check "$(has 'dream-banner__accent"[^>]*>بحلم<' ar-home)" "the red word of the Arabic heading is translated"
+check "$(lacks '(alt|title)="بحلم"|>بحلم</a>' ar-home)" "the site name stays Dream in Arabic"
 check "$(has 'dream-shop-search' en-products)" "shop toolbar renders"
 check "$(has 'woocommerce-cart-form|cart-empty|wc-empty-cart-message' en-cart)" "cart renders the classic template"
 check "$(lacks 'wp-block-woocommerce-(cart|checkout)' en-checkout)" "cart and checkout are not block templates"

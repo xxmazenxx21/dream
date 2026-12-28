@@ -97,7 +97,7 @@ services:
       - ./config/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:z
       - ./backups:/backups:z
       - ./scripts:/scripts:z
-      # Source art, for the media seeders the design stage will add.
+      # Source images, read by scripts/setup/media.php.
       - ./assets:/assets:z
     working_dir: /var/www/html
     entrypoint: ["wp"]

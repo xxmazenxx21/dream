@@ -1,0 +1,200 @@
+/* ---------------------------------------------------------------------------
+ * Photo banner: live text over an image (template-parts/banner.php).
+ * ---------------------------------------------------------------------------
+ * Below 48rem the text sits in normal flow on a solid colour, with the mobile
+ * image under it. From 48rem up the desktop image fills the band and the text
+ * lies over its empty side.
+ *
+ * The photos carry no text and come in one version per language, already
+ * mirrored, so nothing here flips an image. Text on the dark variant is
+ * coloured in on-dark.css.
+ * ------------------------------------------------------------------------ */
+
+@layer components {
+	.dream-banner {
+		/* Desktop band, and the part of the mobile image that stays visible.
+		   Both are cropped from the top: the products stand at the bottom. */
+		--dream-banner-ratio: 1920 / 600;
+		--dream-banner-crop: 1080 / 590;
+		/* Kept clear under the text for the shelf or wave, as a share of the
+		   width - which is what a percentage padding measures. */
+		--dream-banner-floor: 6.5%;
+		--dream-banner-bg: var(--color-surface);
+		--dream-banner-fade: 12%;
+
+		position: relative;
+		background-color: var(--dream-banner-bg);
+	}
+
+	.dream-banner--hero {
+		--dream-banner-ratio: 1920 / 800;
+		--dream-banner-crop: 1080 / 830;
+		--dream-banner-floor: 6%;
+	}
+
+	.dream-banner--dark {
+		--dream-banner-bg: var(--color-primary);
+		--dream-banner-fade: 22%;
+	}
+
+	/* --- text --------------------------------------------------------------- */
+
+	.dream-banner__inner {
+		padding-block: 2.25rem 1.25rem;
+	}
+
+	.dream-banner__title {
+		margin-block-end: 0.75rem;
+		font-size: clamp(1.625rem, 7.2vw, 2.5rem);
+		font-weight: 800;
+		line-height: 1.12;
+	}
+
+	.dream-banner--hero .dream-banner__title {
+		font-size: clamp(1.75rem, 8.5vw, 2.75rem);
+	}
+
+	/* Tajawal's dots and tails need more room between lines. It also runs much
+	   narrower, so without a limit the short Arabic headings would sit on one
+	   line where the design has two. */
+	body.lang-ar .dream-banner__title {
+		max-width: 8em;
+		line-height: 1.3;
+	}
+
+	.dream-banner__accent {
+		color: var(--color-accent);
+	}
+
+	.dream-banner__lead {
+		max-width: 34rem;
+		margin-block-end: 1.25rem;
+		color: var(--color-ink-muted);
+		font-size: 1.0625rem;
+		font-weight: 500;
+		line-height: 1.6;
+	}
+
+	.dream-banner__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.dream-banner__actions .dream-btn {
+		padding-inline: 1rem;
+	}
+
+	/* The photo shows through a transparent button. */
+	.dream-banner--light .dream-btn--outline:not(:hover, :focus-visible, :active) {
+		background-color: var(--color-surface);
+	}
+
+	/* --- image --------------------------------------------------------------- */
+
+	.dream-banner__media {
+		position: relative;
+	}
+
+	.dream-banner__media img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: var(--dream-banner-crop);
+		object-fit: cover;
+		object-position: center bottom;
+	}
+
+	/* Blends the cropped edge into the solid colour above it. */
+	.dream-banner__media::before {
+		content: "";
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline: 0;
+		height: var(--dream-banner-fade);
+		background-image: linear-gradient(to bottom, var(--dream-banner-bg), transparent);
+	}
+
+	@media (width >= 48rem) {
+		/* No overflow rule here: clipping would stop the band from growing with
+		   its text when a visitor enlarges the font. */
+		.dream-banner {
+			display: grid;
+			width: 100%;
+			max-height: 56rem;
+			aspect-ratio: var(--dream-banner-ratio);
+		}
+
+		.dream-banner__media {
+			position: absolute;
+			inset: 0;
+		}
+
+		.dream-banner__media::before {
+			content: none;
+		}
+
+		.dream-banner__media img {
+			height: 100%;
+			aspect-ratio: auto;
+		}
+
+		.dream-banner__inner {
+			position: relative;
+			z-index: 1; /* the image comes later in the markup */
+			display: grid;
+			align-content: center;
+			justify-items: start;
+			padding-block: 1rem var(--dream-banner-floor);
+		}
+
+		.dream-banner__text {
+			max-width: 42%;
+		}
+
+		.dream-banner__title {
+			margin-block-end: 0.25em;
+			font-size: min(3.3vw, 3.75rem);
+		}
+
+		.dream-banner--hero .dream-banner__title {
+			font-size: min(3.65vw, 4.375rem);
+		}
+
+		.dream-banner__lead {
+			margin-block-end: clamp(0.75rem, 1.6vw, 1.875rem);
+			font-size: clamp(0.875rem, 1.3vw, 1.375rem);
+			line-height: 1.5;
+		}
+
+		.dream-banner__actions {
+			gap: 0.625rem;
+		}
+
+		.dream-banner__actions .dream-btn {
+			padding-block: calc(0.5625rem + var(--dream-btn-shift)) calc(0.5625rem - var(--dream-btn-shift));
+			padding-inline: 0.875rem;
+			font-size: 0.8125rem;
+		}
+	}
+
+	@media (width >= 64rem) {
+		.dream-banner__actions .dream-btn {
+			padding-block: calc(0.75rem + var(--dream-btn-shift)) calc(0.75rem - var(--dream-btn-shift));
+			padding-inline: 1.375rem;
+			font-size: 0.9375rem;
+		}
+	}
+
+	@media (width >= 80rem) {
+		.dream-banner__actions {
+			gap: 1rem;
+		}
+
+		.dream-banner__actions .dream-btn {
+			padding-block: calc(0.9375rem + var(--dream-btn-shift)) calc(0.9375rem - var(--dream-btn-shift));
+			padding-inline: 2rem;
+			font-size: 1rem;
+		}
+	}
+}

@@ -145,6 +145,22 @@
 		color: var(--color-ink-invert);
 	}
 
+	/* On a phone the logo leaves room for one language, so the header offers the
+	   other one only. The menu panel still shows both. */
+	@media (width < 30rem) {
+		.dream-header__inner {
+			gap: 0.5rem;
+		}
+
+		.dream-header__actions {
+			gap: 0.125rem;
+		}
+
+		.dream-header .dream-langs__item.is-active {
+			display: none;
+		}
+	}
+
 	/* --- cart button --------------------------------------------------------- */
 
 	.dream-cart {

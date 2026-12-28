@@ -5,9 +5,9 @@ Generate the Dream colour scales and audit them for WCAG AA contrast.
     python3 scripts/brand/tokens.py            # print the scales + audit
     python3 scripts/brand/tokens.py --check    # audit only, non-zero on failure
 
-TODO: the palette is a neutral greyscale placeholder until the logo is
-supplied. To rebrand: set the three ANCHORS and the neutrals below, run this
-script, and copy the printed values into the two mirrors:
+The anchors are the brand's own navy, red and light blue. To change a colour:
+edit the ANCHORS or the neutrals below, run this script, and copy the printed
+values into the two mirrors:
     wp-content/themes/dream/src/css/tokens.css   (Tailwind v4 @theme)
     wp-content/themes/dream/theme.json           (editor presets)
 
@@ -23,11 +23,11 @@ from pathlib import Path
 
 THEME = Path(__file__).resolve().parents[2] / "wp-content/themes/dream"
 
-# name: (hex, step the hex sits on). TODO: sample these from the logo.
+# name: (hex, step the hex sits on).
 ANCHORS = {
-    "primary": ("#333333", 800),
-    "accent": ("#8C8C8C", 400),
-    "highlight": ("#BDBDBD", 400),
+    "primary": ("#1B2F78", 800),
+    "accent": ("#E01B24", 600),
+    "highlight": ("#29ABE2", 400),
 }
 STEPS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900]
 
@@ -89,7 +89,7 @@ def expected_tokens(scales):
         "ink": p[800], "ink-muted": MUTED, "ink-invert": "#FFFFFF",
         "line": BORDER, "line-strong": p[200],
         "primary": p[800], "primary-hover": p[900], "primary-soft": p[100],
-        "accent": a[400], "accent-strong": a[700], "accent-soft": a[100],
+        "accent": a[600], "accent-strong": a[700], "accent-soft": a[100],
         "highlight": h[400],
         "success": SUCCESS, "error": ERROR, "focus": a[600],
     }
@@ -117,14 +117,19 @@ def mirror_errors(expected):
     return errors
 
 
-# Neutrals. TODO: tint towards the brand once the logo is supplied.
-BG = "#FAFAFA"       # page background
+# Neutrals, tinted towards the navy.
+BG = "#F7FAFD"       # page background
 SURFACE = "#FFFFFF"  # cards
-MUTED = "#5F5F5F"
-BORDER = "#E5E5E5"
+MUTED = "#4F5B7A"
+BORDER = "#DDE6F1"
 # Status colours stay red and green: a grey error message is not an error.
 SUCCESS = "#1F7A3F"
 ERROR = "#B91C1C"
+# The lightest pixel behind the text of the home export banner, sampled from
+# home-export-desktop-{en,ar}.webp. Sample it again if the image changes.
+EXPORT_BLUE = "#2A58AD"
+# The darkest pixel behind the text of the home hero, from home-hero-desktop-*.
+HERO_PHOTO = "#D1D8DC"
 
 
 def main():
@@ -148,7 +153,11 @@ def main():
         ("muted text on surface",      MUTED, SURFACE, 4.5),
         ("white on primary button",    "#FFFFFF", scales["primary"][800], 4.5),
         ("white on primary hover",     "#FFFFFF", scales["primary"][900], 4.5),
-        ("white on accent button",      "#FFFFFF", scales["accent"][700], 4.5),
+        ("white on accent button",     "#FFFFFF", scales["accent"][600], 4.5),
+        ("white on accent hover",      "#FFFFFF", scales["accent"][700], 4.5),
+        ("accent heading on surface (large)", scales["accent"][600], SURFACE, 3.0),
+        ("accent text on tint",        scales["accent"][700], scales["primary"][50], 4.5),
+        ("muted text on tint",         MUTED, scales["primary"][50], 4.5),
         ("accent text on bg",           scales["accent"][700], BG, 4.5),
         ("accent text on surface",      scales["accent"][700], SURFACE, 4.5),
         ("link on bg",            scales["primary"][700], BG, 4.5),
@@ -157,6 +166,9 @@ def main():
         ("highlight on primary (large)", scales["highlight"][400], scales["primary"][800], 3.0),
         ("error on surface",           ERROR, SURFACE, 4.5),
         ("success on surface",         SUCCESS, SURFACE, 4.5),
+        ("title on hero photo",        TEXT, HERO_PHOTO, 4.5),
+        ("lead on hero photo",         MUTED, HERO_PHOTO, 4.5),
+        ("red word on hero photo (large)", scales["accent"][600], HERO_PHOTO, 3.0),
 
         # --- text on dark surfaces (src/css/components/on-dark.css) ---------
         # The gradient hero runs primary-900 -> primary-800 -> primary-700, so every
@@ -173,6 +185,12 @@ def main():
         ("outline button on bg",       scales["primary"][800], BG, 4.5),
         ("outline button hover fill",  "#FFFFFF", scales["primary"][800], 4.5),
         ("focus ring on dark",         scales["highlight"][400], scales["primary"][800], 3.0),
+        # The dark banner: solid primary-800 below 48rem, a blue photo above it.
+        ("white on dark banner",       "#FFFFFF", scales["primary"][800], 4.5),
+        ("lead on dark banner",        scales["primary"][100], scales["primary"][800], 4.5),
+        ("white on export photo",      "#FFFFFF", EXPORT_BLUE, 4.5),
+        ("lead on export photo",       scales["primary"][100], EXPORT_BLUE, 4.5),
+        ("focus ring on export photo", "#FFFFFF", EXPORT_BLUE, 3.0),
     ]
 
     print("\nWCAG audit")

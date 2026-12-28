@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dream 0.1.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28T18:30:06+00:00\n"
+"POT-Creation-Date: 2026-12-28T20:53:37+00:00\n"
 "PO-Revision-Date: 2026-10-23 19:24+0000\n"
 "Last-Translator: Dream\n"
 "Language-Team: Arabic\n"
@@ -39,43 +39,23 @@ msgstr "الصفحة التي تبحث عنها غير موجودة أو تم ن
 msgid "Back to home"
 msgstr "العودة إلى الرئيسية"
 
-#: footer.php:31
+#: footer.php:38
 msgid "Quick links"
 msgstr "روابط سريعة"
 
-#: footer.php:32
+#: footer.php:39
 msgid "Quick Links"
 msgstr "روابط سريعة"
 
-#: footer.php:49
+#: footer.php:56
 msgid "Contact Us"
 msgstr "تواصل معنا"
 
 #. translators: 1: current year, 2: site name.
-#: footer.php:61
+#: footer.php:68
 #, php-format
 msgid "&copy; %1$s %2$s. All rights reserved."
 msgstr "&copy; %1$s %2$s. جميع الحقوق محفوظة."
-
-#: front-page.php:17
-msgid "Hero"
-msgstr "الواجهة"
-
-#: front-page.php:18
-msgid "Categories"
-msgstr "الفئات"
-
-#: front-page.php:19
-msgid "Featured products"
-msgstr "منتجات مميزة"
-
-#: front-page.php:20
-msgid "Spotlight"
-msgstr "منتج تحت الضوء"
-
-#: front-page.php:21 page-about.php:25
-msgid "Call to action"
-msgstr "دعوة لاتخاذ إجراء"
 
 #: header.php:24
 msgid "Skip to content"
@@ -172,27 +152,270 @@ msgstr "البريد الإلكتروني"
 msgid "New contact message - %s"
 msgstr "رسالة تواصل جديدة - %s"
 
-#: inc/customizer-content.php:219
+#: inc/customizer-content.php:51
+msgid "Hero"
+msgstr "الواجهة"
+
+#: inc/customizer-content.php:55 inc/customizer-content.php:88
+#: inc/customizer-content.php:103 inc/customizer-content.php:113
+#: inc/customizer-content.php:125
+msgid "Heading"
+msgstr "العنوان"
+
+#: inc/customizer-content.php:55
+msgid "Every smile starts with a"
+msgstr "كل ابتسامة تبدأ"
+
+#: inc/customizer-content.php:60
+msgid "Heading, last word in red"
+msgstr "العنوان، الكلمة الأخيرة بالأحمر"
+
+#: inc/customizer-content.php:61
+msgctxt "last word of the home heading"
+msgid "Dream"
+msgstr "بحلم"
+
+#: inc/customizer-content.php:63 inc/customizer-content.php:126
+msgid "Text"
+msgstr "النص"
+
+#: inc/customizer-content.php:63
+msgid "Soft, medium and hard toothbrushes for adults, soft ones for kids. Made in Egypt, ready for export."
+msgstr "فرش أسنان للكبار بشعيرات ناعمة ومتوسطة وصلبة، وفرش ناعمة للأطفال. صناعة مصرية جاهزة للتصدير."
+
+#: inc/customizer-content.php:64 inc/customizer-content.php:127
+msgid "Red button"
+msgstr "الزر الأحمر"
+
+#: inc/customizer-content.php:64 inc/customizer-content.php:127
+msgid "Request a Quote"
+msgstr "اطلب عرض سعر"
+
+#: inc/customizer-content.php:65 inc/customizer-content.php:128
+msgid "Red button links to"
+msgstr "رابط الزر الأحمر"
+
+#: inc/customizer-content.php:66
+msgid "Outline button"
+msgstr "الزر المفرّغ"
+
+#: inc/customizer-content.php:66
+msgid "View Products"
+msgstr "تصفح المنتجات"
+
+#: inc/customizer-content.php:67
+msgid "Outline button links to"
+msgstr "رابط الزر المفرّغ"
+
+#: inc/customizer-content.php:73
+msgid "Features"
+msgstr "المزايا"
+
+#: inc/customizer-content.php:76
+msgid "First feature"
+msgstr "الميزة الأولى"
+
+#: inc/customizer-content.php:76
+msgid "Fresh Breath"
+msgstr "نفس منعش"
+
+#: inc/customizer-content.php:77
+msgid "First icon"
+msgstr "الأيقونة الأولى"
+
+#: inc/customizer-content.php:78
+msgid "Second feature"
+msgstr "الميزة الثانية"
+
+#: inc/customizer-content.php:78
+msgid "Cleans Deep"
+msgstr "تنظيف عميق"
+
+#: inc/customizer-content.php:79
+msgid "Second icon"
+msgstr "الأيقونة الثانية"
+
+#: inc/customizer-content.php:80
+msgid "Third feature"
+msgstr "الميزة الثالثة"
+
+#: inc/customizer-content.php:80
+msgid "Healthier Gums"
+msgstr "لثة أكثر صحة"
+
+#: inc/customizer-content.php:81
+msgid "Third icon"
+msgstr "الأيقونة الثالثة"
+
+#: inc/customizer-content.php:85
+msgid "Categories"
+msgstr "الفئات"
+
+#: inc/customizer-content.php:88
+msgid "Find your brush"
+msgstr "اختر فرشاتك"
+
+#: inc/customizer-content.php:89
+msgid "First card title"
+msgstr "عنوان البطاقة الأولى"
+
+#: inc/customizer-content.php:89
+msgid "Adults"
+msgstr "للكبار"
+
+#: inc/customizer-content.php:90
+msgid "First card text"
+msgstr "نص البطاقة الأولى"
+
+#: inc/customizer-content.php:90
+msgid "Soft, medium and hard bristles"
+msgstr "شعيرات ناعمة ومتوسطة وصلبة"
+
+#: inc/customizer-content.php:91
+msgid "First card image"
+msgstr "صورة البطاقة الأولى"
+
+#: inc/customizer-content.php:92
+msgid "First card links to"
+msgstr "رابط البطاقة الأولى"
+
+#: inc/customizer-content.php:93
+msgid "Second card title"
+msgstr "عنوان البطاقة الثانية"
+
+#: inc/customizer-content.php:93
+msgid "Kids"
+msgstr "للأطفال"
+
+#: inc/customizer-content.php:94
+msgid "Second card text"
+msgstr "نص البطاقة الثانية"
+
+#: inc/customizer-content.php:94
+msgid "Small heads and soft bristles"
+msgstr "رأس صغير وشعيرات ناعمة"
+
+#: inc/customizer-content.php:95
+msgid "Second card image"
+msgstr "صورة البطاقة الثانية"
+
+#: inc/customizer-content.php:96
+msgid "Second card links to"
+msgstr "رابط البطاقة الثانية"
+
+#: inc/customizer-content.php:100 template-parts/home/featured.php:23
+msgid "Featured products"
+msgstr "منتجات مميزة"
+
+#: inc/customizer-content.php:103
+msgid "From our range"
+msgstr "من منتجاتنا"
+
+#: inc/customizer-content.php:104
+msgid "Link"
+msgstr "الرابط"
+
+#: inc/customizer-content.php:104 inc/woocommerce.php:478
+msgid "View all products"
+msgstr "عرض كل المنتجات"
+
+#: inc/customizer-content.php:105
+msgid "Link goes to"
+msgstr "وجهة الرابط"
+
+#: inc/customizer-content.php:109
+msgid "Spotlight"
+msgstr "منتج تحت الضوء"
+
+#: inc/customizer-content.php:112
+msgid "Small heading above"
+msgstr "عنوان صغير بالأعلى"
+
+#: inc/customizer-content.php:112
+msgid "Made for comfort"
+msgstr "مصممة لراحتك"
+
+#: inc/customizer-content.php:113
+msgid "Gentle on enamel, easy in the hand"
+msgstr "لطيفة على المينا، مريحة في اليد"
+
+#: inc/customizer-content.php:114
+msgid "First point"
+msgstr "النقطة الأولى"
+
+#: inc/customizer-content.php:114
+msgid "End-rounded bristles that brush without scratching enamel"
+msgstr "شعيرات بأطراف دائرية تنظف دون خدش المينا"
+
+#: inc/customizer-content.php:115
+msgid "Second point"
+msgstr "النقطة الثانية"
+
+#: inc/customizer-content.php:115
+msgid "Curved bristles that follow the line of your teeth"
+msgstr "شعيرات منحنية تتبع ميل الأسنان"
+
+#: inc/customizer-content.php:116
+msgid "Third point"
+msgstr "النقطة الثالثة"
+
+#: inc/customizer-content.php:116
+msgid "A flexible handle for better control and balanced pressure"
+msgstr "مقبض مرن لتحكم أفضل وضغط متوازن"
+
+#: inc/customizer-content.php:117
+msgid "Image"
+msgstr "الصورة"
+
+#: inc/customizer-content.php:121
+msgid "Export banner"
+msgstr "بانر التصدير"
+
+#: inc/customizer-content.php:125
+msgid "Bring Dream to your market"
+msgstr "وفّر Dream في سوقك"
+
+#: inc/customizer-content.php:126
+msgid "Message us for wholesale prices and export orders."
+msgstr "راسلنا لمعرفة أسعار الجملة وطلبات التصدير."
+
+#: inc/customizer-content.php:179
+msgid "Desktop image, English"
+msgstr "صورة سطح المكتب، الإنجليزية"
+
+#: inc/customizer-content.php:180
+msgid "Mobile image, English"
+msgstr "صورة الجوال، الإنجليزية"
+
+#: inc/customizer-content.php:181
+msgid "Desktop image, Arabic (mirrored)"
+msgstr "صورة سطح المكتب، العربية (معكوسة)"
+
+#: inc/customizer-content.php:182
+msgid "Mobile image, Arabic"
+msgstr "صورة الجوال، العربية"
+
+#: inc/customizer-content.php:354
 msgid "Dream - Home Page"
 msgstr "Dream - الصفحة الرئيسية"
 
-#: inc/customizer-content.php:220
+#: inc/customizer-content.php:355
 msgid "Dream - Products Page"
 msgstr "Dream - صفحة المنتجات"
 
-#: inc/customizer-content.php:221
+#: inc/customizer-content.php:356
 msgid "Dream - About Page"
 msgstr "Dream - صفحة من نحن"
 
-#: inc/customizer-content.php:222
+#: inc/customizer-content.php:357
 msgid "Dream - Contact Page"
 msgstr "Dream - صفحة التواصل"
 
-#: inc/customizer-content.php:231
+#: inc/customizer-content.php:366
 msgid "Clear a section's text to hide that section entirely."
 msgstr "امسح نص القسم لإخفائه بالكامل."
 
-#: inc/customizer-content.php:237
+#: inc/customizer-content.php:372
 msgid "- none -"
 msgstr "- بدون -"
 
@@ -244,11 +467,19 @@ msgstr "رابط إنستجرام"
 msgid "TikTok URL"
 msgstr "رابط تيك توك"
 
-#: inc/customizer.php:94
+#: inc/customizer.php:108
+msgid "Footer logo"
+msgstr "شعار التذييل"
+
+#: inc/customizer.php:109
+msgid "The version for dark backgrounds. Leave empty to use the logo above."
+msgstr "نسخة الخلفيات الداكنة. اتركها فارغة لاستخدام الشعار أعلاه."
+
+#: inc/customizer.php:129
 msgid "Contact & Social"
 msgstr "التواصل وشبكات التواصل"
 
-#: inc/customizer.php:95
+#: inc/customizer.php:130
 msgid "Used in the site footer and on the contact page. Leave a field empty to hide it."
 msgstr "تُستخدم في تذييل الموقع وصفحة التواصل. اترك الحقل فارغًا لإخفائه."
 
@@ -256,16 +487,16 @@ msgstr "تُستخدم في تذييل الموقع وصفحة التواصل. �
 msgid "Change language"
 msgstr "تغيير اللغة"
 
-#: inc/setup.php:50
+#: inc/setup.php:53
 msgid "Primary Menu"
 msgstr "القائمة الرئيسية"
 
-#: inc/setup.php:51
+#: inc/setup.php:54
 msgid "Footer - Quick Links"
 msgstr "التذييل - روابط سريعة"
 
 #. translators: %s: number of items in the cart.
-#: inc/template-tags.php:216 inc/woocommerce.php:187
+#: inc/template-tags.php:264 inc/woocommerce.php:187
 #, php-format
 msgid "%s item in cart"
 msgid_plural "%s items in cart"
@@ -276,19 +507,19 @@ msgstr[3] "%s منتجات في السلة"
 msgstr[4] "%s منتجًا في السلة"
 msgstr[5] "%s منتج في السلة"
 
-#: inc/template-tags.php:292
+#: inc/template-tags.php:340
 msgid "Facebook"
 msgstr "فيسبوك"
 
-#: inc/template-tags.php:296
+#: inc/template-tags.php:344
 msgid "Instagram"
 msgstr "إنستجرام"
 
-#: inc/template-tags.php:300
+#: inc/template-tags.php:348
 msgid "TikTok"
 msgstr "تيك توك"
 
-#: inc/template-tags.php:304
+#: inc/template-tags.php:352
 msgid "WhatsApp"
 msgstr "واتساب"
 
@@ -348,10 +579,6 @@ msgstr "لا يوجد شيء هنا بعد"
 msgid "There are no products here at the moment."
 msgstr "لا توجد منتجات هنا حاليًا."
 
-#: inc/woocommerce.php:478
-msgid "View all products"
-msgstr "عرض كل المنتجات"
-
 #. translators: %s: search query.
 #: index.php:20
 #, php-format
@@ -377,6 +604,10 @@ msgstr "قصتنا"
 #: page-about.php:24
 msgid "Our values"
 msgstr "قيمنا"
+
+#: page-about.php:25
+msgid "Call to action"
+msgstr "دعوة لاتخاذ إجراء"
 
 #. Template Name of the theme
 msgid "Contact"
@@ -418,7 +649,7 @@ msgstr "لا يوجد محتوى مطابق لطلبك."
 msgid "Site menu"
 msgstr "قائمة الموقع"
 
-#: template-parts/nav/offcanvas.php:30
+#: template-parts/nav/offcanvas.php:37
 msgid "Close menu"
 msgstr "إغلاق القائمة"
 

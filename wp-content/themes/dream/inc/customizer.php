@@ -82,6 +82,41 @@ function dream_option( $key, $default_value = '' ) {
 }
 
 /**
+ * Add the footer logo beside WordPress's own logo setting.
+ *
+ * The footer is navy, so it needs the version of the logo made for dark
+ * backgrounds. Read it through dream_logo().
+ *
+ * @param WP_Customize_Manager $wp_customize Customizer instance.
+ * @return void
+ */
+function dream_customize_register_footer_logo( $wp_customize ) {
+	$wp_customize->add_setting(
+		'dream_footer_logo',
+		array(
+			'default'           => 0,
+			'transport'         => 'refresh',
+			'sanitize_callback' => 'absint',
+		)
+	);
+
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'dream_footer_logo',
+			array(
+				'label'       => __( 'Footer logo', 'dream' ),
+				'description' => __( 'The version for dark backgrounds. Leave empty to use the logo above.', 'dream' ),
+				'section'     => 'title_tagline',
+				'mime_type'   => 'image',
+				'priority'    => 9,
+			)
+		)
+	);
+}
+add_action( 'customize_register', 'dream_customize_register_footer_logo' );
+
+/**
  * Register the Customizer section and its controls.
  *
  * @param WP_Customize_Manager $wp_customize Customizer instance.

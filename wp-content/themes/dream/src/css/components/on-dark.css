@@ -100,6 +100,20 @@
 	color: var(--color-highlight-200);
 }
 
+/* --- dark banner ---------------------------------------------------------------
+ * White text on solid navy below 48rem and on a blue photo above it
+ * (template-parts/banner.php with variant "dark").
+ * ----------------------------------------------------------------------------- */
+
+.dream-banner--dark,
+.dream-banner--dark .dream-banner__title {
+	color: var(--color-ink-invert);
+}
+
+.dream-banner--dark .dream-banner__lead {
+	color: var(--color-primary-100);
+}
+
 /* --- footer ---------------------------------------------------------------------
  * Everything in the footer is white or near-white: headings, menu links,
  * contact details, icons, the tagline and the copyright line.
@@ -162,5 +176,11 @@
 .dream-footer :focus-visible,
 .dream-hero--gradient :focus-visible {
 	outline: 2px solid var(--color-highlight);
+	outline-offset: 2px;
+}
+
+/* The highlight blue is too close to the blue of the banner photo. */
+.dream-banner--dark :focus-visible {
+	outline: 2px solid var(--color-ink-invert);
 	outline-offset: 2px;
 }

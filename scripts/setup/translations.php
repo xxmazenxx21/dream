@@ -28,13 +28,17 @@ $po_file  = get_template_directory() . '/languages/ar.po';
 // --- 1. gettext strings, sourced from the .po ------------------------------
 
 /**
- * Minimal .po reader: returns [ msgid => msgstr ] for singular entries.
+ * Minimal .po reader: returns one row per translated singular entry.
+ *
+ * The context (msgctxt) is part of a string's identity: "Dream" is both the
+ * site name and, with a context, the last word of the home heading, and the two
+ * have different translations.
  *
  * Plural entries are skipped - WordPress resolves those from the .mo, and
  * TranslatePress stores each plural form as its own row keyed by plural_form.
  *
  * @param string $path Path to the .po file.
- * @return array<string,string>
+ * @return array<int,array{context:string,original:string,translation:string}>
  */
 function dream_read_po( $path ) {
 	if ( ! is_readable( $path ) ) {
@@ -42,18 +46,24 @@ function dream_read_po( $path ) {
 	}
 
 	$entries = array();
+	$context = '';
 	$msgid   = null;
 	$msgstr  = null;
 	$mode    = null;
 	$plural  = false;
 
-	$flush = static function () use ( &$entries, &$msgid, &$msgstr, &$plural ) {
+	$flush = static function () use ( &$entries, &$context, &$msgid, &$msgstr, &$plural ) {
 		if ( null !== $msgid && '' !== $msgid && ! $plural && null !== $msgstr && '' !== $msgstr ) {
-			$entries[ $msgid ] = $msgstr;
+			$entries[] = array(
+				'context'     => $context,
+				'original'    => $msgid,
+				'translation' => $msgstr,
+			);
 		}
-		$msgid  = null;
-		$msgstr = null;
-		$plural = false;
+		$context = '';
+		$msgid   = null;
+		$msgstr  = null;
+		$plural  = false;
 	};
 
 	$unquote = static function ( $line ) {
@@ -78,11 +88,18 @@ function dream_read_po( $path ) {
 			continue;
 		}
 
-		if ( 0 === strpos( $trimmed, 'msgid_plural' ) ) {
+		if ( 0 === strpos( $trimmed, 'msgctxt' ) ) {
+			$flush();
+			$context = $unquote( $trimmed );
+			$mode    = 'context';
+		} elseif ( 0 === strpos( $trimmed, 'msgid_plural' ) ) {
 			$plural = true;
 			$mode   = null;
 		} elseif ( 0 === strpos( $trimmed, 'msgid' ) ) {
-			$flush();
+			// Not after a msgctxt line: that belongs to this entry.
+			if ( null !== $msgid ) {
+				$flush();
+			}
 			$msgid = $unquote( $trimmed );
 			$mode  = 'id';
 		} elseif ( 0 === strpos( $trimmed, 'msgstr[' ) ) {
@@ -93,7 +110,9 @@ function dream_read_po( $path ) {
 			$mode   = 'str';
 		} elseif ( '"' === substr( $trimmed, 0, 1 ) ) {
 			// Continuation line.
-			if ( 'id' === $mode ) {
+			if ( 'context' === $mode ) {
+				$context .= $unquote( $trimmed );
+			} elseif ( 'id' === $mode ) {
 				$msgid .= $unquote( $trimmed );
 			} elseif ( 'str' === $mode ) {
 				$msgstr .= $unquote( $trimmed );
@@ -110,20 +129,25 @@ global $wpdb;
 $strings = dream_read_po( $po_file );
 WP_CLI::log( sprintf( 'gettext: %d translations read from %s', count( $strings ), basename( $po_file ) ) );
 
-$table   = $wpdb->prefix . 'trp_gettext_' . strtolower( $language );
-$updated = 0;
-$missing = 0;
+$table     = $wpdb->prefix . 'trp_gettext_' . strtolower( $language );
+$originals = $wpdb->prefix . 'trp_gettext_original_strings';
+$updated   = 0;
+$missing   = 0;
 
-foreach ( $strings as $original => $translation ) {
+// TranslatePress keeps the context in its table of originals, and writes
+// "trp_context" for a string that has none. BINARY, because the column ignores
+// case and "Quick links" is not "Quick Links".
+foreach ( $strings as $entry ) {
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- TranslatePress owns this table; there is no API for bulk-filling captured gettext rows.
 	$rows = $wpdb->query(
 		$wpdb->prepare(
-			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table name is built from $wpdb->prefix.
-			"UPDATE `{$table}` SET translated = %s, status = %d WHERE original = %s AND domain = %s",
-			$translation,
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names are built from $wpdb->prefix.
+			"UPDATE `{$table}` AS t LEFT JOIN `{$originals}` AS o ON o.id = t.original_id SET t.translated = %s, t.status = %d WHERE t.original = BINARY %s AND t.domain = %s AND COALESCE( NULLIF( o.context, '' ), 'trp_context' ) = %s",
+			$entry['translation'],
 			2, // TRP_Query::HUMAN_REVIEWED.
-			$original,
-			$domain
+			$entry['original'],
+			$domain,
+			'' !== $entry['context'] ? $entry['context'] : 'trp_context'
 		)
 	);
 
@@ -139,7 +163,7 @@ foreach ( $strings as $original => $translation ) {
 
 WP_CLI::log( "gettext: {$updated} cached row(s) repaired, {$missing} already correct or not yet rendered" );
 
-// --- 2. page titles and menu labels ----------------------------------------
+// --- 2. page titles, menu labels, category names and image alt text --------
 
 $dynamic = array(
 	'Home'         => 'الرئيسية',
@@ -150,11 +174,17 @@ $dynamic = array(
 	'Cart'         => 'سلة التسوق',
 	'Checkout'     => 'إتمام الطلب',
 	'My account'   => 'حسابي',
+	'Adults'       => 'للكبار',
+	'Kids'         => 'للأطفال',
+
+	// Alt text set by media.php. Never add "Dream" alone here: it is the site
+	// name and the logo's alt text, which stay in English.
+	'Pack of Dream Colors toothbrushes' => 'عبوة فرش أسنان Dream Colors',
 );
 
 require_once __DIR__ . '/lib-trp.php';
 
 $written = dream_seed_dictionary( $dynamic, $language );
-WP_CLI::log( "dictionary: {$written} titles and menu labels translated" );
+WP_CLI::log( "dictionary: {$written} titles, names and alt texts translated" );
 
 WP_CLI::success( 'Arabic translations seeded.' );

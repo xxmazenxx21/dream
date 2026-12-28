@@ -1,9 +1,6 @@
 /* ---------------------------------------------------------------------------
  * Dream design tokens
  * ---------------------------------------------------------------------------
- * TODO: every colour here is a neutral greyscale placeholder until the logo is
- * supplied. The token names are final; only the values will change.
- *
  * The values are generated and audited by scripts/brand/tokens.py. After
  * touching a colour, change it there first, then run
  *
@@ -19,63 +16,63 @@
 	--font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--font-arabic: "Tajawal", system-ui, "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
 
-	/* --- primary - TODO: from the logo ------------------------------------ */
-	--color-primary-50: #f7f7f7;
-	--color-primary-100: #ededed;
-	--color-primary-200: #d9d9d9;
-	--color-primary-300: #bdbdbd;
-	--color-primary-400: #9e9e9e;
-	--color-primary-500: #858585;
-	--color-primary-600: #6b6b6b;
-	--color-primary-700: #525252;
-	--color-primary-800: #333333;
-	--color-primary-900: #242424;
+	/* --- primary: brand navy, #1b2f78 on 800 ------------------------------ */
+	--color-primary-50: #f6f6f9;
+	--color-primary-100: #e8eaf2;
+	--color-primary-200: #cdd2e5;
+	--color-primary-300: #a4afd5;
+	--color-primary-400: #7386c9;
+	--color-primary-500: #4862c2;
+	--color-primary-600: #2f49a7;
+	--color-primary-700: #1f3584;
+	--color-primary-800: #1b2f78;
+	--color-primary-900: #0a153d;
 
-	/* --- accent - TODO: from the logo ------------------------------------- */
-	--color-accent-50: #f7f7f7;
-	--color-accent-100: #ededed;
-	--color-accent-200: #d9d9d9;
-	--color-accent-300: #bdbdbd;
-	--color-accent-400: #8c8c8c;
-	--color-accent-500: #858585;
-	--color-accent-600: #6b6b6b;
-	--color-accent-700: #525252;
-	--color-accent-800: #383838;
-	--color-accent-900: #242424;
+	/* --- accent: brand red, #e01b24 on 600 -------------------------------- */
+	--color-accent-50: #faf5f5;
+	--color-accent-100: #f3e7e8;
+	--color-accent-200: #e9c8ca;
+	--color-accent-300: #e0999c;
+	--color-accent-400: #de5e64;
+	--color-accent-500: #e12830;
+	--color-accent-600: #e01b24;
+	--color-accent-700: #970c12;
+	--color-accent-800: #6a060b;
+	--color-accent-900: #450306;
 
-	/* --- highlight - TODO: from the logo - decorative --------------------- */
-	--color-highlight-50: #f7f7f7;
-	--color-highlight-100: #ededed;
-	--color-highlight-200: #d9d9d9;
-	--color-highlight-300: #bdbdbd;
-	--color-highlight-400: #bdbdbd;
-	--color-highlight-500: #858585;
-	--color-highlight-600: #6b6b6b;
-	--color-highlight-700: #525252;
-	--color-highlight-800: #383838;
-	--color-highlight-900: #242424;
+	/* --- highlight: brand light blue, #29abe2 on 400 - decorative ---------- */
+	--color-highlight-50: #f5f8fa;
+	--color-highlight-100: #e7f0f3;
+	--color-highlight-200: #c9dfe9;
+	--color-highlight-300: #99cbe0;
+	--color-highlight-400: #29abe2;
+	--color-highlight-500: #27aae2;
+	--color-highlight-600: #168ec1;
+	--color-highlight-700: #0d6d96;
+	--color-highlight-800: #074c69;
+	--color-highlight-900: #043144;
 
 	/* --- semantic - use these in components, not a raw scale step --------- */
-	--color-canvas: #fafafa;  /* page background */
+	--color-canvas: #f7fafd;  /* page background */
 	--color-surface: #ffffff;  /* cards, panels, header */
-	--color-surface-alt: #f7f7f7;  /* alternating sections */
-	--color-ink: #333333;  /* body text */
-	--color-ink-muted: #5f5f5f;  /* secondary text */
+	--color-surface-alt: #f6f6f9;  /* alternating sections */
+	--color-ink: #1b2f78;  /* body text */
+	--color-ink-muted: #4f5b7a;  /* secondary text */
 	--color-ink-invert: #ffffff;
-	--color-line: #e5e5e5;  /* borders and dividers */
-	--color-line-strong: #d9d9d9;
+	--color-line: #dde6f1;  /* borders and dividers */
+	--color-line-strong: #cdd2e5;
 
-	--color-primary: #333333;
-	--color-primary-hover: #242424;
-	--color-primary-soft: #ededed;
-	--color-accent: #8c8c8c;  /* fills, icons, badges - never small text */
-	--color-accent-strong: #525252;  /* the accent that may carry text */
-	--color-accent-soft: #ededed;
-	--color-highlight: #bdbdbd;  /* decorative, sparingly */
+	--color-primary: #1b2f78;
+	--color-primary-hover: #0a153d;
+	--color-primary-soft: #e8eaf2;
+	--color-accent: #e01b24;  /* the brand red: buttons, fills, large text on white */
+	--color-accent-strong: #970c12;  /* small red text: accent itself fails AA on tints */
+	--color-accent-soft: #f3e7e8;
+	--color-highlight: #29abe2;  /* decorative, sparingly */
 
 	--color-success: #1f7a3f;
 	--color-error: #b91c1c;
-	--color-focus: #6b6b6b;
+	--color-focus: #e01b24;
 
 	/* --- radius ---------------------------------------------------------- */
 	--radius-xs: 0.25rem;
@@ -85,6 +82,7 @@
 	--radius-xl: 1.5rem;
 	--radius-2xl: 2rem;
 	--radius-full: 9999px;
+	--radius-button: var(--radius-md);  /* 12px, theme and WooCommerce buttons */
 
 	/* --- shadows - soft and low contrast --------------------------------- */
 	--shadow-soft: 0 1px 2px rgb(0 0 0 / 0.04), 0 2px 8px rgb(0 0 0 / 0.05);
@@ -103,12 +101,16 @@
 	--dream-section-y: 3.5rem;
 	--dream-header-height: 4.5rem;
 
+	/* Moves a button's label down within its padding; see body.lang-ar below. */
+	--dream-btn-shift: 0em;
+
 	/* Logo sizing lives here because it is referenced from two places: the
 	   header/footer components, and the unlayered WooCommerce compat rules
-	   that have to re-assert it on store pages. */
-	--dream-logo-height: 2.5rem;
-	--dream-logo-height-footer: 3.25rem;
-	--dream-logo-height-offcanvas: 2.25rem;
+	   that have to re-assert it on store pages. dream_logo() repeats these
+	   heights to work out the image's sizes attribute. */
+	--dream-logo-height: 3.25rem;
+	--dream-logo-height-footer: 5rem;
+	--dream-logo-height-offcanvas: 3rem;
 }
 
 @media (width >= 48rem) {
@@ -116,6 +118,11 @@
 		--dream-gutter: 2rem;
 		--dream-section-y: 5.5rem;
 		--dream-header-height: 5.25rem;
-		--dream-logo-height: 3rem;
+		--dream-logo-height: 4rem;
 	}
+}
+
+/* Tajawal's letters sit high on the line, which shows inside a button. */
+body.lang-ar {
+	--dream-btn-shift: 0.12em;
 }

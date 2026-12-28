@@ -23,7 +23,14 @@ defined( 'ABSPATH' ) || exit;
 	tabindex="-1"
 >
 	<div class="dream-offcanvas__head">
-		<?php dream_logo( array( 'class' => 'dream-offcanvas__brand' ) ); ?>
+		<?php
+		dream_logo(
+			array(
+				'class'     => 'dream-offcanvas__brand',
+				'placement' => 'offcanvas',
+			)
+		);
+		?>
 
 		<button type="button" class="dream-offcanvas__close" data-offcanvas-close>
 			<?php echo wp_kses( dream_icon( 'close' ), dream_kses_svg() ); ?>

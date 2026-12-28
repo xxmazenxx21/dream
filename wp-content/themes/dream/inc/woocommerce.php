@@ -481,3 +481,28 @@ function dream_no_products_found() {
 	</div>
 	<?php
 }
+
+/**
+ * The products shown on the home page: featured ones, else the newest.
+ *
+ * @param int $limit Most products to return.
+ * @return int[] Product IDs, empty when the shop has none to show.
+ */
+function dream_home_product_ids( $limit ) {
+	$query = array(
+		'status'     => 'publish',
+		'visibility' => 'catalog',
+		'limit'      => $limit,
+		'orderby'    => 'date',
+		'order'      => 'DESC',
+		'return'     => 'ids',
+	);
+
+	if ( 'yes' === get_option( 'woocommerce_hide_out_of_stock_items' ) ) {
+		$query['stock_status'] = 'instock';
+	}
+
+	$featured = wc_get_products( array_merge( $query, array( 'featured' => true ) ) );
+
+	return $featured ? $featured : wc_get_products( $query );
+}

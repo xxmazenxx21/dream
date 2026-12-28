@@ -5,11 +5,12 @@
  * Every editable string, button, link and image is defined once in
  * dream_content_config(). That single array drives the Customizer panels,
  * controls, sanitisers, defaults and the front-end output, so they cannot
- * drift apart. It is empty for now: sections are added at the design stage.
+ * drift apart. Only the Home page is described so far.
  *
- * The English text is the default. The Arabic lives in TranslatePress's
- * dictionary, keyed by the English string - editing the English leaves that
- * string untranslated until it is translated again.
+ * The English text is the default, and its Arabic comes from languages/ar.po.
+ * Text the client edits is no longer a theme string: TranslatePress keys its
+ * Arabic on the new English, so it stays untranslated until it is translated
+ * in the TranslatePress editor.
  *
  * @package dream
  */
@@ -45,7 +46,141 @@ defined( 'ABSPATH' ) || exit;
  * @return array<string,array{title:string,panel:string,fields:array<string,array>}>
  */
 function dream_content_config() {
-	return array();
+	return array(
+		'hero'       => array(
+			'title'  => __( 'Hero', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array_merge(
+				array(
+					'heading'         => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Every smile starts with a', 'dream' ) ),
+					// The context is essential. Without it this is the same string as the
+					// site name, and the Arabic for one would replace the other.
+					'heading_accent'  => dream_content_field(
+						'text',
+						__( 'Heading, last word in red', 'dream' ),
+						_x( 'Dream', 'last word of the home heading', 'dream' )
+					),
+					'text'            => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Soft, medium and hard toothbrushes for adults, soft ones for kids. Made in Egypt, ready for export.', 'dream' ) ),
+					'primary_label'   => dream_content_field( 'text', __( 'Red button', 'dream' ), __( 'Request a Quote', 'dream' ) ),
+					'primary_page'    => dream_content_link( 'page', __( 'Red button links to', 'dream' ), 'contact' ),
+					'secondary_label' => dream_content_field( 'text', __( 'Outline button', 'dream' ), __( 'View Products', 'dream' ) ),
+					'secondary_page'  => dream_content_link( 'page', __( 'Outline button links to', 'dream' ), 'products' ),
+				),
+				dream_content_banner_fields( 'home-hero' )
+			),
+		),
+		'features'   => array(
+			'title'  => __( 'Features', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array(
+				'item_1_text'  => dream_content_field( 'text', __( 'First feature', 'dream' ), __( 'Fresh Breath', 'dream' ) ),
+				'item_1_image' => dream_content_link( 'image', __( 'First icon', 'dream' ), 'fresh-breath' ),
+				'item_2_text'  => dream_content_field( 'text', __( 'Second feature', 'dream' ), __( 'Cleans Deep', 'dream' ) ),
+				'item_2_image' => dream_content_link( 'image', __( 'Second icon', 'dream' ), 'cleans-deep' ),
+				'item_3_text'  => dream_content_field( 'text', __( 'Third feature', 'dream' ), __( 'Healthier Gums', 'dream' ) ),
+				'item_3_image' => dream_content_link( 'image', __( 'Third icon', 'dream' ), 'healthier-gums' ),
+			),
+		),
+		'categories' => array(
+			'title'  => __( 'Categories', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array(
+				'heading'         => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Find your brush', 'dream' ) ),
+				'card_1_title'    => dream_content_field( 'text', __( 'First card title', 'dream' ), __( 'Adults', 'dream' ) ),
+				'card_1_text'     => dream_content_field( 'text', __( 'First card text', 'dream' ), __( 'Soft, medium and hard bristles', 'dream' ) ),
+				'card_1_image'    => dream_content_link( 'image', __( 'First card image', 'dream' ), 'category-adults' ),
+				'card_1_category' => dream_content_link( 'category', __( 'First card links to', 'dream' ), 'adults' ),
+				'card_2_title'    => dream_content_field( 'text', __( 'Second card title', 'dream' ), __( 'Kids', 'dream' ) ),
+				'card_2_text'     => dream_content_field( 'text', __( 'Second card text', 'dream' ), __( 'Small heads and soft bristles', 'dream' ) ),
+				'card_2_image'    => dream_content_link( 'image', __( 'Second card image', 'dream' ), 'category-kids' ),
+				'card_2_category' => dream_content_link( 'category', __( 'Second card links to', 'dream' ), 'kids' ),
+			),
+		),
+		'featured'   => array(
+			'title'  => __( 'Featured products', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array(
+				'heading'    => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'From our range', 'dream' ) ),
+				'link_label' => dream_content_field( 'text', __( 'Link', 'dream' ), __( 'View all products', 'dream' ) ),
+				'link_page'  => dream_content_link( 'page', __( 'Link goes to', 'dream' ), 'products' ),
+			),
+		),
+		'spotlight'  => array(
+			'title'  => __( 'Spotlight', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array(
+				'eyebrow' => dream_content_field( 'text', __( 'Small heading above', 'dream' ), __( 'Made for comfort', 'dream' ) ),
+				'heading' => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Gentle on enamel, easy in the hand', 'dream' ) ),
+				'point_1' => dream_content_field( 'text', __( 'First point', 'dream' ), __( 'End-rounded bristles that brush without scratching enamel', 'dream' ) ),
+				'point_2' => dream_content_field( 'text', __( 'Second point', 'dream' ), __( 'Curved bristles that follow the line of your teeth', 'dream' ) ),
+				'point_3' => dream_content_field( 'text', __( 'Third point', 'dream' ), __( 'A flexible handle for better control and balanced pressure', 'dream' ) ),
+				'image'   => dream_content_link( 'image', __( 'Image', 'dream' ), 'colors' ),
+			),
+		),
+		'export'     => array(
+			'title'  => __( 'Export banner', 'dream' ),
+			'panel'  => 'home',
+			'fields' => array_merge(
+				array(
+					'heading'       => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Bring Dream to your market', 'dream' ) ),
+					'text'          => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Message us for wholesale prices and export orders.', 'dream' ) ),
+					'primary_label' => dream_content_field( 'text', __( 'Red button', 'dream' ), __( 'Request a Quote', 'dream' ) ),
+					'primary_page'  => dream_content_link( 'page', __( 'Red button links to', 'dream' ), 'contact' ),
+				),
+				dream_content_banner_fields( 'home-export' )
+			),
+		),
+	);
+}
+
+/**
+ * Describe a text field.
+ *
+ * @param string $type    'text' or 'textarea'.
+ * @param string $label   Control label.
+ * @param string $initial Text shown until the client edits it.
+ * @return array
+ */
+function dream_content_field( $type, $label, $initial ) {
+	return array(
+		'type'    => $type,
+		'label'   => $label,
+		'default' => $initial,
+	);
+}
+
+/**
+ * Describe a field that points at an image, a page or a product category.
+ *
+ * @param string $type  'image', 'page' or 'category'.
+ * @param string $label Control label.
+ * @param string $slug  Slug of the item used until the client picks another.
+ * @return array
+ */
+function dream_content_link( $type, $label, $slug ) {
+	return array(
+		'type'         => $type,
+		'label'        => $label,
+		'default_slug' => $slug,
+	);
+}
+
+/**
+ * The four image fields of a banner: desktop and mobile, per language.
+ *
+ * Read them with dream_content_banner_images().
+ *
+ * @param string $slug Start of the attachment slugs, e.g. 'home-hero' for
+ *                     home-hero-desktop-en, home-hero-mobile-en and so on.
+ * @return array<string,array>
+ */
+function dream_content_banner_fields( $slug ) {
+	return array(
+		'desktop_en' => dream_content_link( 'image', __( 'Desktop image, English', 'dream' ), $slug . '-desktop-en' ),
+		'mobile_en'  => dream_content_link( 'image', __( 'Mobile image, English', 'dream' ), $slug . '-mobile-en' ),
+		'desktop_ar' => dream_content_link( 'image', __( 'Desktop image, Arabic (mirrored)', 'dream' ), $slug . '-desktop-ar' ),
+		'mobile_ar'  => dream_content_link( 'image', __( 'Mobile image, Arabic', 'dream' ), $slug . '-mobile-ar' ),
+	);
 }
 
 /**

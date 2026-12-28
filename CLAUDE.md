@@ -1,8 +1,9 @@
 # CLAUDE.md - Dream
 
 Bilingual (English + Arabic) WooCommerce store on a custom classic PHP theme.
-This repo is currently the **structure only**: no design, copy, products or
-images yet. See "Not built yet" at the end.
+It is both a shop for retail customers (cart, checkout, EGP prices) and a
+catalogue for export buyers ("Request a Quote" links to the Contact page).
+The brand and the Home page are built. See "Not built yet" at the end.
 
 ## 1. Stack and ports
 
@@ -47,10 +48,14 @@ make wp ARGS="plugin list --status=active"  # flags must go through ARGS
 make lint                                   # PHPCS; must pass before a commit
 make check                                  # colour tokens + cascade layers
 make verify                                 # smoke test of the running site
+make media                                  # import logos and home images
+make categories                             # create Adults and Kids
+make page-seo                               # fill in empty SEO titles
 make db-export                              # dump into backups/
 ```
 
-What a second `make bootstrap` does: pages and menus that exist are left alone.
+What a second `make bootstrap` does: pages, menus, images, categories and SEO
+texts that exist are left alone.
 The store options in `scripts/setup/store.php` and the language settings in
 `translatepress.php` are set again, so change those **in the script**, not only
 in wp-admin.
@@ -81,8 +86,15 @@ server.
 - **No widget areas.** `sidebar.php` is an empty stub, because WordPress logs a
   notice when it is missing.
 - `inc/customizer-content.php` is an engine for editable page copy. Describe
-  sections in `dream_content_config()` and the Customizer panels appear; it is
-  empty now.
+  sections in `dream_content_config()` and the Customizer panels appear. The
+  Home sections are there; their markup is in `template-parts/home/`, and each
+  hides itself when empty.
+- `template-parts/banner.php` is the photo banner for every page: live text, one
+  image per language and viewport. Describe its images with
+  `dream_content_banner_fields()`. Use it instead of a new hero.
+- `dream_logo()` takes a `placement`. The footer uses its own Customizer image,
+  the logo for dark backgrounds. The logo heights are in `tokens.css` and are
+  repeated in `dream_logo_sizes()`: change both.
 - `template-parts/section-placeholder.php` marks a section still to be built.
   Only logged-in editors see it.
 - Contact details live in Customizer -> Contact & Social. Empty fields are hidden. The
@@ -91,11 +103,18 @@ server.
 
 ### Colours
 
-TODO until the logo arrives: a neutral greyscale. Change colours in
-`scripts/brand/tokens.py`, run it, then copy the values to
-`src/css/tokens.css` and `theme.json`. `--check` fails on a WCAG AA failure and
-when the copies differ. In components use semantic tokens (`--color-primary`,
-`--color-ink`), not scale steps.
+Navy `#1B2F78` (primary-800), red `#E01B24` (accent-600), light blue `#29ABE2`
+(highlight-400). Change colours in `scripts/brand/tokens.py`, run it, then copy
+the values to `src/css/tokens.css` and `theme.json`. `--check` fails on a WCAG AA
+failure and when the copies differ. In components use semantic tokens
+(`--color-primary`, `--color-ink`), not scale steps.
+
+- `--color-accent` is the brand red: buttons, fills, and large text on white.
+  Small red text uses `--color-accent-strong`, because the brand red fails AA on
+  the tinted backgrounds.
+- Buttons have a 12px radius, `--radius-button`, in the theme and WooCommerce.
+- `tokens.py` also audits text on the home banner photos, against pixels sampled
+  from them. Sample again when a photo changes.
 
 ### Cascade layers - the rule that bites
 
@@ -143,7 +162,8 @@ make translations
    Arabic as `dream_seo_title_ar` and `dream_seo_description_ar` post meta;
    `inc/seo.php` prints it.
 6. **It only sees text nodes.** For JSON, attributes and scripts, translate at
-   the source with `dream_translate()`.
+   the source with `dream_translate()`. `dream_content_image()` does so for alt
+   text.
 7. **Changing English copy drops its Arabic**, because English is the key.
    Translate it again afterwards.
 8. **`admin-post.php` has no language.** A form must send its page's locale, as
@@ -151,13 +171,31 @@ make translations
 9. **Never remove the switcher's `data-no-translation`.** Without it there is no
    way back to English.
 10. The core Arabic language pack is what produces `dir="rtl"`.
+11. **"Dream" is two strings.** The site name stays "Dream" in Arabic; the last
+    word of the home heading is بحلم. The heading's uses a gettext context, and
+    `translations.php` matches on it. Never add plain "Dream" to the dictionary.
 
 ## 6. Images
 
-Drop raw files in `assets/_inbox/`. Its contents are ignored by git, and no
-script may move, convert or import them. Finished sources go in
-`assets/{brand,home,products,about}/`; list them in `SETS` in
-`scripts/brand/prepare-images.py`, then `make images SET=home`.
+| Folder | Contents |
+|---|---|
+| `assets/brand/` | logo, logo for dark backgrounds, favicon |
+| `assets/home/` | hero and export banners, category images, `icons/` |
+| `assets/products/` | banners, `photos/` (white background), `transparent/` |
+| `assets/about/`, `assets/contact/` | banners and one image each |
+| `assets/website-texts.txt` | the approved copy in both languages |
+
+- **These images are finished. Never run `make images` on them**: it converts to
+  RGB and destroys the transparency.
+- `preview/` folders show the approved design with its text. Match them; never
+  import or ship them.
+- Banners come as `-en` and `-ar`, desktop and mobile. The Arabic ones are
+  already mirrored: never flip an image in CSS.
+- `make media` imports what the site uses, matching by attachment slug (the file
+  name). To replace an image, delete the old attachment first.
+- New raw files go in `assets/_inbox/`. Its contents are ignored by git, and no
+  script may move, convert or import them. For those, list a set in `SETS` in
+  `scripts/brand/prepare-images.py`, then `make images SET=home`.
 
 ## 7. Deployment target
 
@@ -175,11 +213,13 @@ Hostinger shared hosting: no Docker, no root, PHP 8.2, WP-CLI not guaranteed.
 
 ## 8. Not built yet
 
-- **Brand**: logo (the site name is shown as text), colours, final typefaces.
-- **Home**: hero, categories, featured products, spotlight, CTA.
-- **About**: story, values, CTA. **Policies**: the page has no content.
-- **Catalogue**: products, categories, prices, images.
-- **Copy** in both languages, and SEO titles and descriptions.
+- **Products**: none yet, so the Home page's "From our range" stays hidden. The
+  categories Adults and Kids exist. Images are in `assets/products/`.
+- **Our Products, About, Contact**: banners, and their copy from
+  `assets/website-texts.txt`. About also needs its story and values.
+- **Policies**: the page has no content.
+- **SEO titles and descriptions** for every page but Home: add them to
+  `scripts/setup/page-seo.php`.
 - **Contact details**: phone, WhatsApp, email, address, social links.
 - **Selling**: payment methods, shipping zones, terms and privacy pages.
 - **Production**: real mail (SMTP), caching, backups, the deployment itself.

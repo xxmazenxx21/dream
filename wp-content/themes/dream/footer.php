@@ -19,7 +19,14 @@ defined( 'ABSPATH' ) || exit;
 		<div class="dream-footer__top">
 
 			<div class="dream-footer__brand-col">
-				<?php dream_logo( array( 'class' => 'dream-footer__brand' ) ); ?>
+				<?php
+				dream_logo(
+					array(
+						'class'     => 'dream-footer__brand',
+						'placement' => 'footer',
+					)
+				);
+				?>
 				<?php // Settings > General > Tagline; real text, so it translates. ?>
 				<?php if ( '' !== get_bloginfo( 'description' ) ) : ?>
 					<p class="dream-footer__tagline"><?php bloginfo( 'description' ); ?></p>

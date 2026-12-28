@@ -79,9 +79,10 @@ p.no-comments {
 	align-items: center;
 	justify-content: center;
 	gap: 0.5rem;
-	padding: 0.75rem 1.5rem;
+	padding-block: calc(0.75rem + var(--dream-btn-shift)) calc(0.75rem - var(--dream-btn-shift));
+	padding-inline: 1.5rem;
 	border: 1px solid transparent;
-	border-radius: var(--radius-full);
+	border-radius: var(--radius-button);
 	background-color: var(--color-primary);
 	color: var(--color-ink-invert);
 	font-family: inherit;
@@ -114,13 +115,13 @@ p.no-comments {
 .woocommerce button.single_add_to_cart_button,
 .woocommerce #place_order,
 .woocommerce .checkout-button {
-	background-color: var(--color-accent-strong);
+	background-color: var(--color-accent);
 }
 
 .woocommerce button.single_add_to_cart_button:hover,
 .woocommerce #place_order:hover,
 .woocommerce .checkout-button:hover {
-	background-color: var(--color-accent-800);
+	background-color: var(--color-accent-strong);
 }
 
 .woocommerce .button.added_to_cart {
@@ -734,6 +735,14 @@ body.lang-ar .woocommerce table.shop_table thead th {
 	height: var(--dream-logo-height-footer);
 }
 
+/* The same rule would stop a banner photo from filling its band. */
+@media (width >= 48rem) {
+	.woocommerce .dream-banner__media img,
+	.woocommerce-page .dream-banner__media img {
+		height: 100%;
+	}
+}
+
 /* ---------------------------------------------------------------------------
  * Product cards
  * ------------------------------------------------------------------------ */
@@ -747,7 +756,6 @@ body.lang-ar .woocommerce table.shop_table thead th {
 .woocommerce ul.products li.product > a:first-of-type {
 	display: block;
 	overflow: hidden;
-	background-color: var(--color-canvas);
 }
 
 .woocommerce ul.products li.product a img {
@@ -804,9 +812,12 @@ body.lang-ar .dream-loop__cat {
 }
 
 .woocommerce ul.products li.product .button {
+	/* WooCommerce makes these inline-block, which ignores justify-content. */
+	display: inline-flex;
 	align-self: stretch;
 	margin-inline: 1rem;
 	margin-block-end: 1rem;
+	padding-inline: 1rem;
 	justify-content: center;
 }
 
@@ -971,7 +982,7 @@ body.lang-ar .dream-single__cat {
 	align-items: stretch;
 	overflow: hidden;
 	border: 1.5px solid var(--color-line-strong);
-	border-radius: var(--radius-full);
+	border-radius: var(--radius-button);
 	background-color: var(--color-surface);
 }
 

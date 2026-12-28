@@ -14,19 +14,19 @@
 			"defaultPalette": false,
 			"defaultGradients": false,
 			"palette": [
-				{ "slug": "primary", "color": "#333333", "name": "Primary" },
-				{ "slug": "primary-hover", "color": "#242424", "name": "Primary dark" },
-				{ "slug": "primary-soft", "color": "#ededed", "name": "Primary tint" },
-				{ "slug": "accent", "color": "#8c8c8c", "name": "Accent" },
-				{ "slug": "accent-strong", "color": "#525252", "name": "Accent dark" },
-				{ "slug": "accent-soft", "color": "#ededed", "name": "Accent tint" },
-				{ "slug": "highlight", "color": "#bdbdbd", "name": "Highlight" },
-				{ "slug": "canvas", "color": "#fafafa", "name": "Background" },
+				{ "slug": "primary", "color": "#1b2f78", "name": "Primary" },
+				{ "slug": "primary-hover", "color": "#0a153d", "name": "Primary dark" },
+				{ "slug": "primary-soft", "color": "#e8eaf2", "name": "Primary tint" },
+				{ "slug": "accent", "color": "#e01b24", "name": "Accent" },
+				{ "slug": "accent-strong", "color": "#970c12", "name": "Accent dark" },
+				{ "slug": "accent-soft", "color": "#f3e7e8", "name": "Accent tint" },
+				{ "slug": "highlight", "color": "#29abe2", "name": "Highlight" },
+				{ "slug": "canvas", "color": "#f7fafd", "name": "Background" },
 				{ "slug": "surface", "color": "#ffffff", "name": "Surface" },
-				{ "slug": "surface-alt", "color": "#f7f7f7", "name": "Surface alt" },
-				{ "slug": "ink", "color": "#333333", "name": "Text" },
-				{ "slug": "ink-muted", "color": "#5f5f5f", "name": "Muted text" },
-				{ "slug": "line", "color": "#e5e5e5", "name": "Border" }
+				{ "slug": "surface-alt", "color": "#f6f6f9", "name": "Surface alt" },
+				{ "slug": "ink", "color": "#1b2f78", "name": "Text" },
+				{ "slug": "ink-muted", "color": "#4f5b7a", "name": "Muted text" },
+				{ "slug": "line", "color": "#dde6f1", "name": "Border" }
 			]
 		},
 		"typography": {

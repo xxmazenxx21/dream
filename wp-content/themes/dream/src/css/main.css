@@ -16,6 +16,8 @@
 @import "./components/forms.css";
 @import "./components/header.css";
 @import "./components/footer.css";
+@import "./components/banner.css";
+@import "./components/home.css";
 @import "./components/products.css";
 @import "./components/contact.css";
 @import "./components/policy.css";

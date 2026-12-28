@@ -68,8 +68,17 @@ wp eval-file /scripts/setup/seo.php
 step "Languages"
 wp eval-file /scripts/setup/translatepress.php
 
+step "Media"
+wp eval-file /scripts/setup/media.php
+
+step "Product categories"
+wp eval-file /scripts/setup/categories.php
+
 step "Pages and menus"
 wp eval-file /scripts/setup/pages.php
+
+step "SEO titles and descriptions"
+wp eval-file /scripts/setup/page-seo.php
 
 step "Arabic translations"
 wp eval-file /scripts/setup/translations.php

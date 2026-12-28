@@ -120,6 +120,9 @@ function dream_icon( $name ) {
 		case 'search':
 			return '<svg ' . $stroke . '><circle cx="11" cy="11" r="6.5"/><line x1="15.8" y1="15.8" x2="20.5" y2="20.5"/></svg>';
 
+		case 'check':
+			return '<svg ' . $stroke . '><polyline points="4.5,12.5 10,18 19.5,6.5"/></svg>';
+
 		case 'arrow':
 			return '<svg class="dream-btn__arrow" ' . $stroke . '><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>';
 
@@ -134,25 +137,42 @@ function dream_icon( $name ) {
  * Uses the logo set in Appearance > Customize. Until there is one, the site
  * name is printed as text.
  *
- * @param array $args Optional. 'class' => string.
+ * @param array $args Optional. Keys: 'class' (link class) and 'placement'
+ *                    ('header', 'footer' or 'offcanvas'), which picks the
+ *                    display size and, for the footer, the dark-background logo.
  * @return void
  */
 function dream_logo( $args = array() ) {
-	$args = wp_parse_args( $args, array( 'class' => 'dream-brand' ) );
+	$args = wp_parse_args(
+		$args,
+		array(
+			'class'     => 'dream-brand',
+			'placement' => 'header',
+		)
+	);
 	$name = get_bloginfo( 'name' );
 
 	printf( '<a class="%s" href="%s" rel="home">', esc_attr( $args['class'] ), esc_url( home_url( '/' ) ) );
 
-	$logo_id = (int) get_theme_mod( 'custom_logo' );
+	$logo_id = 'footer' === $args['placement'] ? (int) get_theme_mod( 'dream_footer_logo' ) : 0;
+
+	if ( ! $logo_id || ! wp_attachment_is_image( $logo_id ) ) {
+		$logo_id = (int) get_theme_mod( 'custom_logo' );
+	}
 
 	if ( $logo_id && wp_attachment_is_image( $logo_id ) ) {
 		echo wp_get_attachment_image(
 			$logo_id,
-			'full',
+			'dream-small',
 			false,
 			array(
-				'class' => 'custom-logo',
-				'alt'   => $name,
+				'class'         => 'custom-logo',
+				'alt'           => $name,
+				'sizes'         => dream_logo_sizes( $logo_id, $args['placement'] ),
+				'loading'       => 'header' === $args['placement'] ? 'eager' : 'lazy',
+				// Without this WordPress may hand the logo the high priority that
+				// belongs to the hero image.
+				'fetchpriority' => 'auto',
 			)
 		);
 	} else {
@@ -160,6 +180,34 @@ function dream_logo( $args = array() ) {
 	}
 
 	echo '</a>';
+}
+
+/**
+ * The sizes attribute for a logo, from its proportions and its display height.
+ *
+ * CSS sets the height and leaves the width automatic, so the width the browser
+ * needs to know follows from the image. The heights repeat --dream-logo-height*
+ * in src/css/tokens.css, in pixels.
+ *
+ * @param int    $logo_id   Attachment ID.
+ * @param string $placement 'header', 'footer' or 'offcanvas'.
+ * @return string
+ */
+function dream_logo_sizes( $logo_id, $placement ) {
+	$image = wp_get_attachment_image_src( $logo_id, 'full' );
+	$ratio = $image && $image[2] ? $image[1] / $image[2] : 1;
+	$width = static function ( $height ) use ( $ratio ) {
+		return (int) ceil( $height * $ratio ) . 'px';
+	};
+
+	switch ( $placement ) {
+		case 'footer':
+			return $width( 80 );
+		case 'offcanvas':
+			return $width( 48 );
+		default:
+			return '(min-width: 48rem) ' . $width( 64 ) . ', ' . $width( 52 );
+	}
 }
 
 /**
@@ -353,8 +401,9 @@ function dream_social_links( $css_class = 'dream-social' ) {
  * @param string $field   Config field key.
  * @param array  $args    Optional. Keys: 'size' (registered image size,
  *                        default 'large'), 'class' (extra class names),
- *                        'priority' (true for the LCP image, default false)
- *                        and 'sizes' (explicit sizes attribute).
+ *                        'priority' (true for the LCP image, default false),
+ *                        'sizes' (explicit sizes attribute) and 'alt', which
+ *                        replaces the image's own; '' marks it decorative.
  * @return bool Whether an image was printed.
  */
 function dream_content_image( $section, $field, $args = array() ) {
@@ -390,7 +439,77 @@ function dream_content_image( $section, $field, $args = array() ) {
 		$attr['sizes'] = $args['sizes'];
 	}
 
+	// TranslatePress does not reach attributes, so the alt text is translated here.
+	$attr['alt'] = isset( $args['alt'] )
+		? $args['alt']
+		: dream_translate( trim( wp_strip_all_tags( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ) ) );
+
 	echo wp_get_attachment_image( $attachment_id, $args['size'], false, $attr );
 
 	return true;
+}
+
+/**
+ * The two banner images of a content section, in the current language.
+ *
+ * Each language has its own pair: the Arabic photos are already mirrored, so
+ * the text side is empty in both directions. The fields come from
+ * dream_content_banner_fields().
+ *
+ * @param string $section Config section key.
+ * @return array{desktop:int,mobile:int} Attachment IDs, 0 when unset.
+ */
+function dream_content_banner_images( $section ) {
+	$language = dream_is_arabic() ? 'ar' : 'en';
+
+	return array(
+		'desktop' => (int) dream_content( $section, 'desktop_' . $language ),
+		'mobile'  => (int) dream_content( $section, 'mobile_' . $language ),
+	);
+}
+
+/**
+ * Print a banner's <picture>: the mobile image, and the desktop one from 48rem.
+ *
+ * The browser picks one source per viewport and downloads only that one. When
+ * just one image is set, it serves both.
+ *
+ * @param array $images   Attachment IDs, as from dream_content_banner_images().
+ * @param bool  $priority Whether this is the Largest Contentful Paint image.
+ * @return void
+ */
+function dream_banner_picture( $images, $priority = false ) {
+	$mobile  = $images['mobile'] ? $images['mobile'] : $images['desktop'];
+	$desktop = $images['desktop'] ? $images['desktop'] : $images['mobile'];
+	$source  = $desktop ? wp_get_attachment_image_src( $desktop, 'full' ) : false;
+
+	if ( ! $source ) {
+		return;
+	}
+
+	$srcset = wp_get_attachment_image_srcset( $desktop, 'full' );
+
+	echo '<picture>';
+
+	printf(
+		'<source media="(min-width: 48rem)" srcset="%1$s" sizes="100vw" width="%2$d" height="%3$d">',
+		esc_attr( $srcset ? $srcset : $source[0] ),
+		(int) $source[1],
+		(int) $source[2]
+	);
+
+	echo wp_get_attachment_image(
+		$mobile,
+		'full',
+		false,
+		array(
+			'class'         => 'dream-banner__img',
+			'sizes'         => '100vw',
+			'decoding'      => 'async',
+			'loading'       => $priority ? 'eager' : 'lazy',
+			'fetchpriority' => $priority ? 'high' : 'auto',
+		)
+	);
+
+	echo '</picture>';
 }

@@ -4,7 +4,7 @@ HOW TO USE
 - Files ending in -en / -ar have no text on them. Use these on the site and type the text in WordPress.
 - The "preview" folder in each page shows how the text and buttons should look. For reference only.
 - Desktop hero 1920x800. Desktop page banners 1920x600. Mobile hero 1080x1350. Mobile banners 1080x1000.
-- Font: Alexandria (Google Fonts), works for English and Arabic.
+- Fonts: Montserrat (English), Tajawal (Arabic)
 - Colors: Navy #1B2F78 | Red #E01B24 | White #FFFFFF | Light blue #F1F6FC
 
 
