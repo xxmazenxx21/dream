@@ -1,0 +1,22 @@
+{
+  "name": "dream-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Build tooling for the Dream WordPress theme.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "clean": "rm -rf dist"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "@fontsource/tajawal": "^5.3.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "tailwindcss": "^4.1.11",
+    "vite": "^6.3.5"
+  }
+}

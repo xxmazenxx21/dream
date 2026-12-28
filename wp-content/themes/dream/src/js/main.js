@@ -1,0 +1,33 @@
+/**
+ * Dream theme entry point.
+ *
+ * Styles are imported here so the Vite dev server can hot-reload them; the
+ * production build still emits a standalone CSS file that PHP enqueues.
+ */
+
+import '../css/main.css';
+
+import initOffcanvas from './modules/offcanvas.js';
+import initHeader from './modules/header.js';
+import initCart from './modules/cart.js';
+import initReveal from './modules/reveal.js';
+import initShop from './modules/shop.js';
+import initProduct from './modules/product.js';
+import initContact from './modules/contact.js';
+
+function boot() {
+	document.documentElement.classList.add( 'js' );
+	initHeader();
+	initOffcanvas();
+	initCart();
+	initReveal();
+	initShop();
+	initProduct();
+	initContact();
+}
+
+if ( document.readyState === 'loading' ) {
+	document.addEventListener( 'DOMContentLoaded', boot );
+} else {
+	boot();
+}

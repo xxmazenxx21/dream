@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"custom": true,
+			"customGradient": false,
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "primary", "color": "#333333", "name": "Primary" },
+				{ "slug": "primary-hover", "color": "#242424", "name": "Primary dark" },
+				{ "slug": "primary-soft", "color": "#ededed", "name": "Primary tint" },
+				{ "slug": "accent", "color": "#8c8c8c", "name": "Accent" },
+				{ "slug": "accent-strong", "color": "#525252", "name": "Accent dark" },
+				{ "slug": "accent-soft", "color": "#ededed", "name": "Accent tint" },
+				{ "slug": "highlight", "color": "#bdbdbd", "name": "Highlight" },
+				{ "slug": "canvas", "color": "#fafafa", "name": "Background" },
+				{ "slug": "surface", "color": "#ffffff", "name": "Surface" },
+				{ "slug": "surface-alt", "color": "#f7f7f7", "name": "Surface alt" },
+				{ "slug": "ink", "color": "#333333", "name": "Text" },
+				{ "slug": "ink-muted", "color": "#5f5f5f", "name": "Muted text" },
+				{ "slug": "line", "color": "#e5e5e5", "name": "Border" }
+			]
+		},
+		"typography": {
+			"customFontSize": true,
+			"fluid": true,
+			"fontFamilies": [
+				{
+					"slug": "sans",
+					"name": "Montserrat (English)",
+					"fontFamily": "Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+				},
+				{
+					"slug": "arabic",
+					"name": "Tajawal (Arabic)",
+					"fontFamily": "Tajawal, system-ui, 'Noto Naskh Arabic', 'Segoe UI', Tahoma, sans-serif"
+				}
+			],
+			"fontSizes": [
+				{ "slug": "small", "size": "0.875rem", "name": "Small" },
+				{ "slug": "medium", "size": "1rem", "name": "Medium" },
+				{ "slug": "large", "size": "1.25rem", "name": "Large" },
+				{ "slug": "x-large", "size": "1.75rem", "name": "Extra large" },
+				{ "slug": "xx-large", "size": "2.25rem", "name": "Display" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "rem", "em", "%", "vw", "vh" ],
+			"spacingSizes": [
+				{ "slug": "10", "size": "0.5rem", "name": "1" },
+				{ "slug": "20", "size": "1rem", "name": "2" },
+				{ "slug": "30", "size": "1.5rem", "name": "3" },
+				{ "slug": "40", "size": "2.5rem", "name": "4" },
+				{ "slug": "50", "size": "4rem", "name": "5" },
+				{ "slug": "60", "size": "5.5rem", "name": "6" }
+			]
+		},
+		"border": {
+			"radius": true,
+			"color": true,
+			"style": true,
+			"width": true
+		}
+	}
+}

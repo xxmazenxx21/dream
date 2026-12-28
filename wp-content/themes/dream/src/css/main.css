@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/*
+ * Tailwind v4 scans these paths for class names. The theme's PHP templates
+ * live outside the CSS folder, so they are declared explicitly.
+ */
+@source "../../**/*.php";
+@source "../js/**/*.js";
+
+/* Design tokens first - everything below resolves against them. */
+@import "./tokens.css";
+
+@import "./base.css";
+@import "./components/layout.css";
+@import "./components/buttons.css";
+@import "./components/forms.css";
+@import "./components/header.css";
+@import "./components/footer.css";
+@import "./components/products.css";
+@import "./components/contact.css";
+@import "./components/policy.css";
+
+/* Unlayered, and last: text on dark surfaces must outrank everything above. */
+@import "./components/on-dark.css";
+@import "./woocommerce.css";

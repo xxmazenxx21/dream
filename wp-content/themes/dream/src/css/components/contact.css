@@ -1,0 +1,263 @@
+/* ---------------------------------------------------------------------------
+ * Contact page: gradient hero, form, information card.
+ * ------------------------------------------------------------------------ */
+
+@layer components {
+
+	/* --- gradient variant of the shared page hero -------------------------- */
+
+	.dream-hero--gradient {
+		background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary) 55%, var(--color-primary-700) 100%);
+		color: var(--color-ink-invert);
+	}
+
+	.dream-hero--gradient .dream-hero__title {
+		color: var(--color-ink-invert);
+	}
+
+	.dream-hero--gradient .dream-hero__lead {
+		color: var(--color-primary-100);
+	}
+
+	/* --- layout -------------------------------------------------------------- */
+
+	.dream-contact__grid {
+		display: grid;
+		gap: 2rem;
+		grid-template-columns: 1fr;
+	}
+
+	@media (width >= 64rem) {
+		.dream-contact__grid {
+			gap: 3rem;
+			grid-template-columns: 1.4fr 1fr;
+			align-items: start;
+		}
+	}
+
+	.dream-contact__heading {
+		margin-block-end: 1.25rem;
+	}
+
+	body.lang-ar .dream-contact__heading {
+		line-height: 1.5;
+	}
+
+	/* --- status message -------------------------------------------------------- */
+
+	.dream-contact__status {
+		display: none;
+		margin-block-end: 1.25rem;
+		padding: 0.9375rem 1.125rem;
+		border: 1px solid transparent;
+		border-inline-start-width: 4px;
+		border-radius: var(--radius-md);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.dream-contact__status.is-success,
+	.dream-contact__status.is-error {
+		display: block;
+		animation: dream-status-in 320ms ease both;
+	}
+
+	.dream-contact__status.is-success {
+		border-color: var(--color-accent-soft);
+		border-inline-start-color: var(--color-success);
+		background-color: var(--color-accent-soft);
+		color: var(--color-accent-800);
+	}
+
+	.dream-contact__status.is-error {
+		border-color: var(--color-line-strong);
+		border-inline-start-color: var(--color-error);
+		background-color: var(--color-surface);
+		color: var(--color-error);
+	}
+
+	@keyframes dream-status-in {
+		from { opacity: 0; transform: translateY(-0.375rem); }
+		to   { opacity: 1; transform: none; }
+	}
+
+	/* --- form ------------------------------------------------------------------- */
+
+	.dream-form {
+		max-width: 38rem;
+	}
+
+	.dream-field__required {
+		color: var(--color-error);
+	}
+
+	/* The honeypot must be unreachable for people but present for bots, so it
+	   is moved out of view rather than display:none, which some bots skip. */
+	.dream-form__trap {
+		position: absolute !important;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.dream-field__error {
+		margin-block: 0.375rem 0;
+		color: var(--color-error);
+		font-size: 0.8125rem;
+		min-height: 0;
+	}
+
+	.dream-field__error:empty {
+		display: none;
+	}
+
+	.dream-field__error:not(:empty) {
+		animation: dream-status-in 240ms ease both;
+	}
+
+	.dream-form input[aria-invalid="true"],
+	.dream-form textarea[aria-invalid="true"] {
+		border-color: var(--color-error);
+	}
+
+	.dream-form__submit {
+		margin-block-start: 0.5rem;
+	}
+
+	/* --- information card ---------------------------------------------------------- */
+
+	.dream-info-card {
+		padding: 1.75rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-xl);
+		background-color: var(--color-surface);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.dream-info-card__title {
+		margin-block-end: 1.25rem;
+		font-size: 1.25rem;
+	}
+
+	.dream-info-card__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.dream-info-row {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.875rem;
+	}
+
+	.dream-info-row + .dream-info-row {
+		margin-block-start: 1.25rem;
+	}
+
+	.dream-info-row__icon {
+		flex: none;
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: var(--radius-full);
+		background-color: var(--color-primary-soft);
+		color: var(--color-primary);
+		transition: transform 200ms ease, background-color 200ms ease;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.dream-info-row:hover .dream-info-row__icon {
+			transform: scale(1.08);
+			background-color: var(--color-accent-soft);
+			color: var(--color-accent-strong);
+		}
+	}
+
+	.dream-info-row__icon svg {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	.dream-info-row__body {
+		display: block;
+	}
+
+	.dream-info-row__label {
+		display: block;
+		margin-block-end: 0.125rem;
+		color: var(--color-ink-muted);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	body.lang-ar .dream-info-row__label {
+		letter-spacing: normal;
+		text-transform: none;
+		font-size: 0.8125rem;
+	}
+
+	.dream-info-row__value {
+		display: block;
+		color: var(--color-ink);
+		font-size: 0.9375rem;
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	a.dream-info-row__value:hover {
+		color: var(--color-primary);
+		text-decoration: underline;
+	}
+
+	.dream-info-card__social {
+		margin-block-start: 1.75rem;
+		padding-block-start: 1.25rem;
+		border-block-start: 1px solid var(--color-line);
+	}
+
+	.dream-social--contact {
+		margin-block-start: 0.625rem;
+	}
+
+	.dream-social--contact a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-full);
+		color: var(--color-primary);
+		transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+	}
+
+	.dream-social--contact a:hover {
+		background-color: var(--color-primary);
+		border-color: var(--color-primary);
+		color: var(--color-ink-invert);
+	}
+
+	.dream-social--contact svg {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.dream-contact__status.is-success,
+		.dream-contact__status.is-error,
+		.dream-field__error:not(:empty) {
+			animation: none;
+		}
+
+		.dream-info-row:hover .dream-info-row__icon {
+			transform: none;
+		}
+	}
+}

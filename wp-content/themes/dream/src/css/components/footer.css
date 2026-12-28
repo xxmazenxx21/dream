@@ -1,0 +1,154 @@
+/* ---------------------------------------------------------------------------
+ * Site footer.
+ * ------------------------------------------------------------------------ */
+
+@layer components {
+	.dream-footer {
+		margin-block-start: var(--dream-section-y);
+		background-color: var(--color-primary);
+		color: var(--color-primary-100);
+	}
+
+	.dream-footer a {
+		color: var(--color-primary-100);
+		text-decoration: none;
+	}
+
+	.dream-footer a:hover {
+		color: var(--color-ink-invert);
+		text-decoration: underline;
+	}
+
+	.dream-footer__top {
+		display: grid;
+		gap: 2.5rem;
+		padding-block: var(--dream-section-y);
+		grid-template-columns: 1fr;
+	}
+
+	@media (width >= 48rem) {
+		.dream-footer__top {
+			/*
+			 * One explicit wider column for the brand, then an implicit equal
+			 * column per remaining child. The number of columns
+			 * depends on whether a menu and contact details are set, and this
+			 * adapts without the layout having to know.
+			 */
+			grid-template-columns: 1.4fr;
+			grid-auto-flow: column;
+			grid-auto-columns: minmax(0, 1fr);
+			gap: 2rem;
+		}
+	}
+
+	.dream-footer__title {
+		margin-block: 0 1rem;
+		color: var(--color-ink-invert);
+		font-size: 0.875rem;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
+	body.lang-ar .dream-footer__title {
+		letter-spacing: normal;
+		text-transform: none;
+		font-size: 1rem;
+	}
+
+	/* --- brand column -------------------------------------------------------- */
+
+	.dream-footer__brand img {
+		height: var(--dream-logo-height-footer);
+		width: auto;
+	}
+
+	.dream-footer__tagline {
+		max-width: 22rem;
+		margin-block: 1rem 0;
+		color: var(--color-primary-200);
+		font-size: 0.9375rem;
+	}
+
+	/* --- link lists ------------------------------------------------------------ */
+
+	.dream-footer ul {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.dream-footer .menu li + li,
+	.dream-footer__contact li + li {
+		margin-block-start: 0.625rem;
+	}
+
+	.dream-footer .menu a {
+		font-size: 0.9375rem;
+	}
+
+	/* --- contact --------------------------------------------------------------- */
+
+	.dream-footer__contact li {
+		display: flex;
+		align-items: flex-start;
+		gap: 0.625rem;
+		font-size: 0.9375rem;
+	}
+
+	.dream-footer__contact svg {
+		flex: none;
+		width: 1.125rem;
+		height: 1.125rem;
+		margin-block-start: 0.1875rem;
+		color: var(--color-accent);
+	}
+
+	/* --- social ---------------------------------------------------------------- */
+
+	.dream-social {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-block-start: 1.25rem;
+	}
+
+	.dream-social a {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 2.25rem;
+		height: 2.25rem;
+		border: 1px solid var(--color-primary-700);
+		border-radius: var(--radius-full);
+		transition: background-color 150ms ease, border-color 150ms ease;
+	}
+
+	.dream-social a:hover {
+		background-color: var(--color-accent-strong);
+		border-color: var(--color-accent-strong);
+	}
+
+	.dream-social svg {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
+
+	/* --- bottom bar -------------------------------------------------------------- */
+
+	.dream-footer__bottom {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding-block: 1.25rem;
+		border-block-start: 1px solid var(--color-primary-700);
+		color: var(--color-primary-200);
+		font-size: 0.875rem;
+	}
+
+	.dream-footer__bottom p {
+		margin: 0;
+	}
+}

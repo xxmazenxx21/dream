@@ -1,0 +1,166 @@
+/* ---------------------------------------------------------------------------
+ * Text on dark surfaces.
+ * ---------------------------------------------------------------------------
+ * UNLAYERED on purpose - see "Cascade layers" in CLAUDE.md. Buttons and dark-background text
+ * must outrank the base layer's element rules (a { color: ... }) and any
+ * unlayered plugin stylesheet. Keeping these in @layer components left the
+ * primary button rendering its label in the link colour on a dark pill.
+ *
+ * Everything here is driven by tokens, and every pair is checked by
+ * scripts/brand/tokens.py --check.
+ * ------------------------------------------------------------------------ */
+
+/* --- buttons ---------------------------------------------------------------
+ * The label and the arrow are white in every state. The arrow inherits
+ * currentColor, so it follows the label automatically.
+ * ------------------------------------------------------------------------ */
+
+/* The outline and ghost variants are transparent - they sit on whatever is
+   behind them, so they take their colour from the rules further down rather
+   than from this blanket one. */
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost),
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):link,
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):visited,
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):hover,
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):focus,
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):focus-visible,
+.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):active {
+	color: var(--color-ink-invert);
+}
+
+/* On a light background the outline button keeps the primary colour, and
+   its hover fill is that colour, so the label flips to white then. */
+.dream-btn--outline,
+.dream-btn--outline:link,
+.dream-btn--outline:visited {
+	color: var(--color-primary);
+}
+
+.dream-btn--outline:hover,
+.dream-btn--outline:focus-visible,
+.dream-btn--outline:active {
+	color: var(--color-ink-invert);
+}
+
+.dream-btn--accent,
+.dream-btn--accent:link,
+.dream-btn--accent:visited,
+.dream-btn--accent:hover,
+.dream-btn--accent:focus,
+.dream-btn--accent:active {
+	color: var(--color-ink-invert);
+}
+
+/* The highlight colour needs its deeper step before it can carry a white
+   label. No template uses this yet; it is here so one can be added safely. */
+.dream-btn--highlight,
+.dream-btn--highlight:link,
+.dream-btn--highlight:visited {
+	background-color: var(--color-highlight-700);
+	color: var(--color-ink-invert);
+}
+
+.dream-btn--highlight:hover,
+.dream-btn--highlight:focus,
+.dream-btn--highlight:active {
+	background-color: var(--color-highlight-800);
+	color: var(--color-ink-invert);
+}
+
+/* Outline buttons sitting on a dark band read as white-on-dark. */
+.dream-hero--gradient .dream-btn--outline,
+.dream-footer .dream-btn--outline {
+	border-color: color-mix(in srgb, var(--color-ink-invert) 60%, transparent);
+	color: var(--color-ink-invert);
+}
+
+.dream-hero--gradient .dream-btn--outline:hover,
+.dream-footer .dream-btn--outline:hover {
+	background-color: var(--color-ink-invert);
+	border-color: var(--color-ink-invert);
+	color: var(--color-primary);
+}
+
+/* --- dark hero ----------------------------------------------------------------
+ * The gradient page-hero variant. A new dark surface needs the same treatment:
+ * add its rules here and its colour pairs to scripts/brand/tokens.py.
+ * -------------------------------------------------------------------------- */
+
+.dream-hero--gradient,
+.dream-hero--gradient .dream-hero__title {
+	color: var(--color-ink-invert);
+}
+
+.dream-hero--gradient .dream-hero__lead,
+.dream-hero--gradient p {
+	color: var(--color-primary-100);
+}
+
+.dream-hero--gradient .dream-section__eyebrow {
+	color: var(--color-highlight-200);
+}
+
+/* --- footer ---------------------------------------------------------------------
+ * Everything in the footer is white or near-white: headings, menu links,
+ * contact details, icons, the tagline and the copyright line.
+ * ------------------------------------------------------------------------------ */
+
+.dream-footer,
+.dream-footer p,
+.dream-footer li,
+.dream-footer span,
+.dream-footer .dream-footer__title,
+.dream-footer .dream-info-row__label {
+	color: var(--color-ink-invert);
+}
+
+.dream-footer a,
+.dream-footer a:link,
+.dream-footer a:visited {
+	color: var(--color-ink-invert);
+	text-decoration: none;
+}
+
+/* Hover stays white and gains an underline rather than changing to a colour
+   that would have to be re-checked for contrast. */
+.dream-footer a:hover,
+.dream-footer a:focus-visible {
+	color: var(--color-ink-invert);
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+/* The current page is marked by weight and an underline, not a dark colour. */
+.dream-footer [aria-current="page"] {
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.25em;
+}
+
+.dream-footer .dream-footer__tagline,
+.dream-footer .dream-footer__bottom,
+.dream-footer .dream-footer__bottom p {
+	color: var(--color-primary-50);
+}
+
+.dream-footer svg {
+	color: var(--color-ink-invert);
+}
+
+.dream-footer .dream-social a,
+.dream-footer .dream-social a:visited {
+	color: var(--color-ink-invert);
+}
+
+.dream-footer .dream-social a:hover {
+	background-color: var(--color-ink-invert);
+	border-color: var(--color-ink-invert);
+	color: var(--color-primary);
+}
+
+/* A focus ring that is actually visible on a dark surface. */
+.dream-footer :focus-visible,
+.dream-hero--gradient :focus-visible {
+	outline: 2px solid var(--color-highlight);
+	outline-offset: 2px;
+}
