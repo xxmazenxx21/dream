@@ -251,3 +251,46 @@ function dream_contact_schema( $data ) {
 	return $data;
 }
 add_filter( 'rank_math/json_ld', 'dream_contact_schema', 25 );
+
+/**
+ * Leave the cart, the checkout and the account out of the sitemap: they are
+ * noindex.
+ *
+ * @param array|false $url    Sitemap entry.
+ * @param string      $type   Object type.
+ * @param object      $record The page, product or category.
+ * @return array|false
+ */
+function dream_sitemap_entry( $url, $type, $record ) {
+	if ( 'post' !== $type || ! function_exists( 'wc_get_page_id' ) || ! isset( $record->ID ) ) {
+		return $url;
+	}
+
+	$private = array_map( 'wc_get_page_id', array( 'cart', 'checkout', 'myaccount' ) );
+
+	return in_array( (int) $record->ID, $private, true ) ? false : $url;
+}
+add_filter( 'rank_math/sitemap/entry', 'dream_sitemap_entry', 10, 3 );
+
+/**
+ * List the Arabic address of every page after the English one.
+ *
+ * TranslatePress only does this in its paid version.
+ *
+ * @param string $output XML of the entry.
+ * @param array  $url    The entry.
+ * @return string
+ */
+function dream_sitemap_arabic( $output, $url ) {
+	if ( ! class_exists( 'TRP_Translate_Press' ) || empty( $url['loc'] ) ) {
+		return $output;
+	}
+
+	$converter = TRP_Translate_Press::get_trp_instance()->get_component( 'url_converter' );
+	$arabic    = $converter->get_url_for_language( 'ar', $url['loc'], '' );
+
+	return $arabic && $arabic !== $url['loc']
+		? $output . str_replace( '<loc>' . esc_url( $url['loc'] ) . '</loc>', '<loc>' . esc_url( $arabic ) . '</loc>', $output )
+		: $output;
+}
+add_filter( 'rank_math/sitemap/url', 'dream_sitemap_arabic', 10, 2 );

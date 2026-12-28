@@ -12,6 +12,11 @@
 
 $dream_catalogue = require __DIR__ . '/products-data.php';
 
+$dream_page_id = static function ( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? (int) $page->ID : 0;
+};
+
 // Page ID => post meta. Add a page here when its copy is ready.
 $dream_seo = array(
 	(int) get_option( 'page_on_front' ) => array(
@@ -25,6 +30,24 @@ $dream_seo = array(
 		'rank_math_description'    => 'Browse Dream toothbrushes for adults and kids, made in Egypt. Order online or request a quote for wholesale and export.',
 		'dream_seo_title_ar'       => 'فرش أسنان للكبار والأطفال | Dream Oral Care',
 		'dream_seo_description_ar' => 'تصفح فرش أسنان Dream للكبار والأطفال، صناعة مصرية. اطلب أونلاين أو اطلب عرض سعر للجملة والتصدير.',
+	),
+	$dream_page_id( 'about' )           => array(
+		'rank_math_title'          => 'About Us | Dream Oral Care',
+		'rank_math_description'    => 'Dream is an oral care brand with toothbrushes for adults and kids, made in Egypt.',
+		'dream_seo_title_ar'       => 'من نحن | Dream Oral Care',
+		'dream_seo_description_ar' => 'Dream علامة تجارية للعناية بالأسنان، بفرش للكبار والأطفال صناعة مصرية.',
+	),
+	$dream_page_id( 'contact' )         => array(
+		'rank_math_title'          => 'Contact Us | Dream Oral Care',
+		'rank_math_description'    => 'Ask a question or request a quote for wholesale and export orders of Dream toothbrushes.',
+		'dream_seo_title_ar'       => 'تواصل معنا | Dream Oral Care',
+		'dream_seo_description_ar' => 'أرسل سؤالك أو اطلب عرض سعر لطلبات الجملة والتصدير من فرش أسنان Dream.',
+	),
+	$dream_page_id( 'policies' )        => array(
+		'rank_math_title'          => 'Policies | Dream Oral Care',
+		'rank_math_description'    => 'Orders, payment, delivery, returns and privacy on the Dream website.',
+		'dream_seo_title_ar'       => 'السياسات | Dream Oral Care',
+		'dream_seo_description_ar' => 'الطلبات والدفع والتوصيل والاسترجاع والخصوصية على موقع Dream.',
 	),
 );
 

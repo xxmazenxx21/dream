@@ -21,13 +21,20 @@ get_template_part(
 
 <main id="main" class="site-main">
 	<div class="dream-container dream-container--prose dream-section">
-		<?php get_search_form(); ?>
+		<?php
+		if ( function_exists( 'wc_get_page_permalink' ) ) {
+			get_template_part( 'template-parts/products/search' );
+		}
+		?>
 
-		<p>
-			<a class="dream-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<?php esc_html_e( 'Back to home', 'dream' ); ?>
-				<?php echo wp_kses( dream_icon( 'arrow' ), dream_kses_svg() ); ?>
-			</a>
+		<p class="dream-404__actions">
+			<a class="dream-btn" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Back to home', 'dream' ); ?></a>
+			<?php if ( function_exists( 'wc_get_page_permalink' ) ) : ?>
+				<a class="dream-btn dream-btn--accent" href="<?php echo esc_url( wc_get_page_permalink( 'shop' ) ); ?>">
+					<?php esc_html_e( 'View Products', 'dream' ); ?>
+					<?php echo wp_kses( dream_icon( 'arrow' ), dream_kses_svg() ); ?>
+				</a>
+			<?php endif; ?>
 		</p>
 	</div>
 </main>
