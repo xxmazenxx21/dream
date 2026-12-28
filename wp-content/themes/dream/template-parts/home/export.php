@@ -22,5 +22,6 @@ get_template_part(
 		),
 		'images'  => dream_content_banner_images( 'export' ),
 		'variant' => 'dark',
+		'name'    => 'export',
 	)
 );

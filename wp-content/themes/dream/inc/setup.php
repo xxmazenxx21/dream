@@ -91,19 +91,19 @@ function dream_nav_aria_current( $atts, $item ) {
 add_filter( 'nav_menu_link_attributes', 'dream_nav_aria_current', 10, 2 );
 
 /**
- * Reveal the empty section placeholders to editors only.
- *
- * The site is a structural shell at this stage; signed-in editors should see
- * where content will go, visitors should see nothing.
+ * Mark the pages that stay still: the cart, the checkout, the account and the
+ * policies. motion.css and reveal.js leave them alone.
  *
  * @param string[] $classes Body classes.
  * @return string[]
  */
-function dream_placeholder_body_class( $classes ) {
-	if ( current_user_can( 'edit_posts' ) ) {
-		$classes[] = 'dream-show-placeholders';
+function dream_still_body_class( $classes ) {
+	$is_store = function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() );
+
+	if ( $is_store || is_page_template( 'page-policies.php' ) || is_page( 'policies' ) ) {
+		$classes[] = 'dream-still';
 	}
 
 	return $classes;
 }
-add_filter( 'body_class', 'dream_placeholder_body_class' );
+add_filter( 'body_class', 'dream_still_body_class' );

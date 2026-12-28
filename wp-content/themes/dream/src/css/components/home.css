@@ -90,12 +90,10 @@
 		border-radius: var(--radius-xl);
 		background-color: var(--color-surface);
 		text-decoration: none;
-		transition: box-shadow 200ms ease, border-color 200ms ease;
 	}
 
 	.dream-cat:hover {
 		border-color: var(--color-line-strong);
-		box-shadow: var(--shadow-card);
 	}
 
 	.dream-cat__media {
@@ -108,13 +106,6 @@
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.dream-cat:hover .dream-cat__media img {
-			transform: scale(1.04);
-		}
 	}
 
 	.dream-cat__body {
@@ -201,7 +192,8 @@
 		}
 	}
 
-	.dream-spotlight__list {
+	/* A list with a tick before each point; the contact page has one too. */
+	.dream-checks {
 		display: grid;
 		gap: 1rem;
 		margin-block: 1.5rem 0;
@@ -209,14 +201,14 @@
 		list-style: none;
 	}
 
-	.dream-spotlight__list li {
+	.dream-checks li {
 		display: flex;
 		align-items: flex-start;
 		gap: 0.75rem;
 		font-size: 1.0625rem;
 	}
 
-	.dream-spotlight__list svg {
+	.dream-checks svg {
 		flex: none;
 		width: 1.5rem;
 		height: 1.5rem;
@@ -228,8 +220,7 @@
 	}
 
 	/* These pages end on the full-width export banner, which meets the footer. */
-	body.home .dream-footer,
-	.site-content:has(> .dream-banner:last-child) + .dream-footer {
+	.site-content:has(> .dream-banner:last-child, > .site-main > .dream-banner:last-child) + .dream-footer {
 		margin-block-start: 0;
 	}
 }

@@ -31,7 +31,7 @@ get_template_part(
 			),
 		),
 		'images'   => dream_content_banner_images( 'hero' ),
-		'hero'     => true,
+		'name'     => 'hero',
 		'priority' => true,
 	)
 );

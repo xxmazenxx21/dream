@@ -24,13 +24,14 @@ this file, then the general skills.
 1. **Animate `opacity`, `transform` and `clip-path` only.** Nothing may shift
    the layout.
 2. **Visible by default.** Load animations sit inside
-   `@media (prefers-reduced-motion: no-preference)`. Scroll animations hide
-   things only under `.dream-reveal-ready`, which JavaScript adds.
-3. **One entrance per container.** A container that fades in does not also
-   stagger its children.
-4. **One signature moment**: the hero. Other sections stay quieter, and they do
-   not all use the same fade-up.
-5. **No loops**, no parallax, no scroll-jacking, no autoplay.
+   `@media (prefers-reduced-motion: no-preference)`. Scroll reveals hide an
+   element only with `.is-waiting`, which `reveal.js` adds.
+3. **Reveal the items, never the section and its items together.** Each
+   `[data-reveal]` element and each product card appears on its own; no
+   `data-reveal` goes inside another.
+4. **One signature moment**: the banner at the top of a page.
+5. **One loop only**: the box in the Home spotlight floats, and only while it is
+   on screen. No parallax, no scroll-jacking, no autoplay.
 6. **Never fade, delay or lazy-load the hero image.** It is the LCP element. It
    may only scale slightly.
 7. **`transform` has no logical form.** Any horizontal movement needs an
@@ -41,8 +42,12 @@ this file, then the general skills.
 9. **Hover movement** goes inside `@media (hover: hover) and (pointer: fine)`.
 10. **Layers**: theme motion goes in `@layer components`. Rules for
     WooCommerce cards and buttons go in `woocommerce.css`, unlayered.
-11. **A delay must not outlive its entrance.** A leftover `transition-delay`
-    also delays hover.
+11. **A delay must not outlive its entrance**, or it also delays the hover.
+12. **Entrances use `translate`, hovers use `transform`**, so that a card can do
+    both at once and neither cancels the other.
+13. **Some pages stay still**: the cart, the checkout, the account and the
+    Policies page carry the body class `dream-still` (`inc/setup.php`). Form
+    fields and errors never move anywhere.
 
 ## Tokens
 
@@ -57,34 +62,32 @@ Tailwind's own `ease-out`.
 | Moment | Duration |
 |---|---|
 | Button press | 150ms |
-| Hover | 200ms, image zoom 450ms |
-| Scroll reveal | 500ms, 60-90ms between items |
-| Hero text | 600ms, 90ms then 70ms between parts |
-| Hero underline | 600ms, starting at 450ms |
-| Hero image settle | 1200ms |
+| Card hover: rises 4px, photo to 1.05 | 300ms |
+| Card press on touch: scale 0.98 | 300ms |
+| Button arrow on hover: 3px to the end side | 200ms |
+| Appear on scroll: fade and 1rem | 500ms, 80ms between items |
+| Banner text, on load: fade and 12px | 440ms, 80ms apart, over within 600ms |
+| Home hero underline | 600ms, starting at 450ms |
+| Banner photo: scale 1.03 to 1 | 1200ms |
+| Spotlight box: 8px up and down | 5s per loop |
+| Product photo, when an option changes it | 300ms fade |
 
-## Recipes
+## Where it lives
 
-`recipes.css` and `reveal.js` in this folder are tested on the theme's own
-markup in English and Arabic. Start from them:
+- `src/css/components/motion.css`: everything except the WooCommerce cards and
+  buttons, which are in `src/css/woocommerce.css`.
+- `src/js/modules/reveal.js`: appear on scroll and the float.
+- `src/js/modules/shop.js`: the product photo's fade.
 
-- `recipes.css` -> `src/css/components/motion.css`, imported in `main.css`
-  after the other components and before `on-dark.css`.
-- `reveal.js` replaces `src/js/modules/reveal.js`. It is backwards compatible:
-  plain `data-reveal` still works.
+To make something appear on scroll, add `data-reveal` to it. The step between
+neighbours is worked out by the script.
 
-Markup for a staggered group:
-
-```html
-<ul data-reveal="items">
-  <li data-reveal-item>...</li>
-  <li data-reveal-item style="--reveal-delay:80ms">...</li>
-</ul>
-```
+`recipes.css` and `reveal.js` in this folder are the first version, with
+`data-reveal="items"`. The theme no longer uses it: do not copy from them.
 
 ## Check before finishing
 
-- `/` and `/ar/` at 390, 1440 and 1920 wide.
+- `/` and `/ar/` at 360, 1440 and 1920 wide, with a mouse and with touch.
 - Reduced motion on: everything visible at once, nothing moves.
 - JavaScript off: everything visible.
 - Hover a card right after it appears, and again later: both respond at once.

@@ -1,14 +1,17 @@
 /* ---------------------------------------------------------------------------
- * Motion. Rules are in .claude/skills/dream-motion/SKILL.md.
+ * Motion. Rules are in claude/skills/dream-motion/SKILL.md.
  * Needs --dream-ease-out and --dream-ease-in-out from tokens.css.
+ *
+ * Entrances move with "translate" and hovers with "transform", so a card that is
+ * hovered while it appears does both, and neither cancels the other.
  * ------------------------------------------------------------------------ */
 
 @layer components {
 
-	/* --- hero: the page's one signature moment --------------------------------- */
+	/* --- top banner, on load ------------------------------------------------------ */
 
-	/* The stroke under the red word echoes the wave below the photo. It is part
-	   of the design, so it stays when motion is off. */
+	/* The stroke under the red word of the home hero echoes the wave below the
+	   photo. It is part of the design, so it stays when motion is off. */
 	.dream-banner--hero .dream-banner__accent {
 		position: relative;
 		display: inline-block;
@@ -25,15 +28,16 @@
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.dream-banner--hero .dream-banner__text > * {
-			animation: dream-rise 600ms var(--dream-ease-out) both;
+		/* Text, then buttons, all in place within 600ms. */
+		.dream-banner--top .dream-banner__text > * {
+			animation: dream-rise 440ms var(--dream-ease-out) both;
 		}
 
-		.dream-banner--hero .dream-banner__lead {
-			animation-delay: 90ms;
+		.dream-banner--top .dream-banner__lead {
+			animation-delay: 80ms;
 		}
 
-		.dream-banner--hero .dream-banner__actions {
+		.dream-banner--top .dream-banner__actions {
 			animation-delay: 160ms;
 		}
 
@@ -49,12 +53,12 @@
 
 		/* Clips the scaled photo here, never on .dream-banner, which must be free
 		   to grow with enlarged text. */
-		.dream-banner--hero .dream-banner__media {
+		.dream-banner--top .dream-banner__media {
 			overflow: clip;
 		}
 
 		/* Scale only: this is the LCP image, so it is never faded or delayed. */
-		.dream-banner--hero .dream-banner__media img {
+		.dream-banner--top .dream-banner__media img {
 			transform-origin: center bottom;
 			animation: dream-settle 1200ms var(--dream-ease-out) both;
 		}
@@ -82,50 +86,43 @@
 		}
 	}
 
-	/* --- staggered groups ---------------------------------------------------------
-	 * <ul data-reveal="items"> with data-reveal-item children. reveal.js removes
-	 * the data-reveal attribute when the entrance is over, so none of this
-	 * lingers on hover.
-	 * --------------------------------------------------------------------------- */
+	/* --- appear on scroll -------------------------------------------------------------
+	 * reveal.js adds .is-waiting to what is below the screen at load, swaps it for
+	 * .is-revealed when it comes into view, and removes that when the entrance is
+	 * over. Without JavaScript or with reduced motion neither class is ever added.
+	 * -------------------------------------------------------------------------------- */
 
-	.dream-reveal-ready [data-reveal="items"] {
-		opacity: 1;
-		transform: none;
+	@media screen {
+		.is-waiting {
+			opacity: 0;
+		}
 	}
 
-	.dream-reveal-ready [data-reveal="items"] [data-reveal-item] {
-		opacity: 0;
-		transform: var(--reveal-from, translateY(1rem));
-		/* Hide at once: the entrance's transition belongs to .is-revealed, or a
-		   quick scroll after loading would catch the items fading out. */
-		transition: none;
+	.is-revealed {
+		animation: dream-appear 500ms var(--dream-ease-out) var(--reveal-delay, 0ms) backwards;
 	}
 
-	.dream-reveal-ready [data-reveal="items"].is-revealed [data-reveal-item] {
-		opacity: 1;
-		transform: none;
-		transition:
-			opacity 500ms var(--dream-ease-out) var(--reveal-delay, 0ms),
-			transform 500ms var(--dream-ease-out) var(--reveal-delay, 0ms);
+	@keyframes dream-appear {
+		from {
+			opacity: 0;
+			translate: 0 1rem;
+		}
 	}
 
-	/* Feature icons grow in place; their labels stay still. */
-	.dream-features [data-reveal-item] {
-		--reveal-from: scale(0.85);
+	/* --- the spotlight box floats ----------------------------------------------------------
+	 * reveal.js sets .is-floating only while the box is on screen.
+	 * ------------------------------------------------------------------------------------- */
+
+	@media (prefers-reduced-motion: no-preference) {
+		.dream-spotlight__media.is-floating img {
+			animation: dream-float 5s ease-in-out infinite;
+		}
 	}
 
-	/* The spotlight photo comes in from its own side. DIRECTION EXCEPTION. */
-	.dream-spotlight__media {
-		--reveal-from: translateX(-2rem);
-	}
-
-	[dir="rtl"] .dream-spotlight__media {
-		--reveal-from: translateX(2rem);
-	}
-
-	/* Points follow the photo in reading order, on opacity and a short rise. */
-	.dream-spotlight__list [data-reveal-item] {
-		--reveal-from: translateY(0.5rem);
+	@keyframes dream-float {
+		50% {
+			transform: translateY(-8px);
+		}
 	}
 
 	/* --- hover and press ------------------------------------------------------------ */
@@ -138,9 +135,27 @@
 			transform 150ms var(--dream-ease-out);
 	}
 
-	.dream-cat__title svg,
-	.dream-link svg {
+	/* The product cards do the same in woocommerce.css. */
+	.dream-cat {
+		transition:
+			border-color 300ms ease,
+			box-shadow 300ms ease,
+			transform 300ms var(--dream-ease-out);
+	}
+
+	.dream-cat__media img {
+		transition: transform 300ms var(--dream-ease-out);
+	}
+
+	.dream-btn__arrow {
 		transition: translate 200ms var(--dream-ease-out);
+	}
+
+	.dream-whatsapp {
+		transition:
+			opacity 200ms ease,
+			visibility 200ms ease,
+			background-color 150ms ease;
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
@@ -149,17 +164,48 @@
 		}
 	}
 
-	/* "translate" rather than "transform": the arrow is already mirrored in Arabic
-	   with a transform. DIRECTION EXCEPTION for its sign. */
+	@media (hover: none) and (prefers-reduced-motion: no-preference) {
+		.dream-cat:active {
+			transform: scale(0.98);
+		}
+	}
+
+	/* "translate" rather than "transform" for the arrow: it is already mirrored in
+	   Arabic with a transform. DIRECTION EXCEPTION for its sign. */
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.dream-cat:hover .dream-cat__title svg,
-		.dream-link:hover svg {
-			translate: 0.25rem 0;
+		.dream-cat:hover {
+			box-shadow: var(--shadow-card);
+			transform: translateY(-4px);
 		}
 
-		[dir="rtl"] .dream-cat:hover .dream-cat__title svg,
-		[dir="rtl"] .dream-link:hover svg {
-			translate: -0.25rem 0;
+		.dream-cat:hover .dream-cat__media img {
+			transform: scale(1.05);
 		}
+
+		:is(.dream-btn, .dream-cat, .dream-link):hover .dream-btn__arrow {
+			translate: 3px 0;
+		}
+
+		[dir="rtl"] :is(.dream-btn, .dream-cat, .dream-link):hover .dream-btn__arrow {
+			translate: -3px 0;
+		}
+	}
+
+	/* --- pages that stay still ------------------------------------------------------------
+	 * The cart, the checkout, the account and the policies; see
+	 * dream_still_body_class(). Presses there are in woocommerce.css.
+	 * ------------------------------------------------------------------------------------- */
+
+	html:has(> .dream-still) {
+		scroll-behavior: auto;
+	}
+
+	.dream-still .dream-whatsapp,
+	.dream-still #content .dream-btn {
+		transition: none;
+	}
+
+	.dream-still #content .dream-btn:active {
+		transform: none;
 	}
 }

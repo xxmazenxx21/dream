@@ -20,11 +20,11 @@ if ( ! $dream_items ) {
 ?>
 <section class="dream-features">
 	<div class="dream-container">
-		<ul class="dream-features__list" data-reveal="items">
-			<?php foreach ( array_values( $dream_items ) as $dream_index => $dream_item ) : ?>
+		<ul class="dream-features__list">
+			<?php foreach ( $dream_items as $dream_item ) : ?>
 				<li class="dream-features__item">
 					<?php if ( dream_content( 'features', $dream_item . '_image' ) ) : ?>
-						<span class="dream-features__icon" data-reveal-item style="--reveal-delay:<?php echo (int) ( $dream_index * 80 ); ?>ms">
+						<span class="dream-features__icon" data-reveal>
 							<?php
 							dream_content_image(
 								'features',

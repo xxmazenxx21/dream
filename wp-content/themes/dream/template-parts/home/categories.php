@@ -22,14 +22,14 @@ if ( ! $dream_cards ) {
 <section class="dream-section">
 	<div class="dream-container">
 		<?php if ( '' !== $dream_heading ) : ?>
-			<div class="dream-section__head">
+			<div class="dream-section__head" data-reveal>
 				<h2><?php echo esc_html( $dream_heading ); ?></h2>
 			</div>
 		<?php endif; ?>
 
-		<div class="dream-cats" data-reveal="items">
-			<?php foreach ( array_values( $dream_cards ) as $dream_index => $dream_card ) : ?>
-				<a class="dream-cat" href="<?php echo esc_url( dream_content_category_url( 'categories', $dream_card . '_category' ) ); ?>" data-reveal-item style="--reveal-delay:<?php echo (int) ( $dream_index * 80 ); ?>ms">
+		<div class="dream-cats">
+			<?php foreach ( $dream_cards as $dream_card ) : ?>
+				<a class="dream-cat" href="<?php echo esc_url( dream_content_category_url( 'categories', $dream_card . '_category' ) ); ?>" data-reveal>
 					<span class="dream-cat__media">
 						<?php
 						// The title below names the card, so the image stays silent.
