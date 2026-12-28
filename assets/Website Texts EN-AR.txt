@@ -1,0 +1,66 @@
+DREAM ORAL CARE - WEBSITE TEXTS AND FILE GUIDE
+
+HOW TO USE
+- Files ending in -en / -ar have no text on them. Use these on the site and type the text in WordPress.
+- The "preview" folder in each page shows how the text and buttons should look. For reference only.
+- Desktop hero 1920x800. Desktop page banners 1920x600. Mobile hero 1080x1350. Mobile banners 1080x1000.
+- Font: Alexandria (Google Fonts), works for English and Arabic.
+- Colors: Navy #1B2F78 | Red #E01B24 | White #FFFFFF | Light blue #F1F6FC
+
+
+HOME - HERO
+EN  Every smile starts with a Dream
+    Soft, medium and hard toothbrushes for adults, soft ones for kids. Made in Egypt, ready for export.
+    Buttons: Request a Quote | View Products
+AR  كل ابتسامة تبدأ بحلم
+    فرش أسنان للكبار بشعيرات ناعمة ومتوسطة وصلبة، وفرش ناعمة للأطفال. صناعة مصرية جاهزة للتصدير.
+    الأزرار: اطلب عرض سعر | تصفح المنتجات
+
+HOME - EXPORT BANNER
+EN  Bring Dream to your market
+    Message us for wholesale prices and export orders.
+    Button: Request a Quote
+AR  وفّر Dream في سوقك
+    راسلنا لمعرفة أسعار الجملة وطلبات التصدير.
+    الزر: اطلب عرض سعر
+
+HOME - CATEGORIES
+category-adults: Adults | للكبار
+category-kids:   Kids | للأطفال
+
+HOME - ICONS (wording from the packaging)
+fresh-breath: Fresh Breath | cleans-deep: Cleans Deep | healthier-gums: Healthier Gums
+
+
+OUR PRODUCTS - BANNER
+EN  Our Products
+    Toothbrushes for adults and kids, in packs ready for the shelf.
+AR  منتجاتنا
+    فرش أسنان للكبار والأطفال، في عبوات جاهزة للعرض على الرفوف.
+
+PRODUCTS (file name: details from the client's artwork)
+crystal:            Crystal, adults, box of 12
+star:               Star, adults, box of 12
+qween:              Qween, adults, box of 12
+cruse:              Cruse, adults, soft / medium / hard
+colors:             Colors, adults, soft / medium / hard
+black-and-white:    Black & White, adults, soft
+qween-kids:         Qween, kids design, soft, box of 12
+ninja:              Ninja, kids, soft
+ninja-with-beads:   Ninja with beads, kids, soft
+winny-with-toy-car: Winny with toy car, kids, soft, box of 12
+winny-with-goggles: Winny with goggles, kids, soft, box of 12
+
+
+ABOUT US - BANNER
+EN  About Dream
+    Comfortable toothbrushes for the whole family, made in Egypt.
+AR  عن Dream
+    فرش أسنان مريحة لكل العائلة، صناعة مصرية.
+
+
+CONTACT US - BANNER
+EN  Let's work together
+    Tell us your market and the quantities you need, and we will send you a quote.
+AR  لنعمل معًا
+    أخبرنا عن سوقك والكميات المطلوبة، وسنرسل لك عرض سعر.
