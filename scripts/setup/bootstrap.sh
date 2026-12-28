@@ -80,6 +80,12 @@ wp eval-file /scripts/setup/products.php
 step "Pages and menus"
 wp eval-file /scripts/setup/pages.php
 
+step "Contact details, tagline and email logo"
+wp eval-file /scripts/setup/site-details.php
+
+step "Policies"
+wp eval-file /scripts/setup/policies.php
+
 step "SEO titles and descriptions"
 wp eval-file /scripts/setup/page-seo.php
 

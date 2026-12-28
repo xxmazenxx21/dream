@@ -59,6 +59,30 @@ foreach ( array( 'trp_dictionary_en_us_ar', 'trp_gettext_ar', 'trp_gettext_en_us
 $escaped = $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}trp_dictionary_en_us_ar WHERE original LIKE '%trp-post-container%'" );
 $check( '0' === $escaped, "no template escapes TranslatePress's title marker ({$escaped} rows)" );
 
+$menu_pages = static function ( $location ) {
+	$locations = get_nav_menu_locations();
+	$items     = isset( $locations[ $location ] ) ? wp_get_nav_menu_items( $locations[ $location ] ) : array();
+	return array_map( 'intval', wp_list_pluck( $items ? $items : array(), 'object_id' ) );
+};
+$policies = (int) get_option( 'wp_page_for_privacy_policy' );
+$check( $policies && 'publish' === get_post_status( $policies ) && (int) get_option( 'woocommerce_terms_page_id' ) === $policies, 'one published page is both the privacy and the terms page' );
+$check( $policies && in_array( $policies, $menu_pages( 'footer-quick' ), true ) && ! in_array( $policies, $menu_pages( 'primary' ), true ), 'Policies is in the footer menu and not in the header' );
+
+// --- selling -----------------------------------------------------------------------
+
+$check( array( 'EG' ) === array_keys( WC()->countries->get_allowed_countries() ) && array( 'EG' ) === array_keys( WC()->countries->get_shipping_countries() ), 'the shop sells and delivers to Egypt only' );
+$fields = WC()->countries->get_address_fields( 'EG', 'billing_' );
+$check( ! array_intersect( array( 'billing_postcode', 'billing_company', 'billing_address_2' ), array_keys( $fields ) ) && ! empty( $fields['billing_phone']['required'] ) && ! empty( $fields['billing_state']['required'] ), 'the checkout asks for a phone and a governorate, and for no postcode' );
+
+// An order may never leave with free delivery because nobody entered the cost.
+$rate = static function ( $cost ) {
+	return new WC_Shipping_Rate( 'flat_rate:1', 'Delivery', $cost, array(), 'flat_rate' );
+};
+$rates = apply_filters( 'woocommerce_package_rates', array( 'none' => $rate( '' ), 'zero' => $rate( '0' ), 'paid' => $rate( '50' ) ), array() );
+$check( array( 'paid' ) === array_keys( $rates ), 'a flat rate without a cost is never offered' );
+$check( 'no' === get_option( 'woocommerce_feature_order_attribution_enabled' ), 'no marketing cookies from order attribution' );
+$check( defined( 'DISALLOW_FILE_EDIT' ) && DISALLOW_FILE_EDIT, 'the file editor is off' );
+
 // --- contact form ------------------------------------------------------------------
 
 $type = get_post_type_object( 'dream_message' );
@@ -78,6 +102,7 @@ $cases = array(
 	array( array(), '' ),
 	array( array( 'email' => '' ), '' ),
 	array( array( 'name' => '' ), 'name' ),
+	array( array( 'phone' => '+44 (0)20 7946-0958' ), '' ),
 	array( array( 'phone' => '12345' ), 'phone' ),
 	array( array( 'phone' => '0100ABC0000' ), 'phone' ),
 	array( array( 'email' => 'nope' ), 'email' ),

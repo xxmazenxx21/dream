@@ -163,13 +163,13 @@ foreach ( $strings as $entry ) {
 
 WP_CLI::log( "gettext: {$updated} cached row(s) repaired, {$missing} already correct or not yet rendered" );
 
-// --- 2. page titles, menu labels, the catalogue and image alt text ---------
+// --- 2. page titles, menu labels, policies, the catalogue and alt texts -----
 
 $dynamic = array(
 	'Home'         => 'الرئيسية',
 	'Our Products' => 'منتجاتنا',
-	'About'        => 'من نحن',
-	'Contact'      => 'تواصل معنا',
+	'About Us'     => 'من نحن',
+	'Contact Us'   => 'تواصل معنا',
 	'Policies'     => 'السياسات',
 	'Cart'         => 'سلة التسوق',
 	'Checkout'     => 'إتمام الطلب',
@@ -180,7 +180,24 @@ $dynamic = array(
 	// Alt text set by media.php. Never add "Dream" alone here: it is the site
 	// name and the logo's alt text, which stay in English.
 	'Box of 12 Dream Crystal toothbrushes' => 'علبة 12 فرشاة أسنان Dream Crystal',
+	'Dream toothbrushes for adults and kids' => 'فرش أسنان Dream للكبار والأطفال',
+
+	// Payment and delivery, from store.php.
+	'Cash on delivery'                 => 'الدفع عند الاستلام',
+	'Pay when you receive your order.' => 'ادفع عند استلام طلبك.',
+	'Delivery'                         => 'التوصيل',
 );
+
+$details                                    = require __DIR__ . '/site-details-data.php';
+$dynamic[ $details['contact']['address'] ] = $details['address_ar'];
+$dynamic[ $details['tagline'][0] ]         = $details['tagline'][1];
+
+$policies                             = require __DIR__ . '/policies-data.php';
+$dynamic[ $policies['intro'][0] ]     = $policies['intro'][1];
+foreach ( $policies['sections'] as $section ) {
+	$texts    = array_merge( array( $section['title'] ), isset( $section['items'] ) ? $section['items'] : array( $section['link'] ) );
+	$dynamic += array_column( $texts, 1, 0 );
+}
 
 // Products, attributes and category descriptions. The product name itself stays
 // in Latin letters.

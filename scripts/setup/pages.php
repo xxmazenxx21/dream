@@ -98,8 +98,8 @@ function dream_setup_menu( $name, $location, array $page_ids ) {
 // --- pages -------------------------------------------------------------------
 
 $dream_home     = dream_setup_page( 'home', 'Home', 0 );
-$dream_about    = dream_setup_page( 'about', 'About', 20, 'page-about.php' );
-$dream_contact  = dream_setup_page( 'contact', 'Contact', 30, 'page-contact.php' );
+$dream_about    = dream_setup_page( 'about', 'About Us', 20, 'page-about.php' );
+$dream_contact  = dream_setup_page( 'contact', 'Contact Us', 30, 'page-contact.php' );
 $dream_policies = dream_setup_page( 'policies', 'Policies', 40, 'page-policies.php' );
 
 // "Our Products" is WooCommerce's own shop page renamed, never a second page.
@@ -130,16 +130,19 @@ if ( 'page' !== get_option( 'show_on_front' ) ) {
 	update_option( 'page_on_front', $dream_home );
 }
 
-// The checkout "I agree to the terms" checkbox links to the Policies page.
-if ( ! get_option( 'woocommerce_terms_page_id' ) ) {
-	update_option( 'woocommerce_terms_page_id', $dream_policies );
+// The Policies page is both the terms page, which the checkout's checkbox links
+// to, and WordPress's privacy page.
+foreach ( array( 'woocommerce_terms_page_id', 'wp_page_for_privacy_policy' ) as $dream_option_name ) {
+	if ( ! get_option( $dream_option_name ) ) {
+		update_option( $dream_option_name, $dream_policies );
+	}
 }
 
 // --- menus -----------------------------------------------------------------------
 
-$dream_menu_pages = array( $dream_home, $dream_shop->ID, $dream_about, $dream_contact, $dream_policies );
+$dream_menu_pages = array( $dream_home, $dream_shop->ID, $dream_about, $dream_contact );
 
 dream_setup_menu( 'Primary', 'primary', $dream_menu_pages );
-dream_setup_menu( 'Footer - Quick Links', 'footer-quick', $dream_menu_pages );
+dream_setup_menu( 'Footer - Quick Links', 'footer-quick', array_merge( $dream_menu_pages, array( $dream_policies ) ) );
 
 WP_CLI::success( 'Pages and menus are in place.' );
