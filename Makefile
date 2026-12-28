@@ -13,7 +13,8 @@ STAMP      := $(shell date +%Y%m%d-%H%M%S)
 .DEFAULT_GOAL := help
 .PHONY: help env up down restart ps logs shell perms bootstrap wp db-export db-import \
         theme-install theme-dev theme-build pot mo lint lint-fix check store-setup \
-        translatepress media categories products pages page-seo translations images crawl mail-test verify
+        translatepress media categories products pages site-details policies page-seo \
+        translations images crawl mail-test verify package
 
 help: ## Show this help
 	@grep -hE '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | sort | \
@@ -127,6 +128,12 @@ products: ## Create missing products, without prices; never changes an existing 
 pages: ## Create missing pages and menus; never overwrites existing content
 	$(WPCLI) eval-file /scripts/setup/pages.php
 
+site-details: ## Fill in empty contact details, the tagline and the email logo
+	$(WPCLI) eval-file /scripts/setup/site-details.php
+
+policies: ## Write the Policies page, only while it is empty
+	$(WPCLI) eval-file /scripts/setup/policies.php
+
 page-seo: ## Fill in empty SEO titles and descriptions, English and Arabic
 	$(WPCLI) eval-file /scripts/setup/page-seo.php
 
@@ -155,3 +162,8 @@ ifeq (wp,$(firstword $(MAKECMDGOALS)))
 %:
 	@:
 endif
+
+# --- launch -----------------------------------------------------------------
+
+package: ## Files and database for the live site: `make package URL=https://example.com`
+	@URL="$(URL)" ./scripts/package.sh

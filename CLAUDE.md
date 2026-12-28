@@ -3,7 +3,8 @@
 Bilingual (English + Arabic) WooCommerce store on a custom classic PHP theme.
 It is both a shop for retail customers (cart, checkout, EGP prices) and a
 catalogue for export buyers ("Request a Quote" links to the Contact page).
-The brand, the Home page, the products and the Our Products page are built. See "Not built yet" at the end.
+Every page is built. What still waits for the client is at the end, and the steps
+to go online are in `DEPLOY.md`.
 
 ## 1. Stack and ports
 
@@ -51,18 +52,23 @@ make verify                                 # smoke test of the running site
 make media                                  # import logos, banners and photos
 make categories                             # create Adults and Kids
 make products                               # create missing products, no prices
+make site-details                           # contact details, tagline, email logo
+make policies                               # write the Policies page
 make page-seo                               # fill in empty SEO titles
 make db-export                              # dump into backups/
+make package URL=https://example.com        # files and database for the live site
 ```
 
-What a second `make bootstrap` does: pages, menus, images, categories, products
-and SEO texts that exist are left alone. A product in the trash counts as
+What a second `make bootstrap` does: pages, menus, images, categories, products,
+SEO texts, contact details and the Policies text that exist are left alone. A product in the trash counts as
 existing; one deleted for good comes back.
 The store options in `scripts/setup/store.php` and the language settings in
 `translatepress.php` are set again, so change those **in the script**, not only
 in wp-admin.
 
-**No script in this repo may delete orders.**
+**No script in this repo may delete orders.** `package-clean.php` removes them
+from the throwaway copy that `make package` makes, and refuses to run on any
+other database.
 
 ## 3. Naming
 
@@ -88,22 +94,27 @@ server.
 - **No widget areas.** `sidebar.php` is an empty stub, because WordPress logs a
   notice when it is missing.
 - `inc/customizer-content.php` is an engine for editable page copy. Describe
-  sections in `dream_content_config()` and the Customizer panels appear. The
-  Home sections and the shop banner are there; the Home markup is in `template-parts/home/`, and each
-  hides itself when empty.
+  sections in `dream_content_config()` and the Customizer panels appear. The Home,
+  Our Products, About and Contact texts are there. The markup is in
+  `template-parts/home/`, `about/` and `contact/`, and each part hides itself when
+  empty.
 - `template-parts/banner.php` is the photo banner for every page: live text, one
   image per language and viewport. Describe its images with
-  `dream_content_banner_fields()`. Use it instead of a new hero.
+  `dream_content_banner_fields()`. Use it instead of a new hero, and print it on
+  top of a page with `dream_page_banner()`. Its `name` gives it a class with the
+  crop and fade for phones, in `banner.css`. Both are measured per photo, so that
+  no pack is cut or faded: measure again when a photo changes.
 - `dream_logo()` takes a `placement`. The footer uses its own Customizer image,
   the logo for dark backgrounds. The logo heights are in `tokens.css` and are
   repeated in `dream_logo_sizes()`: change both.
 - `--dream-page-inset` in `tokens.css` is the side padding of the header and the
   photo banners from 48rem up, so the logo and the banner text share one edge.
   Other sections use `.dream-container`; on Home it is 90rem wide.
-- `template-parts/section-placeholder.php` marks a section still to be built.
-  Only logged-in editors see it.
-- Contact details live in Customizer -> Contact & Social. Empty fields are hidden. The
-  form's recipient falls back to the WordPress admin email.
+- Contact details live in Customizer -> Contact & Social, first filled by
+  `site-details-data.php`. Empty fields are hidden. The form's recipient falls back
+  to the WordPress admin email.
+- `dream_whatsapp_button()` floats on every page except the cart and checkout, when
+  a number is set. `whatsapp.js` hides it while it would cover a control.
 - Contact messages are also stored as a private `dream_message` post.
 
 ### Products and quotes
@@ -129,6 +140,24 @@ The shop sells online and takes quote requests. The price decides, in
   would clash with other images and the products.
 - Prices read "EGP 25.00", and "25.00 ج.م" in Arabic.
 
+### Selling
+
+`inc/checkout.php`, `inc/emails.php` and `scripts/setup/store.php`.
+
+- The shop sells and delivers to Egypt only, with cash on delivery. Export goes
+  through quotes.
+- **No order without a delivery cost.** The flat rate starts switched off and
+  empty. A flat rate of 0 is never offered, and an order without a delivery method
+  is refused, even when somebody deletes the method. Free delivery on purpose is
+  WooCommerce's own "Free shipping" method.
+- `store.php` creates the zone once and never touches it again, whatever happens to
+  it. The same goes for payment, the store address and the email recipient.
+- Customers get their emails in the language of the order; the shop always gets
+  English. Use `dream_is_arabic_output()` for text that can end up in an email:
+  those are often sent from wp-admin, where `is_admin()` is true.
+- WooCommerce's order attribution is off: it sets marketing cookies, and the
+  Policies page says there are none.
+
 ### Colours
 
 Navy `#1B2F78` (primary-800), red `#E01B24` (accent-600), light blue `#29ABE2`
@@ -148,14 +177,14 @@ failure and when the copies differ. In components use semantic tokens
 
 The rules are in the `dream-motion` skill; read it before changing any motion.
 
-- `components/motion.css` holds the hero entrance, the staggered groups, and the
-  hover and press of theme buttons. WooCommerce's are in `woocommerce.css`.
-- `data-reveal` fades one element in. `data-reveal="items"` leaves the element
-  alone and staggers its `data-reveal-item` children, each with an optional
-  `style="--reveal-delay:80ms"`. Never nest one inside the other.
-- `reveal.js` skips what is on screen at load, and removes the attribute after
-  the entrance so that its delay does not reach the hover. Product cards work
-  the same way in `shop.js`.
+- `data-reveal` makes one element appear on scroll; product cards do it by
+  themselves. Put it on the items, never on the section too. `reveal.js` skips what
+  is on screen at load and cleans up after the entrance.
+- Entrances use `translate` and hovers use `transform`, so neither cancels the other.
+- The cart, the checkout, the account and Policies stay still: body class
+  `dream-still`.
+- `components/motion.css` holds all of it except the WooCommerce cards and buttons,
+  which are in `woocommerce.css`.
 
 ### Cascade layers - the rule that bites
 
@@ -215,12 +244,15 @@ make translations
 11. **"Dream" is two strings.** The site name stays "Dream" in Arabic; the last
     word of the home heading is بحلم. The heading's uses a gettext context, and
     `translations.php` matches on it. Never add plain "Dream" to the dictionary.
+    "About" in the About page's heading works the same way.
+12. **Text added by JavaScript is hidden for a moment** while TranslatePress looks
+    it up. Wait before taking a screenshot of it.
 
 ## 6. Images
 
 | Folder | Contents |
 |---|---|
-| `assets/brand/` | logo, logo for dark backgrounds, favicon |
+| `assets/brand/` | logo, logo for dark backgrounds, favicon, share image (`scripts/brand/share-image.py`) |
 | `assets/home/` | hero and export banners, category images, `icons/` |
 | `assets/products/` | banners, `photos/` (white background), `transparent/` |
 | `assets/about/`, `assets/contact/` | banners and one image each |
@@ -242,27 +274,26 @@ make translations
 
 Hostinger shared hosting: no Docker, no root, PHP 8.2, WP-CLI not guaranteed.
 
-- Deploy files plus a database import. Build locally and upload `dist/`; there
-  is no Node on the server.
+- `make package URL=...` builds everything to upload: the files production needs, the
+  media, and a clean database with the live address in it. `DEPLOY.md` has the steps.
+  There is no Node on the server.
 - Never hardcode `localhost`. Replace the URL in the database with a tool that
   understands serialized data.
-- Leave out: Query Monitor and its `wp-content/db.php`, `src/`,
-  `node_modules/`, `vendor/`, `backups/`, `.env`, `scripts/`, `.claude/`,
-  `claude/`.
+- A new file or plugin that production needs, or must not get, goes into the lists
+  in `scripts/package.sh`.
+- `mu-plugins/dream-hardening.php` goes along: no file editor, no XML-RPC, and no
+  user names in the REST API or on author pages.
+- **The repository is public**: no password, key or database dump in any file.
 - `mu-plugins/local-mail.php` does nothing unless `WP_ENVIRONMENT_TYPE` is
   `local`. Keep that guard.
 - `WP_DEBUG` off in production.
 
-## 8. Not built yet
+## 8. Waiting for the client
 
 - **Prices**: none yet, so every product asks for a quote.
-- **Two draft products**, Qween Kids and Ninja with Beads: the client still has to
-  confirm them.
-- **About, Contact**: banners, and their copy from `assets/website-texts.txt`.
-  About also needs its story and values.
-- **Policies**: the page has no content.
-- **SEO titles and descriptions** for About, Contact and Policies: add them to
-  `scripts/setup/page-seo.php`.
-- **Contact details**: phone, WhatsApp, email, address, social links.
-- **Selling**: payment methods, shipping zones, terms and privacy pages.
-- **Production**: real mail (SMTP), caching, backups, the deployment itself.
+- **Delivery cost**: orders stay blocked until it is entered and switched on.
+- **Two draft products**, Qween Kids and Ninja with Beads: to be confirmed.
+- **Policies**: to be approved, in both languages.
+- **Social links**: none yet, so nothing is shown.
+- **WhatsApp**: a test message to the number.
+- **Going online**: domain, mailbox and SMTP, following `DEPLOY.md`.

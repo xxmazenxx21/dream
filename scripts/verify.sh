@@ -121,7 +121,7 @@ check "$(is "$AR_LINK" "$WP_URL/ar/about/")" "English About links to Arabic Abou
 check "$(lacks 'Skip to content' ar-home)" "theme strings are translated on /ar/"
 
 # --- contact form --------------------------------------------------------------------------
-for field in name phone email message; do
+for field in name phone email company country message; do
 	check "$(has "for=\"dream-$field\"" en-contact)" "contact field has a visible label: $field"
 done
 check "$(has 'name="dream_contact_nonce"' en-contact)" "contact form carries a nonce"
@@ -130,6 +130,51 @@ check "$(has 'name="dream_tsh"' en-contact)" "contact form carries a signed time
 check "$(has 'action="[^"]*admin-post.php' en-contact)" "contact form works without JavaScript"
 check "$(has 'aria-live="polite"' en-contact)" "contact status is a live region"
 check "$(lacks 'href="#"' en-contact)" "no link goes nowhere"
+
+# --- contact details, wherever they are shown ----------------------------------------------------
+# Whatever is in the Customizer now, not a fixed value; an empty field is skipped.
+DETAILS=$(docker compose run --rm -T wpcli eval \
+	'foreach ( array( "phone", "email", "whatsapp" ) as $k ) { echo $k, "=", dream_option( $k ), "\n"; }' 2>/dev/null)
+detail() { sed -n "s/^$1=//p" <<< "$DETAILS" | sed 's/[.+*]/\\&/g'; }
+for lang in en ar; do
+	for key in phone email; do
+		value=$(detail "$key")
+		[ -z "$value" ] && continue
+		check "$(has "$value" "$lang-contact")" "$lang contact page shows the $key"
+		check "$(has "$value" "$lang-home")" "$lang footer shows the $key"
+	done
+	if [ -n "$(detail whatsapp)" ]; then
+		check "$(has 'data-whatsapp' "$lang-home")" "$lang has the WhatsApp button"
+		check "$(has 'href="https://wa\.me/[0-9]+"' "$lang-contact")" "$lang WhatsApp link uses digits only"
+		check "$(lacks 'data-whatsapp' "$lang-cart")" "$lang cart has no WhatsApp button"
+	fi
+done
+
+# --- About, Policies and what search engines see ---------------------------------------------------
+for lang in en ar; do
+	for page in about contact; do
+		check "$(has "<source[^>]*$page-banner-desktop-$lang" "$lang-$page")" "$lang $page banner renders its own image"
+	done
+	check "$(has 'dream-story' "$lang-about")" "$lang about has its story"
+	check "$(is "$(grep -o '<li class="dream-value"' "$TMP/$lang-about" | wc -l)" 3)" "$lang about has three values"
+	check "$(has 'id="returns"' "$lang-policies")" "$lang policies has its sections"
+	for page in cart checkout my-account search; do
+		check "$(has '<meta name="robots" content="[^"]*noindex' "$lang-$page")" "$lang $page is noindex"
+	done
+	for page in home products about contact policies; do
+		check "$(lacks '<meta name="robots" content="[^"]*noindex' "$lang-$page")" "$lang $page can be indexed"
+		check "$(has '<meta name="description"' "$lang-$page")" "$lang $page has a description"
+	done
+done
+check "$(tr -d '\n\t' < "$TMP/ar-about" | grep -q '<h1 class="dream-banner__title">عن<' && echo yes || echo no)" "the Arabic About heading differs from its menu label"
+fetch sitemap "$WP_URL/page-sitemap.xml" &
+fetch users "$WP_URL/wp-json/wp/v2/users" &
+fetch author "$WP_URL/?author=1" &
+wait
+check "$(has '/ar/about/' sitemap)" "the sitemap lists the Arabic pages"
+check "$(lacks '/(cart|checkout|my-account)/' sitemap)" "the sitemap leaves out the cart, checkout and account"
+check "$(is "$(cat "$TMP/users.code")" 404)" "the REST API does not list users"
+check "$(is "$(cat "$TMP/author.code")" 404)" "there are no author pages"
 
 # --- quotes ------------------------------------------------------------------------------------
 if [ -n "$QUOTE" ]; then
