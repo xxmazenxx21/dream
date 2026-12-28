@@ -16,8 +16,11 @@
  *     @type array  $images   'desktop' and 'mobile' attachment IDs, as from
  *                            dream_content_banner_images().
  *     @type string $variant  'light' for navy text, 'dark' for white text.
- *     @type bool   $hero     The taller 1920x800 format. Default false.
- *     @type bool   $priority Load the image first; for the top banner only.
+ *     @type string $name     Which banner this is: 'hero', 'export', 'products',
+ *                            'about' or 'contact'. banner.css keeps the mobile
+ *                            crop of each; 'hero' is also the taller format.
+ *     @type bool   $priority The page's top banner: its image loads first, and
+ *                            it has the entrance. Others appear on scroll.
  * }
  *
  * @package dream
@@ -38,7 +41,7 @@ $dream_banner = wp_parse_args(
 			'mobile'  => 0,
 		),
 		'variant'  => 'light',
-		'hero'     => false,
+		'name'     => '',
 		'priority' => false,
 	)
 );
@@ -55,13 +58,16 @@ $dream_buttons = array_filter(
 	}
 );
 $dream_classes = 'dream-banner dream-banner--' . ( 'dark' === $dream_banner['variant'] ? 'dark' : 'light' );
-if ( $dream_banner['hero'] ) {
-	$dream_classes .= ' dream-banner--hero';
+if ( '' !== $dream_banner['name'] ) {
+	$dream_classes .= ' dream-banner--' . sanitize_html_class( $dream_banner['name'] );
+}
+if ( $dream_banner['priority'] ) {
+	$dream_classes .= ' dream-banner--top';
 }
 ?>
 <section class="<?php echo esc_attr( $dream_classes ); ?>">
 	<div class="dream-container dream-banner__inner">
-		<div class="dream-banner__text">
+		<div class="dream-banner__text"<?php echo $dream_banner['priority'] ? '' : ' data-reveal'; ?>>
 			<<?php echo esc_html( $dream_tag ); ?> class="dream-banner__title">
 				<?php echo esc_html( $dream_banner['title'] ); ?>
 				<?php if ( '' !== $dream_banner['accent'] ) : ?>

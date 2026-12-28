@@ -35,8 +35,11 @@
 		font-weight: 700;
 	}
 
-	.dream-policy__body h2 {
+	.dream-policy .entry-content > h2 {
 		margin-block-start: 2.75rem;
+	}
+
+	.dream-policy__body h2 {
 		padding-block-end: 0.625rem;
 		border-block-end: 1px solid var(--color-line);
 		font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
@@ -86,6 +89,39 @@
 		height: 0.4375rem;
 		border-radius: var(--radius-full);
 		background-color: var(--color-accent-strong);
+	}
+
+	/* --- links to the sections ----------------------------------------------------- */
+
+	.dream-policy__body .dream-policy-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.dream-policy__body .dream-policy-nav li {
+		margin: 0;
+		padding: 0;
+	}
+
+	.dream-policy__body .dream-policy-nav li::before {
+		content: none;
+	}
+
+	.dream-policy__body .dream-policy-nav a {
+		display: block;
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--color-line-strong);
+		border-radius: var(--radius-full);
+		background-color: var(--color-surface);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+		text-decoration: none;
+	}
+
+	.dream-policy__body .dream-policy-nav a:hover {
+		border-color: var(--color-primary);
+		background-color: var(--color-primary-soft);
 	}
 
 	/* --- numbered steps ---------------------------------------------------------- */

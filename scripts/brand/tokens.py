@@ -91,7 +91,8 @@ def expected_tokens(scales):
         "primary": p[800], "primary-hover": p[900], "primary-soft": p[100],
         "accent": a[600], "accent-strong": a[700], "accent-soft": a[100],
         "highlight": h[400],
-        "success": SUCCESS, "error": ERROR, "focus": a[600],
+        "success": SUCCESS, "success-soft": SUCCESS_TINT, "error": ERROR, "focus": a[600],
+        "whatsapp": WHATSAPP,
     }
     for name, steps in scales.items():
         tokens.update({f"{name}-{step}": value for step, value in steps.items()})
@@ -125,7 +126,10 @@ MUTED = "#4F5B7A"
 BORDER = "#DDE6F1"
 # Status colours stay red and green: a grey error message is not an error.
 SUCCESS = "#1F7A3F"
+SUCCESS_TINT = "#E9F5EC"  # behind the contact form's success message
 ERROR = "#B91C1C"
+# WhatsApp's own dark green. Its bright one is too light for a white icon.
+WHATSAPP = "#128C7E"
 # The lightest pixel behind the text of the home export banner, sampled from
 # home-export-desktop-{en,ar}.webp. Sample it again if the image changes.
 EXPORT_BLUE = "#2A58AD"
@@ -133,6 +137,9 @@ EXPORT_BLUE = "#2A58AD"
 HERO_PHOTO = "#D1D8DC"
 # The same for the products banner, from products-banner-desktop-{en,ar}.webp.
 PRODUCTS_BLUE = "#2750A2"
+# The darkest pixel behind the text of the About and Contact banners.
+ABOUT_PHOTO = "#E8EEF2"
+CONTACT_PHOTO = "#F9FBFC"
 
 
 def main():
@@ -170,16 +177,19 @@ def main():
         ("highlight on primary (large)", scales["highlight"][400], scales["primary"][800], 3.0),
         ("error on surface",           ERROR, SURFACE, 4.5),
         ("success on surface",         SUCCESS, SURFACE, 4.5),
+        ("success on its tint",        SUCCESS, SUCCESS_TINT, 4.5),
+        ("white icon on whatsapp (ui)", "#FFFFFF", WHATSAPP, 3.0),
         ("title on hero photo",        TEXT, HERO_PHOTO, 4.5),
         ("lead on hero photo",         MUTED, HERO_PHOTO, 4.5),
         ("red word on hero photo (large)", scales["accent"][600], HERO_PHOTO, 3.0),
+        ("title on about photo",       TEXT, ABOUT_PHOTO, 4.5),
+        ("lead on about photo",        MUTED, ABOUT_PHOTO, 4.5),
+        ("red word on about photo (large)", scales["accent"][600], ABOUT_PHOTO, 3.0),
+        ("title on contact photo",     TEXT, CONTACT_PHOTO, 4.5),
+        ("lead on contact photo",      MUTED, CONTACT_PHOTO, 4.5),
+        ("red word on contact photo (large)", scales["accent"][600], CONTACT_PHOTO, 3.0),
 
         # --- text on dark surfaces (src/css/components/on-dark.css) ---------
-        # The gradient hero runs primary-900 -> primary-800 -> primary-700, so every
-        # pair is measured against primary-700, its lightest stop and worst case.
-        ("white title on dark hero",   "#FFFFFF", scales["primary"][700], 4.5),
-        ("hero lead on dark hero",     scales["primary"][100], scales["primary"][700], 4.5),
-        ("hero eyebrow on dark hero",  scales["highlight"][200], scales["primary"][700], 4.5),
         ("footer text on footer",      "#FFFFFF", scales["primary"][800], 4.5),
         ("footer links on footer",     "#FFFFFF", scales["primary"][800], 4.5),
         ("footer tagline on footer",   scales["primary"][50], scales["primary"][800], 4.5),

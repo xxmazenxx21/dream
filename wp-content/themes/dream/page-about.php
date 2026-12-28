@@ -6,7 +6,8 @@
  * page with the slug "about"; the Template Name header means it keeps working
  * if that slug ever changes.
  *
- * A shell: each placeholder marks a section to be built at the design stage.
+ * Its text, images and links are described in dream_content_config() and edited
+ * in Appearance > Customize. Each section hides itself when it is empty.
  *
  * @package dream
  */
@@ -14,15 +15,14 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-
-get_template_part( 'template-parts/page-hero' );
 ?>
 
 <main id="main" class="site-main dream-about">
 	<?php
-	get_template_part( 'template-parts/section-placeholder', null, array( 'label' => __( 'Our story', 'dream' ) ) );
-	get_template_part( 'template-parts/section-placeholder', null, array( 'label' => __( 'Our values', 'dream' ) ) );
-	get_template_part( 'template-parts/section-placeholder', null, array( 'label' => __( 'Call to action', 'dream' ) ) );
+	dream_page_banner( 'about_banner', 'about', 'light' );
+	get_template_part( 'template-parts/about/story' );
+	get_template_part( 'template-parts/about/values' );
+	get_template_part( 'template-parts/home/export' );
 	?>
 </main>
 

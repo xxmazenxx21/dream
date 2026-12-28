@@ -11,8 +11,6 @@
  *     @type string $lead    Short paragraph under the heading.
  *     @type bool   $center  Centre the block. Default true.
  *     @type bool   $crumbs  Show the parent-page breadcrumb. Default false.
- *     @type string $variant '' for the soft tint, 'gradient' for the dark
- *                           primary gradient with inverted text.
  * }
  *
  * @package dream
@@ -28,11 +26,10 @@ $dream_hero = wp_parse_args(
 		'lead'    => '',
 		'center'  => true,
 		'crumbs'  => false,
-		'variant' => '',
 	)
 );
 ?>
-<section class="dream-hero<?php echo $dream_hero['center'] ? ' dream-hero--center' : ''; ?><?php echo 'gradient' === $dream_hero['variant'] ? ' dream-hero--gradient' : ''; ?>" data-reveal>
+<section class="dream-hero<?php echo $dream_hero['center'] ? ' dream-hero--center' : ''; ?>">
 	<div class="dream-container">
 		<div class="dream-hero__inner">
 

@@ -2,77 +2,79 @@
 /**
  * Contact information card.
  *
- * Reads the same Customizer settings the footer does, so the address, email
- * and phone have one source. Rows with nothing in them are skipped.
+ * Reads the same Customizer settings the footer does, so each detail has one
+ * source. Rows with nothing in them are skipped.
  *
  * @package dream
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$dream_address = dream_option( 'address' );
-$dream_email   = dream_option( 'email' );
-$dream_phone   = dream_option( 'phone' );
-$dream_social  = dream_social_networks();
+$dream_phone  = dream_option( 'phone' );
+$dream_email  = dream_option( 'email' );
+$dream_social = dream_social_networks();
+$dream_rows   = array_filter(
+	array(
+		array(
+			'icon'  => 'pin',
+			'label' => __( 'Address', 'dream' ),
+			'value' => dream_option( 'address' ),
+			'url'   => '',
+		),
+		array(
+			'icon'  => 'mail',
+			'label' => __( 'Email', 'dream' ),
+			'value' => $dream_email,
+			'url'   => 'mailto:' . $dream_email,
+		),
+		array(
+			'icon'  => 'phone',
+			'label' => __( 'Phone', 'dream' ),
+			'value' => $dream_phone,
+			'url'   => 'tel:' . preg_replace( '/[^0-9+]/', '', $dream_phone ),
+		),
+		array(
+			'icon'  => 'whatsapp',
+			'label' => __( 'WhatsApp', 'dream' ),
+			'value' => '' !== dream_whatsapp_url() ? dream_whatsapp_number() : '',
+			'url'   => dream_whatsapp_url(),
+		),
+	),
+	static function ( $row ) {
+		return '' !== $row['value'];
+	}
+);
 
-if ( '' === $dream_address . $dream_email . $dream_phone && empty( $dream_social ) ) {
+if ( ! $dream_rows && ! $dream_social ) {
 	return;
 }
-
-$dream_index = 0;
 ?>
-<aside class="dream-contact__info" data-reveal>
-	<div class="dream-info-card">
-		<h2 class="dream-info-card__title"><?php esc_html_e( 'Contact information', 'dream' ); ?></h2>
+<section class="dream-info-card" data-reveal>
+	<?php if ( '' !== dream_content( 'contact_form', 'info_heading' ) ) : ?>
+		<h2 class="dream-info-card__title"><?php echo esc_html( dream_content( 'contact_form', 'info_heading' ) ); ?></h2>
+	<?php endif; ?>
 
-		<ul class="dream-info-card__list">
-			<?php if ( '' !== $dream_address ) : ?>
-				<li class="dream-info-row" data-reveal data-reveal-index="<?php echo esc_attr( (string) $dream_index++ ); ?>">
-					<span class="dream-info-row__icon"><?php echo wp_kses( dream_icon( 'pin' ), dream_kses_svg() ); ?></span>
-					<span class="dream-info-row__body">
-						<span class="dream-info-row__label"><?php esc_html_e( 'Address', 'dream' ); ?></span>
-						<span class="dream-info-row__value"><?php echo esc_html( $dream_address ); ?></span>
-					</span>
-				</li>
-			<?php endif; ?>
+	<ul class="dream-info-card__list">
+		<?php foreach ( $dream_rows as $dream_row ) : ?>
+			<li class="dream-info-row">
+				<span class="dream-info-row__icon"><?php echo wp_kses( dream_icon( $dream_row['icon'] ), dream_kses_svg() ); ?></span>
+				<span class="dream-info-row__body">
+					<span class="dream-info-row__label"><?php echo esc_html( $dream_row['label'] ); ?></span>
+					<?php if ( '' !== $dream_row['url'] ) : ?>
+						<?php // <bdi> keeps the "+" in front of the number on Arabic pages. ?>
+						<a class="dream-info-row__value" href="<?php echo esc_url( $dream_row['url'] ); ?>" rel="noopener"><bdi dir="ltr"><?php echo esc_html( $dream_row['value'] ); ?></bdi></a>
+					<?php else : ?>
+						<span class="dream-info-row__value"><?php echo esc_html( $dream_row['value'] ); ?></span>
+					<?php endif; ?>
+				</span>
+			</li>
+		<?php endforeach; ?>
+	</ul>
 
-			<?php if ( '' !== $dream_email ) : ?>
-				<li class="dream-info-row" data-reveal data-reveal-index="<?php echo esc_attr( (string) $dream_index++ ); ?>">
-					<span class="dream-info-row__icon"><?php echo wp_kses( dream_icon( 'mail' ), dream_kses_svg() ); ?></span>
-					<span class="dream-info-row__body">
-						<span class="dream-info-row__label"><?php esc_html_e( 'Email', 'dream' ); ?></span>
-						<a class="dream-info-row__value" href="mailto:<?php echo esc_attr( $dream_email ); ?>" dir="ltr">
-							<?php echo esc_html( $dream_email ); ?>
-						</a>
-					</span>
-				</li>
-			<?php endif; ?>
-
-			<?php if ( '' !== $dream_phone ) : ?>
-				<li class="dream-info-row" data-reveal data-reveal-index="<?php echo esc_attr( (string) $dream_index++ ); ?>">
-					<span class="dream-info-row__icon"><?php echo wp_kses( dream_icon( 'phone' ), dream_kses_svg() ); ?></span>
-					<span class="dream-info-row__body">
-						<span class="dream-info-row__label"><?php esc_html_e( 'Phone', 'dream' ); ?></span>
-						<?php
-						/*
-						 * <bdi dir="ltr"> keeps the leading "+" at the front of
-						 * the number on Arabic pages, where the surrounding
-						 * paragraph direction would otherwise move it.
-						 */
-						?>
-						<a class="dream-info-row__value" href="tel:<?php echo esc_attr( preg_replace( '/[^0-9+]/', '', $dream_phone ) ); ?>">
-							<bdi dir="ltr"><?php echo esc_html( $dream_phone ); ?></bdi>
-						</a>
-					</span>
-				</li>
-			<?php endif; ?>
-		</ul>
-
-		<?php if ( ! empty( $dream_social ) ) : ?>
-			<div class="dream-info-card__social" data-reveal data-reveal-index="<?php echo esc_attr( (string) $dream_index++ ); ?>">
-				<span class="dream-info-row__label"><?php esc_html_e( 'Follow us', 'dream' ); ?></span>
-				<?php dream_social_links( 'dream-social dream-social--contact' ); ?>
-			</div>
-		<?php endif; ?>
-	</div>
-</aside>
+	<?php if ( $dream_social ) : ?>
+		<div class="dream-info-card__social">
+			<span class="dream-info-row__label"><?php esc_html_e( 'Follow us', 'dream' ); ?></span>
+			<?php dream_social_links( 'dream-social dream-social--contact' ); ?>
+		</div>
+	<?php endif; ?>
+</section>

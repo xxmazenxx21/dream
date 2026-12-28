@@ -15,14 +15,7 @@ get_header();
 while ( have_posts() ) :
 	the_post();
 
-	get_template_part(
-		'template-parts/page-hero',
-		null,
-		array(
-			'title'   => get_the_title(),
-			'variant' => 'gradient',
-		)
-	);
+	get_template_part( 'template-parts/page-hero', null, array( 'title' => get_the_title() ) );
 	?>
 
 	<main id="main" class="site-main dream-policy">

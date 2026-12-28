@@ -18,13 +18,13 @@
 /* The outline and ghost variants are transparent - they sit on whatever is
    behind them, so they take their colour from the rules further down rather
    than from this blanket one. */
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost),
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):link,
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):visited,
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):hover,
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):focus,
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):focus-visible,
-.dream-btn:not(.dream-btn--outline, .dream-btn--ghost):active {
+.dream-btn:not(.dream-btn--outline),
+.dream-btn:not(.dream-btn--outline):link,
+.dream-btn:not(.dream-btn--outline):visited,
+.dream-btn:not(.dream-btn--outline):hover,
+.dream-btn:not(.dream-btn--outline):focus,
+.dream-btn:not(.dream-btn--outline):focus-visible,
+.dream-btn:not(.dream-btn--outline):active {
 	color: var(--color-ink-invert);
 }
 
@@ -51,58 +51,23 @@
 	color: var(--color-ink-invert);
 }
 
-/* The highlight colour needs its deeper step before it can carry a white
-   label. No template uses this yet; it is here so one can be added safely. */
-.dream-btn--highlight,
-.dream-btn--highlight:link,
-.dream-btn--highlight:visited {
-	background-color: var(--color-highlight-700);
-	color: var(--color-ink-invert);
-}
-
-.dream-btn--highlight:hover,
-.dream-btn--highlight:focus,
-.dream-btn--highlight:active {
-	background-color: var(--color-highlight-800);
-	color: var(--color-ink-invert);
-}
-
 /* Outline buttons sitting on a dark band read as white-on-dark. */
-.dream-hero--gradient .dream-btn--outline,
 .dream-footer .dream-btn--outline {
 	border-color: color-mix(in srgb, var(--color-ink-invert) 60%, transparent);
 	color: var(--color-ink-invert);
 }
 
-.dream-hero--gradient .dream-btn--outline:hover,
 .dream-footer .dream-btn--outline:hover {
 	background-color: var(--color-ink-invert);
 	border-color: var(--color-ink-invert);
 	color: var(--color-primary);
 }
 
-/* --- dark hero ----------------------------------------------------------------
- * The gradient page-hero variant. A new dark surface needs the same treatment:
- * add its rules here and its colour pairs to scripts/brand/tokens.py.
- * -------------------------------------------------------------------------- */
-
-.dream-hero--gradient,
-.dream-hero--gradient .dream-hero__title {
-	color: var(--color-ink-invert);
-}
-
-.dream-hero--gradient .dream-hero__lead,
-.dream-hero--gradient p {
-	color: var(--color-primary-100);
-}
-
-.dream-hero--gradient .dream-section__eyebrow {
-	color: var(--color-highlight-200);
-}
-
 /* --- dark banner ---------------------------------------------------------------
  * White text on solid navy below 48rem and on a blue photo above it
- * (template-parts/banner.php with variant "dark").
+ * (template-parts/banner.php with variant "dark"). A new dark surface needs the
+ * same treatment: add its rules here and its colour pairs to
+ * scripts/brand/tokens.py.
  * ----------------------------------------------------------------------------- */
 
 .dream-banner--dark,
@@ -173,8 +138,7 @@
 }
 
 /* A focus ring that is actually visible on a dark surface. */
-.dream-footer :focus-visible,
-.dream-hero--gradient :focus-visible {
+.dream-footer :focus-visible {
 	outline: 2px solid var(--color-highlight);
 	outline-offset: 2px;
 }

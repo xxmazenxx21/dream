@@ -5,7 +5,7 @@
  * Every editable string, button, link and image is defined once in
  * dream_content_config(). That single array drives the Customizer panels,
  * controls, sanitisers, defaults and the front-end output, so they cannot
- * drift apart. The Home and Products pages are described so far.
+ * drift apart.
  *
  * The English text is the default, and its Arabic comes from languages/ar.po.
  * Text the client edits is no longer a theme string: TranslatePress keys its
@@ -47,7 +47,7 @@ defined( 'ABSPATH' ) || exit;
  */
 function dream_content_config() {
 	return array(
-		'hero'       => array(
+		'hero'           => array(
 			'title'  => __( 'Hero', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array_merge(
@@ -69,7 +69,7 @@ function dream_content_config() {
 				dream_content_banner_fields( 'home-hero' )
 			),
 		),
-		'features'   => array(
+		'features'       => array(
 			'title'  => __( 'Features', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array(
@@ -81,7 +81,7 @@ function dream_content_config() {
 				'item_3_image' => dream_content_link( 'image', __( 'Third icon', 'dream' ), 'healthier-gums' ),
 			),
 		),
-		'categories' => array(
+		'categories'     => array(
 			'title'  => __( 'Categories', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array(
@@ -96,7 +96,7 @@ function dream_content_config() {
 				'card_2_category' => dream_content_link( 'category', __( 'Second card links to', 'dream' ), 'kids' ),
 			),
 		),
-		'featured'   => array(
+		'featured'       => array(
 			'title'  => __( 'Featured products', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array(
@@ -105,7 +105,7 @@ function dream_content_config() {
 				'link_page'  => dream_content_link( 'page', __( 'Link goes to', 'dream' ), 'products' ),
 			),
 		),
-		'spotlight'  => array(
+		'spotlight'      => array(
 			'title'  => __( 'Spotlight', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array(
@@ -117,7 +117,7 @@ function dream_content_config() {
 				'image'   => dream_content_link( 'image', __( 'Image', 'dream' ), 'cutout-crystal' ),
 			),
 		),
-		'export'     => array(
+		'export'         => array(
 			'title'  => __( 'Export banner', 'dream' ),
 			'panel'  => 'home',
 			'fields' => array_merge(
@@ -130,7 +130,7 @@ function dream_content_config() {
 				dream_content_banner_fields( 'home-export' )
 			),
 		),
-		'shop'       => array(
+		'shop'           => array(
 			'title'  => __( 'Banner', 'dream' ),
 			'panel'  => 'products',
 			'fields' => array_merge(
@@ -139,6 +139,83 @@ function dream_content_config() {
 					'text'    => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Toothbrushes for adults and kids, in packs ready for the shelf.', 'dream' ) ),
 				),
 				dream_content_banner_fields( 'products-banner' )
+			),
+		),
+
+		// The contexts keep these apart from the menu labels, which are the same
+		// English words with other Arabic ones.
+		'about_banner'   => array(
+			'title'  => __( 'Banner', 'dream' ),
+			'panel'  => 'about',
+			'fields' => array_merge(
+				array(
+					'heading'        => dream_content_field( 'text', __( 'Heading', 'dream' ), _x( 'About', 'first word of the About page heading', 'dream' ) ),
+					'heading_accent' => dream_content_field(
+						'text',
+						__( 'Heading, last word in red', 'dream' ),
+						_x( 'Dream', 'last word of the About page heading', 'dream' )
+					),
+					'text'           => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Comfortable toothbrushes for the whole family, made in Egypt.', 'dream' ) ),
+				),
+				dream_content_banner_fields( 'about-banner' )
+			),
+		),
+		'about_story'    => array(
+			'title'  => __( 'Our story', 'dream' ),
+			'panel'  => 'about',
+			'fields' => array(
+				'eyebrow'      => dream_content_field( 'text', __( 'Small heading above', 'dream' ), __( 'Who we are', 'dream' ) ),
+				'heading'      => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Toothbrushes for the whole family', 'dream' ) ),
+				'text_1'       => dream_content_field( 'textarea', __( 'First paragraph', 'dream' ), __( 'Dream is an oral care brand with toothbrushes made in Egypt. Our range covers soft, medium and hard bristles for adults, and small heads with soft bristles for kids.', 'dream' ) ),
+				'text_2'       => dream_content_field( 'textarea', __( 'Second paragraph', 'dream' ), __( 'Our packs are ready for the shelf, so the same range suits families at home, shops and export buyers.', 'dream' ) ),
+				'button_label' => dream_content_field( 'text', __( 'Button', 'dream' ), __( 'View Products', 'dream' ) ),
+				'button_page'  => dream_content_link( 'page', __( 'Button links to', 'dream' ), 'products' ),
+				'image'        => dream_content_link( 'image', __( 'Image', 'dream' ), 'about-range' ),
+			),
+		),
+		'about_values'   => array(
+			'title'  => __( 'Our values', 'dream' ),
+			'panel'  => 'about',
+			'fields' => array(
+				'heading'      => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'What matters to us', 'dream' ) ),
+				'item_1_title' => dream_content_field( 'text', __( 'First card title', 'dream' ), __( 'Easy to hold', 'dream' ) ),
+				'item_1_text'  => dream_content_field( 'textarea', __( 'First card text', 'dream' ), __( 'Comfortable handles for better control while brushing.', 'dream' ) ),
+				'item_2_title' => dream_content_field( 'text', __( 'Second card title', 'dream' ), __( 'A brush for every age', 'dream' ) ),
+				'item_2_text'  => dream_content_field( 'textarea', __( 'Second card text', 'dream' ), __( 'Soft brushes for kids, and a choice of bristles for adults.', 'dream' ) ),
+				'item_3_title' => dream_content_field( 'text', __( 'Third card title', 'dream' ), __( 'Made in Egypt', 'dream' ) ),
+				'item_3_text'  => dream_content_field( 'textarea', __( 'Third card text', 'dream' ), __( 'Made here, for homes in Egypt and for export.', 'dream' ) ),
+			),
+		),
+		'contact_banner' => array(
+			'title'  => __( 'Banner', 'dream' ),
+			'panel'  => 'contact',
+			'fields' => array_merge(
+				array(
+					'heading'        => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'Let’s work', 'dream' ) ),
+					'heading_accent' => dream_content_field( 'text', __( 'Heading, last word in red', 'dream' ), __( 'together', 'dream' ) ),
+					'text'           => dream_content_field( 'textarea', __( 'Text', 'dream' ), __( 'Tell us your market and the quantities you need, and we will send you a quote.', 'dream' ) ),
+				),
+				dream_content_banner_fields( 'contact-banner' )
+			),
+		),
+		'contact_form'   => array(
+			'title'  => __( 'Form and details', 'dream' ),
+			'panel'  => 'contact',
+			'fields' => array(
+				'heading'      => dream_content_field( 'text', __( 'Heading above the form', 'dream' ), __( 'Send us a message', 'dream' ) ),
+				'info_heading' => dream_content_field( 'text', __( 'Heading above the contact details', 'dream' ), __( 'Contact information', 'dream' ) ),
+			),
+		),
+		'contact_quote'  => array(
+			'title'  => __( 'Quote card', 'dream' ),
+			'panel'  => 'contact',
+			'fields' => array(
+				'heading' => dream_content_field( 'text', __( 'Heading', 'dream' ), __( 'For a faster quote', 'dream' ) ),
+				'point_1' => dream_content_field( 'text', __( 'First point', 'dream' ), __( 'The products you want', 'dream' ) ),
+				'point_2' => dream_content_field( 'text', __( 'Second point', 'dream' ), __( 'The quantity of each one', 'dream' ) ),
+				'point_3' => dream_content_field( 'text', __( 'Third point', 'dream' ), __( 'Your country and city', 'dream' ) ),
+				'point_4' => dream_content_field( 'text', __( 'Fourth point', 'dream' ), __( 'Your phone or WhatsApp number', 'dream' ) ),
+				'image'   => dream_content_link( 'image', __( 'Image', 'dream' ), 'contact-quote' ),
 			),
 		),
 	);

@@ -76,6 +76,8 @@ defined( 'ABSPATH' ) || exit;
 	</div>
 </footer>
 
+<?php dream_whatsapp_button(); ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

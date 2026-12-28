@@ -14,6 +14,7 @@ import initReveal from './modules/reveal.js';
 import initShop from './modules/shop.js';
 import initProduct from './modules/product.js';
 import initContact from './modules/contact.js';
+import initWhatsapp from './modules/whatsapp.js';
 
 function boot() {
 	document.documentElement.classList.add( 'js' );
@@ -24,6 +25,7 @@ function boot() {
 	initShop();
 	initProduct();
 	initContact();
+	initWhatsapp();
 }
 
 if ( document.readyState === 'loading' ) {

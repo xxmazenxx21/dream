@@ -77,6 +77,8 @@ function dream_message_columns( $columns ) {
 		'title'         => __( 'Name', 'dream' ),
 		'dream_phone'   => __( 'Phone', 'dream' ),
 		'dream_email'   => __( 'Email', 'dream' ),
+		'dream_company' => __( 'Company', 'dream' ),
+		'dream_country' => __( 'Country', 'dream' ),
 		'dream_message' => __( 'Message', 'dream' ),
 		'date'          => __( 'Received', 'dream' ),
 	);
@@ -106,6 +108,12 @@ function dream_message_column_content( $column, $post_id ) {
 			} else {
 				echo '&mdash;';
 			}
+			break;
+
+		case 'dream_company':
+		case 'dream_country':
+			$value = (string) get_post_meta( $post_id, '_' . $column, true );
+			echo '' !== $value ? esc_html( $value ) : '&mdash;';
 			break;
 
 		case 'dream_message':
@@ -142,7 +150,8 @@ function dream_contact_strings() {
  * Pure on purpose: it sends nothing, stores nothing and reads no request
  * state, so the rules can be exercised directly without posting the form.
  *
- * @param array $raw Raw field values keyed name, phone, email, message.
+ * @param array $raw Raw field values keyed name, phone, email, company, country,
+ *                   message.
  * @return array{errors:array<string,string>,clean:array<string,string>}
  */
 function dream_contact_validate( $raw ) {
@@ -151,8 +160,10 @@ function dream_contact_validate( $raw ) {
 
 	$clean = array(
 		'name'    => sanitize_text_field( isset( $raw['name'] ) ? $raw['name'] : '' ),
-		'phone'   => sanitize_text_field( isset( $raw['phone'] ) ? $raw['phone'] : '' ),
+		'phone'   => dream_latin_digits( sanitize_text_field( isset( $raw['phone'] ) ? $raw['phone'] : '' ) ),
 		'email'   => sanitize_email( isset( $raw['email'] ) ? $raw['email'] : '' ),
+		'company' => mb_substr( sanitize_text_field( isset( $raw['company'] ) ? $raw['company'] : '' ), 0, 120 ),
+		'country' => mb_substr( sanitize_text_field( isset( $raw['country'] ) ? $raw['country'] : '' ), 0, 80 ),
 		'message' => sanitize_textarea_field( isset( $raw['message'] ) ? $raw['message'] : '' ),
 	);
 
@@ -161,14 +172,15 @@ function dream_contact_validate( $raw ) {
 	}
 
 	/*
-	 * Lenient on formatting - people write numbers all sorts of ways - but the
-	 * digit count has to look like a real phone number.
+	 * Lenient on formatting - people write numbers all sorts of ways, and buyers
+	 * write from any country - but the digit count has to look like a real phone
+	 * number: at most 15 in the world, after a leading 00.
 	 */
-	$digits = preg_replace( '/\D/', '', $clean['phone'] );
+	$digits = preg_replace( '/^00/', '', preg_replace( '/\D/', '', $clean['phone'] ) );
 
 	if ( '' === $clean['phone']
-		|| preg_match( '/[^0-9 +\-()]/', $clean['phone'] )
-		|| strlen( $digits ) < 8
+		|| preg_match( '#[^0-9 +\-()./]#', $clean['phone'] )
+		|| strlen( $digits ) < 7
 		|| strlen( $digits ) > 15
 	) {
 		$errors['phone'] = $strings['phone'];
@@ -248,6 +260,8 @@ function dream_contact_store( $clean ) {
 
 	update_post_meta( $post_id, '_dream_phone', $clean['phone'] );
 	update_post_meta( $post_id, '_dream_email', $clean['email'] );
+	update_post_meta( $post_id, '_dream_company', $clean['company'] );
+	update_post_meta( $post_id, '_dream_country', $clean['country'] );
 
 	return (int) $post_id;
 }
@@ -285,6 +299,8 @@ function dream_contact_notify( $clean ) {
 		sprintf( '%s: %s', __( 'Name', 'dream' ), $clean['name'] ),
 		sprintf( '%s: %s', __( 'Phone Number', 'dream' ), $clean['phone'] ),
 		sprintf( '%s: %s', __( 'Email Address', 'dream' ), '' !== $clean['email'] ? $clean['email'] : '-' ),
+		sprintf( '%s: %s', __( 'Company', 'dream' ), '' !== $clean['company'] ? $clean['company'] : '-' ),
+		sprintf( '%s: %s', __( 'Country', 'dream' ), '' !== $clean['country'] ? $clean['country'] : '-' ),
 		'',
 		sprintf( '%s:', __( 'Message', 'dream' ) ),
 		$clean['message'],
@@ -388,6 +404,8 @@ function dream_contact_submit() {
 			'name'    => isset( $_POST['dream_name'] ) ? wp_unslash( $_POST['dream_name'] ) : '',
 			'phone'   => isset( $_POST['dream_phone'] ) ? wp_unslash( $_POST['dream_phone'] ) : '',
 			'email'   => isset( $_POST['dream_email'] ) ? wp_unslash( $_POST['dream_email'] ) : '',
+			'company' => isset( $_POST['dream_company'] ) ? wp_unslash( $_POST['dream_company'] ) : '',
+			'country' => isset( $_POST['dream_country'] ) ? wp_unslash( $_POST['dream_country'] ) : '',
 			'message' => isset( $_POST['dream_message'] ) ? wp_unslash( $_POST['dream_message'] ) : '',
 		)
 	);

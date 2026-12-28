@@ -71,8 +71,10 @@
 	--color-highlight: #29abe2;  /* decorative, sparingly */
 
 	--color-success: #1f7a3f;
+	--color-success-soft: #e9f5ec;
 	--color-error: #b91c1c;
 	--color-focus: #e01b24;
+	--color-whatsapp: #128c7e;  /* WhatsApp's own dark green, for its button */
 
 	/* --- radius ---------------------------------------------------------- */
 	--radius-xs: 0.25rem;

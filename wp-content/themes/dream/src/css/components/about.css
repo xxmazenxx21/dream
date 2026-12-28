@@ -1,0 +1,82 @@
+/* ---------------------------------------------------------------------------
+ * About page: the story in two columns, and the value cards.
+ * ------------------------------------------------------------------------ */
+
+@layer components {
+
+	.dream-story {
+		display: grid;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	@media (width >= 56rem) {
+		.dream-story {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 3rem;
+		}
+	}
+
+	.dream-story__media img {
+		display: block;
+		width: 100%;
+		border-radius: var(--radius-xl);
+	}
+
+	.dream-story__text p {
+		color: var(--color-ink-muted);
+		font-size: 1.0625rem;
+	}
+
+	.dream-story__text .dream-btn {
+		margin-block-start: 0.75rem;
+	}
+
+	.dream-values {
+		display: grid;
+		gap: 1.25rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	@media (width >= 48rem) {
+		.dream-values {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+	}
+
+	.dream-value {
+		padding: 1.75rem;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-xl);
+		background-color: var(--color-surface);
+	}
+
+	.dream-value__icon {
+		display: grid;
+		place-items: center;
+		width: 3.5rem;
+		height: 3.5rem;
+		margin-block-end: 1.25rem;
+		border-radius: var(--radius-lg);
+		background-color: var(--color-primary-soft);
+		color: var(--color-primary);
+	}
+
+	.dream-value__icon svg {
+		width: 1.875rem;
+		height: 1.875rem;
+	}
+
+	.dream-value__title {
+		margin-block-end: 0.5rem;
+		font-size: 1.25rem;
+	}
+
+	.dream-value__text {
+		margin: 0;
+		color: var(--color-ink-muted);
+	}
+}

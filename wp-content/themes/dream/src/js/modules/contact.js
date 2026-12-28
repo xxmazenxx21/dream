@@ -36,7 +36,7 @@ function setFieldError( form, field, message ) {
 	}
 }
 
-const FIELDS = [ 'name', 'phone', 'email', 'message' ];
+const FIELDS = [ 'name', 'phone', 'email', 'company', 'country', 'message' ];
 
 function clearErrors( form ) {
 	FIELDS.forEach( ( field ) => setFieldError( form, field, '' ) );
@@ -121,10 +121,11 @@ function bind( form ) {
 				const errors = data.errors || {};
 				Object.keys( errors ).forEach( ( field ) => setFieldError( form, field, errors[ field ] ) );
 
-				setStatus( status, data.message || strings().error || '', 'error' );
-
-				// Send focus to the first field that needs attention.
+				// The first field that needs attention gets the focus. The fields say what
+				// is wrong, so the general message is only for everything else.
 				const firstBad = FIELDS.find( ( field ) => errors[ field ] );
+				setStatus( status, firstBad ? '' : data.message || strings().error || '', 'error' );
+
 				const target = firstBad
 					? form.querySelector( `[name="dream_${ firstBad }"]` )
 					: status;

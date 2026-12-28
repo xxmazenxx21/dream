@@ -123,6 +123,15 @@ function dream_icon( $name ) {
 		case 'check':
 			return '<svg ' . $stroke . '><polyline points="4.5,12.5 10,18 19.5,6.5"/></svg>';
 
+		case 'toothbrush':
+			return '<svg ' . $stroke . '><path d="M3.6 20.4a1.7 1.7 0 0 1 0-2.4L15.3 6.3l2.4 2.4L6 20.4a1.7 1.7 0 0 1-2.4 0z"/><path d="m15.3 6.3 2.9-2.9a1.7 1.7 0 0 1 2.4 2.4l-2.9 2.9"/><path d="m13.6 4.6 2.9-2.9M11.9 6.3l1.7-1.7 1.7 1.7"/></svg>';
+
+		case 'family':
+			return '<svg ' . $stroke . '><circle cx="8.5" cy="6.5" r="3.2"/><path d="M2.5 20.5v-2.8a5 5 0 0 1 5-5h2a5 5 0 0 1 3.4 1.3"/><circle cx="17" cy="13" r="2.3"/><path d="M12.8 20.5v-.7a3.3 3.3 0 0 1 3.3-3.3h1.8a3.3 3.3 0 0 1 3.3 3.3v.7"/></svg>';
+
+		case 'pyramids':
+			return '<svg ' . $stroke . '><path d="M1.8 19.5 9 7.5l7.2 12z"/><path d="M9 7.5l2.2 12"/><path d="m13.8 15.4 2.9-4.9 5.5 9h-6"/><circle cx="18.6" cy="5.4" r="1.7"/></svg>';
+
 		case 'arrow':
 			return '<svg class="dream-btn__arrow" ' . $stroke . '><line x1="4" y1="12" x2="19" y2="12"/><polyline points="13,6 19,12 13,18"/></svg>';
 
@@ -269,6 +278,60 @@ function dream_cart_button() {
 }
 
 /**
+ * Link that opens a WhatsApp chat with the shop.
+ *
+ * @return string Empty string while no number is set.
+ */
+function dream_whatsapp_url() {
+	$digits = preg_replace( '/\D/', '', dream_option( 'whatsapp' ) );
+
+	return '' !== $digits ? 'https://wa.me/' . $digits : '';
+}
+
+/**
+ * The WhatsApp number as people read it: +20 111 156 1011.
+ *
+ * The setting holds the bare digits the link needs.
+ *
+ * @return string
+ */
+function dream_whatsapp_number() {
+	$digits = preg_replace( '/\D/', '', dream_option( 'whatsapp' ) );
+	$phone  = dream_option( 'phone' );
+
+	// The same number as the phone is written the same way.
+	if ( preg_replace( '/\D/', '', $phone ) === $digits ) {
+		return $phone;
+	}
+
+	// Egyptian mobile numbers; any other country keeps its digits together.
+	return '+' . preg_replace( '/^(20)(1\d{2})(\d{3})(\d{4})$/', '$1 $2 $3 $4', $digits );
+}
+
+/**
+ * Print the floating WhatsApp button.
+ *
+ * Not on the cart and the checkout, where nothing should compete with the order.
+ * src/js/modules/whatsapp.js hides it while it would cover a control.
+ *
+ * @return void
+ */
+function dream_whatsapp_button() {
+	$url = dream_whatsapp_url();
+
+	if ( '' === $url || ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) ) {
+		return;
+	}
+
+	printf(
+		'<a class="dream-whatsapp" href="%1$s" target="_blank" rel="noopener" data-whatsapp>%2$s<span class="screen-reader-text">%3$s</span></a>',
+		esc_url( $url ),
+		wp_kses( dream_icon( 'whatsapp' ), dream_kses_svg() ),
+		esc_html__( 'Chat on WhatsApp', 'dream' )
+	);
+}
+
+/**
  * Whether any contact detail has been filled in.
  *
  * @return bool
@@ -286,7 +349,7 @@ function dream_contact_list() {
 	$phone    = dream_option( 'phone' );
 	$email    = dream_option( 'email' );
 	$address  = dream_option( 'address' );
-	$whatsapp = dream_option( 'whatsapp' );
+	$whatsapp = dream_whatsapp_url();
 
 	echo '<ul class="dream-footer__contact">';
 
@@ -301,10 +364,10 @@ function dream_contact_list() {
 
 	if ( '' !== $whatsapp ) {
 		printf(
-			'<li>%1$s<a href="https://wa.me/%2$s" dir="ltr" rel="noopener">%3$s</a></li>',
+			'<li>%1$s<a href="%2$s" dir="ltr" rel="noopener">%3$s</a></li>',
 			wp_kses( dream_icon( 'whatsapp' ), dream_kses_svg() ),
-			esc_attr( preg_replace( '/[^0-9]/', '', $whatsapp ) ),
-			esc_html( $whatsapp )
+			esc_url( dream_whatsapp_url() ),
+			esc_html( dream_whatsapp_number() )
 		);
 	}
 
@@ -333,8 +396,7 @@ function dream_contact_list() {
  * @return array<string,array{label:string,url:string}> Keyed by icon name.
  */
 function dream_social_networks() {
-	$whatsapp = preg_replace( '/[^0-9]/', '', dream_option( 'whatsapp' ) );
-
+	// WhatsApp is a contact detail with its own row, not a profile to follow.
 	$networks = array(
 		'facebook'  => array(
 			'label' => __( 'Facebook', 'dream' ),
@@ -347,10 +409,6 @@ function dream_social_networks() {
 		'tiktok'    => array(
 			'label' => __( 'TikTok', 'dream' ),
 			'url'   => dream_option( 'tiktok' ),
-		),
-		'whatsapp'  => array(
-			'label' => __( 'WhatsApp', 'dream' ),
-			'url'   => '' !== $whatsapp ? 'https://wa.me/' . $whatsapp : '',
 		),
 	);
 
@@ -465,6 +523,49 @@ function dream_content_banner_images( $section ) {
 	return array(
 		'desktop' => (int) dream_content( $section, 'desktop_' . $language ),
 		'mobile'  => (int) dream_content( $section, 'mobile_' . $language ),
+	);
+}
+
+/**
+ * Print a page's top banner, with the page's h1.
+ *
+ * Without a heading the banner would hide itself, and the page still needs its
+ * h1, so the plain page hero takes its place.
+ *
+ * @param string $section Config section with 'heading', 'text', the banner images
+ *                        and, optionally, 'heading_accent'.
+ * @param string $name    Banner name, see template-parts/banner.php.
+ * @param string $variant 'light' or 'dark'.
+ * @return void
+ */
+function dream_page_banner( $section, $name, $variant ) {
+	$title  = dream_content( $section, 'heading' );
+	$accent = dream_content( $section, 'heading_accent' );
+
+	if ( '' === $title . $accent ) {
+		$page = get_queried_object();
+
+		get_template_part(
+			'template-parts/page-hero',
+			null,
+			array( 'title' => $page instanceof WP_Post ? get_the_title( $page ) : woocommerce_page_title( false ) )
+		);
+		return;
+	}
+
+	get_template_part(
+		'template-parts/banner',
+		null,
+		array(
+			'title'    => $title,
+			'accent'   => $accent,
+			'tag'      => 'h1',
+			'lead'     => dream_content( $section, 'text' ),
+			'images'   => dream_content_banner_images( $section ),
+			'variant'  => $variant,
+			'name'     => $name,
+			'priority' => true,
+		)
 	);
 }
 

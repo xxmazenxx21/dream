@@ -17,7 +17,6 @@
 		font-weight: 600;
 	}
 
-	.dream-input,
 	input[type="text"],
 	input[type="email"],
 	input[type="url"],
@@ -47,7 +46,6 @@
 		resize: vertical;
 	}
 
-	.dream-input:focus,
 	input[type="text"]:focus,
 	input[type="email"]:focus,
 	input[type="url"]:focus,
@@ -66,12 +64,6 @@
 	::placeholder {
 		color: var(--color-ink-muted);
 		opacity: 0.75;
-	}
-
-	.dream-help {
-		margin-block-start: 0.25rem;
-		color: var(--color-ink-muted);
-		font-size: 0.8125rem;
 	}
 
 	/* Checkbox and radio rows mirror cleanly because the gap is logical. */

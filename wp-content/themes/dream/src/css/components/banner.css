@@ -13,14 +13,16 @@
 @layer components {
 	.dream-banner {
 		/* Desktop band, and the part of the mobile image that stays visible.
-		   Both are cropped from the top: the products stand at the bottom. */
+		   Both are cropped from the top: the products stand at the bottom. The
+		   crop and its fade are measured per photo, below: the fade must end
+		   above the tallest pack. */
 		--dream-banner-ratio: 1920 / 600;
-		--dream-banner-crop: 1080 / 590;
+		--dream-banner-crop: 1080 / 680;
 		/* Kept clear under the text for the shelf or wave, as a share of the
 		   width - which is what a percentage padding measures. */
 		--dream-banner-floor: 6.5%;
 		--dream-banner-bg: var(--color-surface);
-		--dream-banner-fade: 12%;
+		--dream-banner-fade: 8%;
 
 		position: relative;
 		background-color: var(--dream-banner-bg);
@@ -29,12 +31,29 @@
 	.dream-banner--hero {
 		--dream-banner-ratio: 1920 / 800;
 		--dream-banner-crop: 1080 / 830;
+		--dream-banner-fade: 5%;
 		--dream-banner-floor: 6%;
+	}
+
+	.dream-banner--export {
+		--dream-banner-crop: 1080 / 590;
+	}
+
+	.dream-banner--products {
+		--dream-banner-crop: 1080 / 680;
+	}
+
+	.dream-banner--about {
+		--dream-banner-crop: 1080 / 690;
+	}
+
+	.dream-banner--contact {
+		--dream-banner-crop: 1080 / 680;
+		--dream-banner-fade: 12%;
 	}
 
 	.dream-banner--dark {
 		--dream-banner-bg: var(--color-primary);
-		--dream-banner-fade: 22%;
 	}
 
 	/* --- text --------------------------------------------------------------- */

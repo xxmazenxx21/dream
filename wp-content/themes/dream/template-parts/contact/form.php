@@ -49,7 +49,9 @@ $dream_value = static function ( $key ) use ( $dream_values ) {
 $dream_stamp = time();
 ?>
 <section class="dream-contact__form-col" data-reveal>
-	<h2 class="dream-contact__heading"><?php esc_html_e( 'Send us a message', 'dream' ); ?></h2>
+	<?php if ( '' !== dream_content( 'contact_form', 'heading' ) ) : ?>
+		<h2 class="dream-contact__heading"><?php echo esc_html( dream_content( 'contact_form', 'heading' ) ); ?></h2>
+	<?php endif; ?>
 
 	<div
 		class="dream-contact__status<?php echo '' !== $dream_tone ? ' is-' . esc_attr( $dream_tone ) : ''; ?>"
@@ -144,6 +146,30 @@ $dream_stamp = time();
 			<p class="dream-field__error" id="dream-email-error" data-error-for="email">
 				<?php echo isset( $dream_errors['email'] ) ? esc_html( $dream_errors['email'] ) : ''; ?>
 			</p>
+		</div>
+
+		<div class="dream-field">
+			<label class="dream-label" for="dream-company"><?php esc_html_e( 'Company', 'dream' ); ?></label>
+			<input
+				type="text"
+				id="dream-company"
+				name="dream_company"
+				autocomplete="organization"
+				maxlength="120"
+				value="<?php echo esc_attr( $dream_value( 'company' ) ); ?>"
+			>
+		</div>
+
+		<div class="dream-field">
+			<label class="dream-label" for="dream-country"><?php esc_html_e( 'Country', 'dream' ); ?></label>
+			<input
+				type="text"
+				id="dream-country"
+				name="dream_country"
+				autocomplete="country-name"
+				maxlength="80"
+				value="<?php echo esc_attr( $dream_value( 'country' ) ); ?>"
+			>
 		</div>
 
 		<div class="dream-field">

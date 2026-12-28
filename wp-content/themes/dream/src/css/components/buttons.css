@@ -61,31 +61,10 @@
 		color: var(--color-ink-invert);
 	}
 
-	.dream-btn--ghost {
-		background-color: transparent;
-		color: var(--color-primary);
-	}
-
-	.dream-btn--ghost:hover {
-		background-color: var(--color-primary-soft);
-		color: var(--color-primary);
-	}
-
-	.dream-btn--sm {
-		padding-block: calc(0.5rem + var(--dream-btn-shift)) calc(0.5rem - var(--dream-btn-shift));
-		padding-inline: 1rem;
-		font-size: 0.875rem;
-	}
-
 	.dream-btn--lg {
 		padding-block: calc(0.9375rem + var(--dream-btn-shift)) calc(0.9375rem - var(--dream-btn-shift));
 		padding-inline: 2rem;
 		font-size: 1rem;
-	}
-
-	.dream-btn--block {
-		display: flex;
-		width: 100%;
 	}
 
 	/* Arrow glyphs are one of the few things that cannot mirror on their own. */

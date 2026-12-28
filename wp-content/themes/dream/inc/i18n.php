@@ -47,6 +47,22 @@ function dream_is_arabic() {
 }
 
 /**
+ * Whether what is being written now is read in Arabic by a visitor.
+ *
+ * Never wp-admin itself, but an Arabic customer's email is often sent from there,
+ * when somebody changes the state of an order.
+ *
+ * @return bool
+ */
+function dream_is_arabic_output() {
+	if ( ! is_admin() ) {
+		return dream_is_arabic();
+	}
+
+	return class_exists( 'TRP_Woocommerce_Emails' ) && TRP_Woocommerce_Emails::is_translating_email() && is_rtl();
+}
+
+/**
  * Whether the current request renders right-to-left.
  *
  * Prefer this over hardcoding direction, and prefer CSS logical properties
@@ -219,6 +235,16 @@ function dream_translate( $text ) {
  */
 function dream_translate_plain( $text ) {
 	return wp_specialchars_decode( dream_translate( $text ), ENT_QUOTES );
+}
+
+/**
+ * Turn Arabic digits into the ones phone links and validation need.
+ *
+ * @param string $text Text, such as a phone number.
+ * @return string
+ */
+function dream_latin_digits( $text ) {
+	return strtr( $text, array_combine( array( '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' ), range( 0, 9 ) ) );
 }
 
 /**
