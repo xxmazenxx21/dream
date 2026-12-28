@@ -23,8 +23,8 @@ if ( '' === $dream_heading && ! $dream_points ) {
 }
 ?>
 <section class="dream-section dream-spotlight">
-	<div class="dream-container dream-spotlight__grid" data-reveal>
-		<div class="dream-spotlight__media">
+	<div class="dream-container dream-spotlight__grid" data-reveal="items">
+		<div class="dream-spotlight__media" data-reveal-item>
 			<?php
 			dream_content_image(
 				'spotlight',
@@ -48,8 +48,8 @@ if ( '' === $dream_heading && ! $dream_points ) {
 
 			<?php if ( $dream_points ) : ?>
 				<ul class="dream-spotlight__list">
-					<?php foreach ( $dream_points as $dream_point ) : ?>
-						<li>
+					<?php foreach ( array_values( $dream_points ) as $dream_index => $dream_point ) : ?>
+						<li data-reveal-item style="--reveal-delay:<?php echo (int) ( 180 + $dream_index * 80 ); ?>ms">
 							<?php echo wp_kses( dream_icon( 'check' ), dream_kses_svg() ); ?>
 							<span><?php echo esc_html( $dream_point ); ?></span>
 						</li>

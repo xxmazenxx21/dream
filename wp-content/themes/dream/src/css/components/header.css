@@ -29,6 +29,14 @@
 		min-height: var(--dream-header-height);
 	}
 
+	/* The logo shares its edge with the text of the photo banners. */
+	@media (width >= 48rem) {
+		.dream-header__inner {
+			max-width: none;
+			padding-inline: var(--dream-page-inset);
+		}
+	}
+
 	/* --- brand ------------------------------------------------------------ */
 
 	.dream-brand {

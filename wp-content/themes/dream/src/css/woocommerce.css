@@ -90,7 +90,15 @@ p.no-comments {
 	font-weight: 600;
 	line-height: 1.2;
 	text-decoration: none;
-	transition: background-color 150ms ease, color 150ms ease;
+	transition: background-color 150ms ease, color 150ms ease, transform 150ms var(--dream-ease-out);
+}
+
+/* The same press as .dream-btn in motion.css. */
+@media (prefers-reduced-motion: no-preference) {
+	.woocommerce .button:active:not(:disabled, .disabled),
+	.woocommerce #respond input#submit:active {
+		transform: scale(0.97);
+	}
 }
 
 .woocommerce .button:hover,
@@ -825,16 +833,19 @@ body.lang-ar .dream-loop__cat {
 	display: none;
 }
 
-/* Staggered reveal; the delay is set per card in js/modules/shop.js. */
-.dream-grid-ready .woocommerce ul.products li.product {
+/* Staggered reveal. js/modules/shop.js marks only the cards below the screen,
+   sets each one's delay, and removes both classes when the entrance is over, so
+   that hover goes back to its own transition. */
+.woocommerce ul.products li.product.is-waiting {
 	opacity: 0;
 	transform: translateY(1.25rem);
-	transition: opacity 500ms ease, transform 500ms ease, box-shadow 200ms ease;
+	transition: none;
 }
 
-.dream-grid-ready .woocommerce ul.products li.product.is-revealed {
+.woocommerce ul.products li.product.is-waiting.is-revealed {
 	opacity: 1;
 	transform: none;
+	transition: opacity 500ms var(--dream-ease-out), transform 500ms var(--dream-ease-out), box-shadow 200ms ease;
 }
 
 /* ---------------------------------------------------------------------------

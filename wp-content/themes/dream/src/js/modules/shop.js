@@ -58,35 +58,56 @@ function initPills() {
 	window.addEventListener( 'resize', () => place( active, false ) );
 }
 
+const CARD_STEP_MS = 70;
+// The stagger restarts with each desktop row, or a lower row would start late.
+const CARDS_PER_ROW = 4;
+const CARD_ENTRANCE_MS = 500;
+
 /**
  * Reveal product cards in a short stagger as the grid scrolls into view.
+ *
+ * Cards already on screen are left alone: the visitor has seen them, and hiding
+ * them to animate them again would flash.
  */
 function initGrid() {
-	const cards = document.querySelectorAll( '.woocommerce ul.products li.product' );
+	const cards = [ ...document.querySelectorAll( '.woocommerce ul.products li.product' ) ];
 
 	if ( ! cards.length || ! ( 'IntersectionObserver' in window ) || reduced() ) {
 		return;
 	}
 
-	document.documentElement.classList.add( 'dream-grid-ready' );
-
 	const observer = new IntersectionObserver(
 		( entries ) => {
-			entries.forEach( ( entry ) => {
-				if ( ! entry.isIntersecting ) {
+			entries.forEach( ( { target, isIntersecting } ) => {
+				if ( ! isIntersecting ) {
 					return;
 				}
-				const index = Number( entry.target.dataset.revealIndex || 0 );
-				entry.target.style.transitionDelay = `${ Math.min( index, 7 ) * 70 }ms`;
-				entry.target.classList.add( 'is-revealed' );
-				observer.unobserve( entry.target );
+
+				const delay = Number( target.dataset.revealIndex || 0 ) * CARD_STEP_MS;
+				target.style.transitionDelay = `${ delay }ms`;
+				target.classList.add( 'is-revealed' );
+				observer.unobserve( target );
+
+				// Left in place, the delay and the entrance's transition would
+				// also apply to the card's hover.
+				window.setTimeout( () => {
+					target.classList.remove( 'is-waiting', 'is-revealed' );
+					target.style.transitionDelay = '';
+				}, delay + CARD_ENTRANCE_MS + 50 );
 			} );
 		},
 		{ rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
 	);
 
+	// Measure every card before changing any, so the page is laid out once.
+	const waiting = cards.map( ( card ) => card.getBoundingClientRect().top >= window.innerHeight );
+
 	cards.forEach( ( card, index ) => {
-		card.dataset.revealIndex = String( index % 8 );
+		if ( ! waiting[ index ] ) {
+			return;
+		}
+		card.dataset.revealIndex = String( index % CARDS_PER_ROW );
+		card.classList.add( 'is-waiting' );
 		observer.observe( card );
 	} );
 }

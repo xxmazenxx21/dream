@@ -2,7 +2,8 @@
  * Buttons.
  * ---------------------------------------------------------------------------
  * .dream-btn is also applied to WooCommerce's .button in woocommerce.css, so
- * store and theme buttons stay identical without template overrides.
+ * store and theme buttons stay identical without template overrides. The hover
+ * and press transitions are in motion.css.
  * ------------------------------------------------------------------------ */
 
 @layer components {
@@ -24,16 +25,11 @@
 		text-align: center;
 		text-decoration: none;
 		cursor: pointer;
-		transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 150ms ease;
 	}
 
 	.dream-btn:hover {
 		background-color: var(--color-primary-hover);
 		color: var(--color-ink-invert);
-	}
-
-	.dream-btn:active {
-		transform: translateY(1px);
 	}
 
 	.dream-btn[disabled],

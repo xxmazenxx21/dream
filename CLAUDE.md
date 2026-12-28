@@ -95,6 +95,9 @@ server.
 - `dream_logo()` takes a `placement`. The footer uses its own Customizer image,
   the logo for dark backgrounds. The logo heights are in `tokens.css` and are
   repeated in `dream_logo_sizes()`: change both.
+- `--dream-page-inset` in `tokens.css` is the side padding of the header and the
+  photo banners from 48rem up, so the logo and the banner text share one edge.
+  Other sections use `.dream-container`; on Home it is 90rem wide.
 - `template-parts/section-placeholder.php` marks a section still to be built.
   Only logged-in editors see it.
 - Contact details live in Customizer -> Contact & Social. Empty fields are hidden. The
@@ -115,6 +118,19 @@ failure and when the copies differ. In components use semantic tokens
 - Buttons have a 12px radius, `--radius-button`, in the theme and WooCommerce.
 - `tokens.py` also audits text on the home banner photos, against pixels sampled
   from them. Sample again when a photo changes.
+
+### Motion
+
+The rules are in the `dream-motion` skill; read it before changing any motion.
+
+- `components/motion.css` holds the hero entrance, the staggered groups, and the
+  hover and press of theme buttons. WooCommerce's are in `woocommerce.css`.
+- `data-reveal` fades one element in. `data-reveal="items"` leaves the element
+  alone and staggers its `data-reveal-item` children, each with an optional
+  `style="--reveal-delay:80ms"`. Never nest one inside the other.
+- `reveal.js` skips what is on screen at load, and removes the attribute after
+  the entrance so that its delay does not reach the hover. Product cards work
+  the same way in `shop.js`.
 
 ### Cascade layers - the rule that bites
 
@@ -206,7 +222,8 @@ Hostinger shared hosting: no Docker, no root, PHP 8.2, WP-CLI not guaranteed.
 - Never hardcode `localhost`. Replace the URL in the database with a tool that
   understands serialized data.
 - Leave out: Query Monitor and its `wp-content/db.php`, `src/`,
-  `node_modules/`, `vendor/`, `backups/`, `.env`, `scripts/`.
+  `node_modules/`, `vendor/`, `backups/`, `.env`, `scripts/`, `.claude/`,
+  `claude/`.
 - `mu-plugins/local-mail.php` does nothing unless `WP_ENVIRONMENT_TYPE` is
   `local`. Keep that guard.
 - `WP_DEBUG` off in production.

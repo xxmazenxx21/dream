@@ -101,6 +101,16 @@
 	--dream-section-y: 3.5rem;
 	--dream-header-height: 4.5rem;
 
+	/* Side padding of the header and the photo banners, which span the page.
+	   6.25% is the text's place in the approved design (120 of 1920px); on
+	   narrower screens it falls back to the site container's own edge. */
+	--dream-page-inset: max(var(--dream-gutter), min(6.25%, calc((100% - var(--container-site)) / 2 + var(--dream-gutter))));
+
+	/* Entrances and presses, then movement across the screen. Prefixed so that
+	   Tailwind's own ease-out stays as it is. */
+	--dream-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+	--dream-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
 	/* Moves a button's label down within its padding; see body.lang-ar below. */
 	--dream-btn-shift: 0em;
 

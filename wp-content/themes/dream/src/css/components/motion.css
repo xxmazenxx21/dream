@@ -1,0 +1,165 @@
+/* ---------------------------------------------------------------------------
+ * Motion. Rules are in .claude/skills/dream-motion/SKILL.md.
+ * Needs --dream-ease-out and --dream-ease-in-out from tokens.css.
+ * ------------------------------------------------------------------------ */
+
+@layer components {
+
+	/* --- hero: the page's one signature moment --------------------------------- */
+
+	/* The stroke under the red word echoes the wave below the photo. It is part
+	   of the design, so it stays when motion is off. */
+	.dream-banner--hero .dream-banner__accent {
+		position: relative;
+		display: inline-block;
+	}
+
+	.dream-banner--hero .dream-banner__accent::after {
+		content: "";
+		position: absolute;
+		inset-inline: 0;
+		inset-block-start: 88%;
+		height: 0.2em;
+		background-color: var(--color-accent);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M0 9C60 21 140 21 200 3 140 14 60 14 0 9z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.dream-banner--hero .dream-banner__text > * {
+			animation: dream-rise 600ms var(--dream-ease-out) both;
+		}
+
+		.dream-banner--hero .dream-banner__lead {
+			animation-delay: 90ms;
+		}
+
+		.dream-banner--hero .dream-banner__actions {
+			animation-delay: 160ms;
+		}
+
+		.dream-banner--hero .dream-banner__accent::after {
+			--dream-draw-from: inset(0 100% 0 0);
+			animation: dream-draw 600ms var(--dream-ease-in-out) 450ms both;
+		}
+
+		/* DIRECTION EXCEPTION: clip-path is physical; Arabic draws from the right. */
+		[dir="rtl"] .dream-banner--hero .dream-banner__accent::after {
+			--dream-draw-from: inset(0 0 0 100%);
+		}
+
+		/* Clips the scaled photo here, never on .dream-banner, which must be free
+		   to grow with enlarged text. */
+		.dream-banner--hero .dream-banner__media {
+			overflow: clip;
+		}
+
+		/* Scale only: this is the LCP image, so it is never faded or delayed. */
+		.dream-banner--hero .dream-banner__media img {
+			transform-origin: center bottom;
+			animation: dream-settle 1200ms var(--dream-ease-out) both;
+		}
+	}
+
+	@keyframes dream-rise {
+		from {
+			opacity: 0;
+			transform: translateY(0.75rem);
+		}
+	}
+
+	@keyframes dream-draw {
+		from {
+			clip-path: var(--dream-draw-from);
+		}
+		to {
+			clip-path: inset(0);
+		}
+	}
+
+	@keyframes dream-settle {
+		from {
+			transform: scale(1.03);
+		}
+	}
+
+	/* --- staggered groups ---------------------------------------------------------
+	 * <ul data-reveal="items"> with data-reveal-item children. reveal.js removes
+	 * the data-reveal attribute when the entrance is over, so none of this
+	 * lingers on hover.
+	 * --------------------------------------------------------------------------- */
+
+	.dream-reveal-ready [data-reveal="items"] {
+		opacity: 1;
+		transform: none;
+	}
+
+	.dream-reveal-ready [data-reveal="items"] [data-reveal-item] {
+		opacity: 0;
+		transform: var(--reveal-from, translateY(1rem));
+		/* Hide at once: the entrance's transition belongs to .is-revealed, or a
+		   quick scroll after loading would catch the items fading out. */
+		transition: none;
+	}
+
+	.dream-reveal-ready [data-reveal="items"].is-revealed [data-reveal-item] {
+		opacity: 1;
+		transform: none;
+		transition:
+			opacity 500ms var(--dream-ease-out) var(--reveal-delay, 0ms),
+			transform 500ms var(--dream-ease-out) var(--reveal-delay, 0ms);
+	}
+
+	/* Feature icons grow in place; their labels stay still. */
+	.dream-features [data-reveal-item] {
+		--reveal-from: scale(0.85);
+	}
+
+	/* The spotlight photo comes in from its own side. DIRECTION EXCEPTION. */
+	.dream-spotlight__media {
+		--reveal-from: translateX(-2rem);
+	}
+
+	[dir="rtl"] .dream-spotlight__media {
+		--reveal-from: translateX(2rem);
+	}
+
+	/* Points follow the photo in reading order, on opacity and a short rise. */
+	.dream-spotlight__list [data-reveal-item] {
+		--reveal-from: translateY(0.5rem);
+	}
+
+	/* --- hover and press ------------------------------------------------------------ */
+
+	.dream-btn {
+		transition:
+			background-color 150ms ease,
+			border-color 150ms ease,
+			color 150ms ease,
+			transform 150ms var(--dream-ease-out);
+	}
+
+	.dream-cat__title svg,
+	.dream-link svg {
+		transition: translate 200ms var(--dream-ease-out);
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.dream-btn:active {
+			transform: scale(0.97);
+		}
+	}
+
+	/* "translate" rather than "transform": the arrow is already mirrored in Arabic
+	   with a transform. DIRECTION EXCEPTION for its sign. */
+	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+		.dream-cat:hover .dream-cat__title svg,
+		.dream-link:hover svg {
+			translate: 0.25rem 0;
+		}
+
+		[dir="rtl"] .dream-cat:hover .dream-cat__title svg,
+		[dir="rtl"] .dream-link:hover svg {
+			translate: -0.25rem 0;
+		}
+	}
+}
