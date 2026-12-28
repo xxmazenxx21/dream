@@ -1,0 +1,580 @@
+# Arabic translation of the Dream theme.
+# Maintained by hand: after `make pot` adds new strings, add the matching
+# msgstr here and run `make mo` to recompile ar.mo.
+msgid ""
+msgstr ""
+"Project-Id-Version: Dream 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-28T18:30:06+00:00\n"
+"PO-Revision-Date: 2026-10-23 19:24+0000\n"
+"Last-Translator: Dream\n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5);\n"
+"X-Domain: dream\n"
+
+#. Theme Name of the theme
+#. Author of the theme
+#: style.css
+msgid "Dream"
+msgstr "Dream"
+
+#. Description of the theme
+#: style.css
+msgid "Custom bilingual (Arabic / English) WooCommerce theme for Dream."
+msgstr "قالب ووكومرس مخصص ثنائي اللغة (عربي / إنجليزي) لـ Dream."
+
+#: 404.php:16
+msgid "Page not found"
+msgstr "الصفحة غير موجودة"
+
+#: 404.php:17
+msgid "The page you are looking for does not exist or has moved."
+msgstr "الصفحة التي تبحث عنها غير موجودة أو تم نقلها."
+
+#: 404.php:28
+msgid "Back to home"
+msgstr "العودة إلى الرئيسية"
+
+#: footer.php:31
+msgid "Quick links"
+msgstr "روابط سريعة"
+
+#: footer.php:32
+msgid "Quick Links"
+msgstr "روابط سريعة"
+
+#: footer.php:49
+msgid "Contact Us"
+msgstr "تواصل معنا"
+
+#. translators: 1: current year, 2: site name.
+#: footer.php:61
+#, php-format
+msgid "&copy; %1$s %2$s. All rights reserved."
+msgstr "&copy; %1$s %2$s. جميع الحقوق محفوظة."
+
+#: front-page.php:17
+msgid "Hero"
+msgstr "الواجهة"
+
+#: front-page.php:18
+msgid "Categories"
+msgstr "الفئات"
+
+#: front-page.php:19
+msgid "Featured products"
+msgstr "منتجات مميزة"
+
+#: front-page.php:20
+msgid "Spotlight"
+msgstr "منتج تحت الضوء"
+
+#: front-page.php:21 page-about.php:25
+msgid "Call to action"
+msgstr "دعوة لاتخاذ إجراء"
+
+#: header.php:24
+msgid "Skip to content"
+msgstr "تخطَّ إلى المحتوى"
+
+#: header.php:34
+msgid "Primary"
+msgstr "رئيسي"
+
+#: header.php:61
+msgid "Open menu"
+msgstr "فتح القائمة"
+
+#: inc/assets.php:168
+msgid "The Dream theme assets are not built yet. Run \"make theme-build\" (or \"npm run build\" in the theme folder)."
+msgstr "لم يتم بناء ملفات قالب Dream بعد. شغّل \"make theme-build\" (أو \"npm run build\" داخل مجلد القالب)."
+
+#: inc/contact.php:39 inc/contact.php:41
+msgid "Messages"
+msgstr "الرسائل"
+
+#: inc/contact.php:40 inc/contact.php:80 inc/contact.php:278
+#: template-parts/contact/form.php:145
+msgid "Message"
+msgstr "رسالتك"
+
+#: inc/contact.php:42
+msgid "All Messages"
+msgstr "كل الرسائل"
+
+#: inc/contact.php:43
+msgid "Search Messages"
+msgstr "بحث في الرسائل"
+
+#: inc/contact.php:44
+msgid "No messages yet."
+msgstr "لا توجد رسائل بعد."
+
+#: inc/contact.php:77 inc/contact.php:274 template-parts/contact/form.php:82
+msgid "Name"
+msgstr "الاسم"
+
+#: inc/contact.php:78 template-parts/contact/info.php:55
+msgid "Phone"
+msgstr "الهاتف"
+
+#: inc/contact.php:79 template-parts/contact/info.php:43
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#: inc/contact.php:81
+msgid "Received"
+msgstr "تاريخ الاستلام"
+
+#: inc/contact.php:128
+msgid "Please enter your name."
+msgstr "يرجى إدخال اسمك."
+
+#: inc/contact.php:129
+msgid "Please enter a valid phone number."
+msgstr "يرجى إدخال رقم هاتف صحيح."
+
+#: inc/contact.php:130
+msgid "Please enter a valid email address."
+msgstr "يرجى إدخال بريد إلكتروني صحيح."
+
+#: inc/contact.php:131
+msgid "Please write your message."
+msgstr "يرجى كتابة رسالتك."
+
+#: inc/contact.php:133
+msgid "Thank you! Your message has been sent."
+msgstr "شكرًا لك! تم إرسال رسالتك."
+
+#: inc/contact.php:134
+msgid "Something went wrong. Please try again."
+msgstr "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+
+#: inc/contact.php:135
+msgid "Sending..."
+msgstr "جارٍ الإرسال..."
+
+#: inc/contact.php:275 template-parts/contact/form.php:102
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+#: inc/contact.php:276 template-parts/contact/form.php:125
+msgid "Email Address"
+msgstr "البريد الإلكتروني"
+
+#. translators: %s: site name.
+#: inc/contact.php:292
+#, php-format
+msgid "New contact message - %s"
+msgstr "رسالة تواصل جديدة - %s"
+
+#: inc/customizer-content.php:219
+msgid "Dream - Home Page"
+msgstr "Dream - الصفحة الرئيسية"
+
+#: inc/customizer-content.php:220
+msgid "Dream - Products Page"
+msgstr "Dream - صفحة المنتجات"
+
+#: inc/customizer-content.php:221
+msgid "Dream - About Page"
+msgstr "Dream - صفحة من نحن"
+
+#: inc/customizer-content.php:222
+msgid "Dream - Contact Page"
+msgstr "Dream - صفحة التواصل"
+
+#: inc/customizer-content.php:231
+msgid "Clear a section's text to hide that section entirely."
+msgstr "امسح نص القسم لإخفائه بالكامل."
+
+#: inc/customizer-content.php:237
+msgid "- none -"
+msgstr "- بدون -"
+
+#: inc/customizer.php:25
+msgid "Phone number"
+msgstr "رقم الهاتف"
+
+#: inc/customizer.php:28
+msgid "Shown in the footer and on the contact page, and used for the call link."
+msgstr "يظهر في تذييل الموقع وصفحة التواصل، ويُستخدم لرابط الاتصال."
+
+#: inc/customizer.php:31
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+#: inc/customizer.php:36 template-parts/contact/info.php:33
+msgid "Address"
+msgstr "العنوان"
+
+#: inc/customizer.php:41
+msgid "One line, so it stays a single translatable string."
+msgstr "سطر واحد، ليبقى نصًا واحدًا قابلًا للترجمة."
+
+#: inc/customizer.php:44
+msgid "Contact form recipient"
+msgstr "مستلم رسائل النموذج"
+
+#: inc/customizer.php:47
+msgid "Where messages from the contact form are sent. Leave empty to use the site admin email."
+msgstr "العنوان الذي تُرسل إليه رسائل نموذج التواصل. اتركه فارغًا لاستخدام بريد مدير الموقع."
+
+#: inc/customizer.php:50
+msgid "WhatsApp number"
+msgstr "رقم واتساب"
+
+#: inc/customizer.php:53
+msgid "International format without spaces, e.g. 201234567890."
+msgstr "بالصيغة الدولية بدون مسافات، مثل 201234567890."
+
+#: inc/customizer.php:56
+msgid "Facebook URL"
+msgstr "رابط فيسبوك"
+
+#: inc/customizer.php:61
+msgid "Instagram URL"
+msgstr "رابط إنستجرام"
+
+#: inc/customizer.php:66
+msgid "TikTok URL"
+msgstr "رابط تيك توك"
+
+#: inc/customizer.php:94
+msgid "Contact & Social"
+msgstr "التواصل وشبكات التواصل"
+
+#: inc/customizer.php:95
+msgid "Used in the site footer and on the contact page. Leave a field empty to hide it."
+msgstr "تُستخدم في تذييل الموقع وصفحة التواصل. اترك الحقل فارغًا لإخفائه."
+
+#: inc/i18n.php:159
+msgid "Change language"
+msgstr "تغيير اللغة"
+
+#: inc/setup.php:50
+msgid "Primary Menu"
+msgstr "القائمة الرئيسية"
+
+#: inc/setup.php:51
+msgid "Footer - Quick Links"
+msgstr "التذييل - روابط سريعة"
+
+#. translators: %s: number of items in the cart.
+#: inc/template-tags.php:216 inc/woocommerce.php:187
+#, php-format
+msgid "%s item in cart"
+msgid_plural "%s items in cart"
+msgstr[0] "لا توجد منتجات في السلة"
+msgstr[1] "منتج واحد في السلة"
+msgstr[2] "منتجان في السلة"
+msgstr[3] "%s منتجات في السلة"
+msgstr[4] "%s منتجًا في السلة"
+msgstr[5] "%s منتج في السلة"
+
+#: inc/template-tags.php:292
+msgid "Facebook"
+msgstr "فيسبوك"
+
+#: inc/template-tags.php:296
+msgid "Instagram"
+msgstr "إنستجرام"
+
+#: inc/template-tags.php:300
+msgid "TikTok"
+msgstr "تيك توك"
+
+#: inc/template-tags.php:304
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. translators: %s: the search term.
+#: inc/woocommerce.php:69
+#, php-format
+msgid "Results for “%s”"
+msgstr "نتائج البحث عن ”%s“"
+
+#. translators: %s: the lowest price among a product's variations.
+#: inc/woocommerce.php:256
+#, php-format
+msgid "From %s"
+msgstr "يبدأ من %s"
+
+#: inc/woocommerce.php:303
+msgid "Choose options"
+msgstr "حدد الخيارات"
+
+#: inc/woocommerce.php:368
+msgid "Decrease quantity"
+msgstr "تقليل الكمية"
+
+#: inc/woocommerce.php:380
+msgid "Increase quantity"
+msgstr "زيادة الكمية"
+
+#: inc/woocommerce.php:404
+msgid "Added to your cart"
+msgstr "تمت الإضافة إلى سلتك"
+
+#: inc/woocommerce.php:405
+msgid "View cart"
+msgstr "عرض السلة"
+
+#: inc/woocommerce.php:406
+msgid "Sorry, that could not be added to your cart."
+msgstr "عذرًا، تعذّرت إضافة المنتج إلى السلة."
+
+#: inc/woocommerce.php:407
+msgid "Dismiss"
+msgstr "إغلاق"
+
+#: inc/woocommerce.php:460
+msgid "No products matched your search"
+msgstr "لا توجد منتجات مطابقة لبحثك"
+
+#: inc/woocommerce.php:461
+msgid "Try a shorter word, or browse the full range below."
+msgstr "جرّب كلمة أقصر، أو تصفّح المجموعة كاملة بالأسفل."
+
+#: inc/woocommerce.php:463
+msgid "Nothing here yet"
+msgstr "لا يوجد شيء هنا بعد"
+
+#: inc/woocommerce.php:464
+msgid "There are no products here at the moment."
+msgstr "لا توجد منتجات هنا حاليًا."
+
+#: inc/woocommerce.php:478
+msgid "View all products"
+msgstr "عرض كل المنتجات"
+
+#. translators: %s: search query.
+#: index.php:20
+#, php-format
+msgid "Search results for: %s"
+msgstr "نتائج البحث عن: %s"
+
+#: index.php:47
+msgid "Previous"
+msgstr "السابق"
+
+#: index.php:48
+msgid "Next"
+msgstr "التالي"
+
+#. Template Name of the theme
+msgid "About"
+msgstr "من نحن"
+
+#: page-about.php:23
+msgid "Our story"
+msgstr "قصتنا"
+
+#: page-about.php:24
+msgid "Our values"
+msgstr "قيمنا"
+
+#. Template Name of the theme
+msgid "Contact"
+msgstr "تواصل معنا"
+
+#. Template Name of the theme
+msgid "Policies"
+msgstr "السياسات"
+
+#: template-parts/contact/form.php:46
+msgid "Send us a message"
+msgstr "أرسل لنا رسالة"
+
+#: template-parts/contact/form.php:76
+msgid "Website"
+msgstr "الموقع الإلكتروني"
+
+#: template-parts/contact/form.php:163
+msgid "Send message"
+msgstr "إرسال الرسالة"
+
+#: template-parts/contact/info.php:26
+msgid "Contact information"
+msgstr "معلومات التواصل"
+
+#: template-parts/contact/info.php:73
+msgid "Follow us"
+msgstr "تابعنا"
+
+#: template-parts/content-none.php:11
+msgid "Nothing found"
+msgstr "لا توجد نتائج"
+
+#: template-parts/content-none.php:12
+msgid "No content matched your request."
+msgstr "لا يوجد محتوى مطابق لطلبك."
+
+#: template-parts/nav/offcanvas.php:22
+msgid "Site menu"
+msgstr "قائمة الموقع"
+
+#: template-parts/nav/offcanvas.php:30
+msgid "Close menu"
+msgstr "إغلاق القائمة"
+
+#: template-parts/products/filter.php:36
+msgid "Filter by category"
+msgstr "تصفية حسب الفئة"
+
+#: template-parts/products/filter.php:44
+msgid "All"
+msgstr "الكل"
+
+# --- shop toolbar: product search and the empty states ---------------------
+#: template-parts/products/search.php:24
+msgid "Search products"
+msgstr "ابحث عن منتج"
+
+#: template-parts/products/search.php:33
+msgid "Search products…"
+msgstr "ابحث عن منتج…"
+
+#: template-parts/products/search.php:40
+msgid "Search"
+msgstr "بحث"
+
+#. translators: %s: name of the page section.
+#: template-parts/section-placeholder.php:51
+#, php-format
+msgid "Section placeholder: %s"
+msgstr "قسم مؤقت: %s"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "الأساسي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary dark"
+msgstr "الأساسي الغامق"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary tint"
+msgstr "الأساسي الفاتح"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "لون التمييز"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent dark"
+msgstr "لون التمييز الغامق"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Accent tint"
+msgstr "لون التمييز الفاتح"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Highlight"
+msgstr "لون الإبراز"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr "الخلفية"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface"
+msgstr "السطح"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface alt"
+msgstr "سطح بديل"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr "النص"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Muted text"
+msgstr "نص ثانوي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Border"
+msgstr "الحدود"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Montserrat (English)"
+msgstr "Montserrat (إنجليزي)"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Tajawal (Arabic)"
+msgstr "Tajawal (عربي)"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "صغير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "متوسط"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "كبير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "كبير جدًا"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Display"
+msgstr "عرض"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "1"
+msgstr "1"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2"
+msgstr "2"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3"
+msgstr "3"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "4"
+msgstr "4"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "5"
+msgstr "5"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "6"
+msgstr "6"
