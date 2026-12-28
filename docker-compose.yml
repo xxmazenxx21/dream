@@ -1,0 +1,142 @@
+# Dream - local development stack
+# All configuration lives in .env (run `make env` to create it). Ports and the
+# project name have no fallback here on purpose: a silent default could collide
+# with another project's stack on the same machine.
+#
+# ":z" on bind mounts is required because the host runs SELinux in enforcing
+# mode; without it Apache inside the container cannot read wp-content.
+
+name: ${COMPOSE_PROJECT_NAME:?set it in .env - run make env}
+
+# Shared WordPress environment.
+# The official image eval()s WORDPRESS_CONFIG_EXTRA from the *runtime*
+# environment on every request, so WP-CLI needs the exact same block as Apache
+# - otherwise constants like WP_ENVIRONMENT_TYPE are missing under WP-CLI and
+# things such as the Mailpit mu-plugin silently do not apply.
+x-wp-environment: &wp-environment
+  WORDPRESS_DB_HOST: ${DB_HOST}
+  WORDPRESS_DB_NAME: ${DB_NAME}
+  WORDPRESS_DB_USER: ${DB_USER}
+  WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+  WORDPRESS_TABLE_PREFIX: ${DB_TABLE_PREFIX:-wp_}
+  # The image's wp-config.php defines WP_DEBUG from this variable before
+  # WORDPRESS_CONFIG_EXTRA is eval'd, so WP_DEBUG must be switched on here.
+  WORDPRESS_DEBUG: 1
+  # Every define() is guarded: WP-CLI defines some of these itself before
+  # wp-config.php is loaded, and redefining them raises PHP warnings.
+  WORDPRESS_CONFIG_EXTRA: |
+    defined( 'WP_HOME' )                  || define( 'WP_HOME', '${WP_URL:?set it in .env}' );
+    defined( 'WP_SITEURL' )               || define( 'WP_SITEURL', '${WP_URL:?set it in .env}' );
+    defined( 'WP_DEBUG_LOG' )             || define( 'WP_DEBUG_LOG', true );
+    defined( 'WP_DEBUG_DISPLAY' )         || define( 'WP_DEBUG_DISPLAY', false );
+    defined( 'SCRIPT_DEBUG' )             || define( 'SCRIPT_DEBUG', true );
+    defined( 'WP_ENVIRONMENT_TYPE' )      || define( 'WP_ENVIRONMENT_TYPE', 'local' );
+    defined( 'DISALLOW_FILE_EDIT' )       || define( 'DISALLOW_FILE_EDIT', true );
+    defined( 'AUTOMATIC_UPDATER_DISABLED' ) || define( 'AUTOMATIC_UPDATER_DISABLED', true );
+    @ini_set( 'display_errors', 0 );
+
+services:
+  db:
+    image: mariadb:10.11
+    container_name: ${COMPOSE_PROJECT_NAME}_db
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    networks: [app]
+
+  wordpress:
+    image: wordpress:php8.2-apache
+    container_name: ${COMPOSE_PROJECT_NAME}_wp
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${WP_PORT:?set it in .env}:80"
+    environment:
+      <<: *wp-environment
+    volumes:
+      - wp_core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content:z
+      - ./config/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:z
+    networks: [app]
+
+  # One-off containers only (`docker compose run`), so it has no fixed name.
+  wpcli:
+    image: wordpress:cli-php8.2
+    profiles: ["cli"]
+    user: "33:33"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *wp-environment
+      # uid 33 has no home directory in the image; WP-CLI needs a writable one
+      # for its download cache (language packs, plugin zips).
+      HOME: /tmp
+      # Read by scripts/setup/bootstrap.sh for `wp core install`.
+      WP_URL: ${WP_URL}
+      WP_TITLE: ${WP_TITLE}
+      WP_ADMIN_USER: ${WP_ADMIN_USER}
+      WP_ADMIN_EMAIL: ${WP_ADMIN_EMAIL}
+      WP_ADMIN_PASSWORD: ${WP_ADMIN_PASSWORD}
+    volumes:
+      - wp_core:/var/www/html
+      - ./wp-content:/var/www/html/wp-content:z
+      - ./config/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:z
+      - ./backups:/backups:z
+      - ./scripts:/scripts:z
+      # Source art, for the media seeders the design stage will add.
+      - ./assets:/assets:z
+    working_dir: /var/www/html
+    entrypoint: ["wp"]
+    networks: [app]
+
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    container_name: ${COMPOSE_PROJECT_NAME}_pma
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${PMA_PORT:?set it in .env}:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: ${DB_USER}
+      PMA_PASSWORD: ${DB_PASSWORD}
+      UPLOAD_LIMIT: 128M
+    networks: [app]
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: ${COMPOSE_PROJECT_NAME}_mailpit
+    restart: unless-stopped
+    ports:
+      - "${MAILPIT_PORT:?set it in .env}:8025"
+    environment:
+      MP_MAX_MESSAGES: 500
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    networks: [app]
+
+volumes:
+  wp_core:
+  db_data:
+
+networks:
+  app:
+    name: ${COMPOSE_PROJECT_NAME}
+    driver: bridge
